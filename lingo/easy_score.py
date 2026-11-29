@@ -27,7 +27,7 @@ sim = lambda a, b: 1 - lev(a, b) / max(len(a), len(b))
 words = {}  # language -> {concept number: [forms]}
 eng = {}
 for page, cols in PAGES.items():
-    t = open(os.path.join(D, page + ".html")).read()
+    t = open(os.path.join(D, page.replace(":", "_") + ".html")  # no ":" in file names (Windows)).read()
     rows = re.findall(r"<tr.*?</tr>", re.search(r"<table.*?</table>", t, re.S).group(0), re.S)
     hdr = [clean(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", rows[0], re.S)]
     idx = {}
