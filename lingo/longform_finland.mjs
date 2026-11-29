@@ -1,4 +1,7 @@
-// Long-form map explainer, cards only (no narration): Finland Swedish (Blueprint 04 look).
+// Long-form map explainer with narration: Finland Swedish (Blueprint 04 look). v3 techniques (owner, 2026-11-29): walking
+// people (wander, migrations, speech bubbles, crowd recolour), real documents (3D desk + Vox-style cut-outs with a
+// highlighter), portrait cards with a mystery silhouette, Finnish/Swedish place names that flip, a street-sign photo,
+// a timeline ribbon, a population race chart and a then/now wipe.
 //   node longform_finland.mjs [--still 12,90,h3,a9@5] [--workers 3] [--preview] [--thumb] [--audio-only]
 //   episode:  longform/finland/episode.mjs   recordings: incoming/longform_finland/   music: EP.music
 //   output:   out/longform_finland.mp4, out/longform_finland_credits.txt, out/longform_finland_chapters.txt,
@@ -116,21 +119,36 @@ const routeK = stepK("route").map((k) => { if (!k.v) return k; const a = P(k.v.f
 const labelSets = []; let curL = null;
 for (const r of T) {
   if (r.labels || (r.cam && curL)) { if (curL) curL.tOut = r.t0; curL = null; }
-  if (r.labels && r.labels.length) { curL = { tIn: r.t0 + (r.cam ? 1.0 : 0.3), tOut: TOTAL, items: r.labels.map(([txt, at]) => ({ txt, p: P(at), big: txt === txt.toUpperCase() })) }; labelSets.push(curL); }
+  if (r.labels && r.labels.length) { curL = { tIn: r.t0 + (r.cam ? 1.0 : 0.3), tOut: TOTAL, items: r.labels.map(([txt, at]) => ({ txt, p: P(at), big: txt === txt.toUpperCase(), flip: txt.includes("|") })) }; labelSets.push(curL); }
 }
 // person icons: a set lasts until the next beat that sets icons
 const iconSets = []; let curI = null;
 for (const r of T) if (r.icons) {
   if (curI) curI.tOut = r.t0; curI = null;
   if (r.icons.length) {
-    const items = []; r.icons.forEach((g) => { const p = P(g.at); for (let i = 0; i < g.n; i++) { const row = Math.floor(i / 3), col = i % 3, inRow = Math.min(3, g.n - row * 3); items.push({ p, dx: (col - (inRow - 1) / 2) * 42, dy: row * 46 - 22 * Math.floor((g.n - 1) / 3), color: g.color, k: items.length }); } });
+    const items = []; r.icons.forEach((g) => { const p = P(g.at); for (let i = 0; i < g.n; i++) { const row = Math.floor(i / 3), col = i % 3, inRow = Math.min(3, g.n - row * 3); items.push({ p, dx: (col - (inRow - 1) / 2) * 50, dy: row * 70 - 35 * Math.floor((g.n - 1) / 3), color: g.color, k: items.length, then: g.thenN === undefined || i < g.thenN }); } });
     curI = { tIn: r.t0 + (r.cam ? 1.1 : 0.4), tOut: TOTAL, items }; iconSets.push(curI);
   }
 }
+// movers: people who walk (or sail, with a boat) from one place to another during a beat
+const movers = []; T.forEach((r) => (r.walk || []).forEach((g) => { const a = P(g.from), b = P(g.to); for (let i = 0; i < g.n; i++) movers.push({ a, b, color: g.color, sea: !!g.sea, k: i, n: g.n, tA: r.t0 + 0.5 + i * 0.22, tB: r.t1 - 0.5, tOut: r.t1 + 0.3 }); }));
+// speech bubbles on the map: a phrase and its translation
+const bubbles = []; T.forEach((r) => (r.bubbles || []).forEach((b, i) => bubbles.push({ p: P(b.at), a: b.a, b: b.b, tIn: r.t0 + 0.6 + i * 0.6, tOut: r.t1 })));
+// then/now wipe: a line sweeps across; people right of it show the 'then' state (hidden if they were not there yet)
+const wipes = T.filter((r) => r.wipe).map((r) => ({ tA: r.t0 + 0.9, tB: Math.min(r.t1 - 0.6, r.t0 + 4.2), tIn: r.t0 + 0.3, tOut: r.t1, now: r.wipe.now, then: r.wipe.then }));
+// timeline ribbon (1100-2030): the marker follows the year chip
+const yearNum = (v) => { if (!v) return null; const s = String(v); if (/today/.test(s)) return 2024; const ys = [...s.matchAll(/(\d{4})(s?)/g)]; if (!ys.length) return null; const n = +ys[ys.length - 1][1]; return !ys[ys.length - 1][2] ? n : n % 100 === 0 ? n + 50 : n + 5; };
+const ribK = yearK.map((k) => ({ t: k.t, v: yearNum(k.v) })).filter((k) => k.v);
+const RIB = { x0: 1100, x1: 2030, segs: [[1150, 1250, "rgba(217,164,65,.45)", "LEGEND"], [1250, 1809, "#d9a441", "SWEDEN"], [1809, 1917, "#c0463c", "RUSSIA"], [1917, 2024, "#e8eef7", "INDEPENDENT"]], ticks: [1200, 1323, 1500, 1700, 1809, 1917, 2024] };
+const imgDir = path.join(INC, "img"), IMG = (f) => furl(path.join(imgDir, f));
+const imgWH = (f) => spawnSync("identify", ["-format", "%w %h ", path.join(imgDir, f)], { encoding: "utf8" }).stdout.trim().split(" ").slice(0, 2).map(Number);
 // cards
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const hl = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b class="hl">$1</b>');
 const person = (c, s = 1, badge = false) => `<svg viewBox="${badge ? "-6 -5 32 36" : "0 0 20 28"}" style="width:${(badge ? 32 : 20) * s}px;height:${(badge ? 36 : 28) * s}px">${badge ? `<rect x="-5" y="-4" width="30" height="34" rx="9" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1"/>` : ""}<circle cx="10" cy="6" r="5.2" fill="${c}" stroke="#fff" stroke-width="${badge ? 0 : 1.4}"/><path d="M1.5 27 v-7.5 a8.5 8.5 0 0 1 17 0 v7.5z" fill="${c}" stroke="#fff" stroke-width="${badge ? 0 : 1.4}"/></svg>`;
+// walking person: head, body, two legs that swing (ids: <id>a/<id>b legs, <id>f flip group, <id>c body colour)
+const walker = (id, c, s = 1.9) => `<svg viewBox="0 0 24 46" style="width:${24 * s}px;height:${46 * s}px;overflow:visible"><ellipse cx="12" cy="44" rx="8" ry="2.2" fill="rgba(0,0,0,.28)"/><g id="${id}f"><g id="${id}a"><line x1="10" y1="29" x2="10" y2="42" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"/></g><g id="${id}b"><line x1="14" y1="29" x2="14" y2="42" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"/></g><rect id="${id}c" x="5.5" y="13" width="13" height="18" rx="4.5" fill="${c}" stroke="#2b2118" stroke-width="1.6"/><circle cx="12" cy="7" r="5.6" fill="#f3c9a0" stroke="#2b2118" stroke-width="1.6"/><circle cx="14" cy="6.4" r=".9" fill="#2b2118"/></g></svg>`;
+const boat = `<svg viewBox="0 0 120 40" style="position:absolute;left:50%;top:100%;width:130px;transform:translate(-50%,-62%)"><path d="M4 14 H116 L100 36 H20 Z" fill="#7a4b2a" stroke="#2b2118" stroke-width="2.4"/><path d="M10 14 H110" stroke="#c99a62" stroke-width="3"/></svg>`;
 const flagUrl = (c) => furl(nm(`flag-icons/flags/4x3/${c}.svg`));
 const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   const c = r.card || {}; const id = "c" + i; let html = "", cls = "card", extra = {};
@@ -142,7 +160,7 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
       <div class="bar"><div class="barf" id="${id}f"></div></div><div class="hc">${esc(k.credit)}</div>`;
     extra = { clipT: r.clipT, clipD: k.d, lines: k.lines };
   } else if (c.type === "number") { cls = "card num"; html = `<div class="big" id="${id}n">0</div><div class="cap">${esc(c.caption)}</div>`; extra = { from: c.from, to: c.to, dec: c.dec, pre: c.prefix || "", suf: c.suffix || "" }; }
-  else if (c.type === "grid") { cls = "card grid"; html = `<div class="gw">${Array.from({ length: c.n }, (_, j) => `<span class="gi" id="${id}g${j}">${person(j < c.blue ? EP.colors.sv : EP.colors.fi, 1.55)}</span>`).join("")}</div><div class="cap">${esc(c.caption)}</div>`; extra = { n: c.n }; }
+  else if (c.type === "grid") { cls = "card grid"; const bl = Math.max(c.blue, c.blueFrom || 0); html = `<div class="gw">${Array.from({ length: c.n }, (_, j) => `<span class="gi" id="${id}g${j}">${person(EP.colors.fi, 1.55)}${j < bl ? `<span class="gb" id="${id}g${j}b">${person(EP.colors.sv, 1.55)}</span>` : ""}</span>`).join("")}</div><div class="cap" id="${id}cap">${esc(c.caption)}</div>`; extra = { n: c.n, blue: c.blue, blueFrom: c.blueFrom || c.blue, reAt: c.reAt || 0, cap2: c.caption2 || null }; }
   else if (c.type === "chart") { cls = "card chart"; const mx = Math.max(...c.bars.map((b) => b[1])); html = `<div class="kick">${esc(c.caption)}</div><div class="bars">${c.bars.map((b, j) => `<div class="bc"><div class="bv">${esc(b[2])}</div><div class="bb" id="${id}b${j}" style="height:${(b[1] / mx * 330).toFixed(0)}px"></div><div class="bl">${esc(b[0])}</div></div>`).join("")}</div>`; extra = { n: c.bars.length }; }
   else if (c.type === "versus") { cls = "card vs"; html = `<div class="vsr"><div><div class="vy">${esc(c.a[0])}</div><div class="vn">${esc(c.a[1])}</div></div><div class="va">→</div><div><div class="vy">${esc(c.b[0])}</div><div class="vn">${esc(c.b[1])}</div></div></div><div class="cap">${esc(c.caption)}</div>`; }
   else if (c.type === "quote") { cls = "card quote"; html = `<div class="kick">${esc(c.kicker)}</div><div class="qt">“${esc(c.text)}”</div>`; }
@@ -150,13 +168,29 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   else if (c.type === "chapter") { cls = "chap"; html = `<div class="chn">CHAPTER ${c.num}</div><div class="cht">${esc(c.title)}</div>`; }
   else if (c.type === "title") { cls = "titlec"; html = `<div class="tk">LINGODUDE</div><div class="tt">${EP.cardTitle.map(esc).join("<br>")}</div>`; }
   else if (c.type === "end") { cls = "endc"; html = `<div class="el">${logoSvg(120)}</div><div class="et">Which minority language should we map next?</div><div class="es">Every voice in this video is a real recording. Credits in the description.</div>`; }
+  else if (c.type === "portrait") { cls = "card port"; html = `<div class="pf${c.mystery ? " myst" : ""}" style="${c.mystery ? "" : `background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 25%"};background-size:${c.zoom || "cover"}`}">${c.mystery ? `<svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20" fill="#2b2118"/><path d="M14 100 a36 34 0 0 1 72 0z" fill="#2b2118"/><text x="50" y="45" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="30" fill="#f6f1e6">?</text></svg>` : ""}</div><div class="pt"><div class="pn">${esc(c.name)}</div><div class="pr">${hl(c.role)}</div></div>`; }
+  else if (c.type === "doc3d" || c.type === "docflat") {
+    const [iw, ih] = imgWH(c.img), ph = c.type === "doc3d" ? 860 : 700, pw = Math.round(ph * iw / ih), [x0, y0, x1, y1] = c.hl;
+    cls = c.type === "doc3d" ? "docz" : "card flat";
+    const paper = `<div class="paper" id="${id}p" style="width:${pw}px;height:${ph}px"><img src="${IMG(c.img)}" style="width:100%;height:100%"><div class="hlr" id="${id}h" style="left:${x0 * 100}%;top:${y0 * 100}%;height:${(y1 - y0) * 100}%;width:0"></div></div>`;
+    html = c.type === "doc3d" ? `<div class="desk"></div><div class="dstage" id="${id}s">${paper}</div><div class="dcap"><span>${esc(c.kicker)}</span>${esc(c.title)}</div>` : `${paper}<div class="fcap"><span>${esc(c.kicker)}</span>${esc(c.title)}</div>`;
+    extra = { hw: (x1 - x0) * 100, hx: (x0 + x1) / 2, hy: (y0 + y1) / 2, pw, ph, full: c.type === "doc3d" };
+  }
+  else if (c.type === "photo") { cls = "card photo"; html = `<div class="ph" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="cap">${esc(c.caption)}</div>`; }
+  else if (c.type === "race") {
+    const X = (y) => 40 + (y - c.x0) / (c.x1 - c.x0) * 680, Y = (v) => 380 - v / c.max * 340;
+    const line = (s, j, col) => `<path id="${id}l${j}" d="M${s.pts.map(([y, v]) => X(y).toFixed(0) + "," + Y(v).toFixed(0)).join(" L")}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="0 1"/>`
+      + `<text id="${id}t${j}" x="${X(s.pts[s.pts.length - 1][0]) - 6}" y="${Y(s.pts[s.pts.length - 1][1]) - 20}" text-anchor="end" font-family="Fraunces" font-weight="900" font-size="34" fill="${col}" opacity="0">${esc(s.label)}</text>`;
+    html = `<div class="kick">${esc(c.caption)}</div><svg viewBox="0 0 760 420" style="width:720px;height:398px"><line x1="40" y1="380" x2="730" y2="380" stroke="#8a7d6c" stroke-width="2"/>${c.years.map((y) => `<text x="${X(y)}" y="412" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#3a3029">${y}</text>`).join("")}${c.series.map((s, j) => line(s, j, s.color)).join("")}</svg><div class="cap" style="font-size:24px">${esc(c.note)}</div>`;
+    cls = "card race"; extra = { n: c.series.length };
+  }
   else { html = `<div class="tx">${hl(c.text)}</div>`; }
   return { id, type: r.hear ? "hear" : c.type || "text", cls, html, tIn: r.t0 + (r.card?.type === "chapter" ? 0.15 : r.cam && !r.hear ? 0.9 : 0.25), tOut: r.t1 - (r.midroll ? 1.1 : 0.3), dim: ["chapter", "title", "end"].includes(c.type), ...extra };
 });
 
 // ───────── page ─────────
 const fontCss = ["fraunces/700.css", "fraunces/800.css", "fraunces/900.css", "fraunces/700-italic.css", "inter/700.css", "inter/800.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${furl(nm("@fontsource/" + f))}">`).join("");
-const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, CARDS: CARDS.map(({ html, cls, ...x }) => x) };
+const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, movers, bubbles, wipes, ribK, RIB, CARDS: CARDS.map(({ html, cls, ...x }) => x), CAP: Object.fromEntries(T.filter((r) => r.card || r.hear).map((r, i) => ["c" + i, r.card?.caption || ""])) };
 const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 *{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;background:#174a63;font-family:Inter}
 .a{position:absolute}#sea{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 48%,#2c7090 0%,#21607e 50%,#143a4f 100%)}
@@ -172,7 +206,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .kick{font:800 28px Inter;letter-spacing:.12em;color:#c8322b;margin-bottom:18px}
 .qt{font:italic 700 62px/1.2 Fraunces}.dt{font:900 66px/1.1 Fraunces;margin-bottom:16px}
 .doc{background:#fbf5e4;border:3px solid #cbb98f}
-.gw{display:grid;grid-template-columns:repeat(10,1fr);gap:6px 10px;justify-items:center}.gi{display:block}
+.gw{display:grid;grid-template-columns:repeat(10,1fr);gap:6px 10px;justify-items:center}.gi{display:block;position:relative}.gb{position:absolute;left:0;top:0}
 .bars{display:flex;align-items:flex-end;justify-content:space-between;height:430px;padding-top:10px}.bc{display:flex;flex-direction:column;align-items:center;width:104px}
 .bb{width:78px;background:#2f6fd0;border-radius:6px 6px 0 0;transform-origin:bottom}.bv{font:900 34px Fraunces;color:#c8322b;margin-bottom:8px}.bl{font:800 30px Inter;margin-top:10px;color:#3a3029}
 .vs{width:900px}.vsr{display:flex;align-items:center;justify-content:space-around;text-align:center}.vy{font:800 40px Inter;color:#3a3029}.vn{font:900 84px/1.1 Fraunces;color:#c8322b}.va{font:900 90px Fraunces;color:#1c1712}
@@ -191,6 +225,30 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 #kick{position:absolute;left:56px;top:48px;background:#fff;border-radius:30px;padding:10px 26px;font:800 28px Inter;letter-spacing:.12em;color:#1c1712;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #kick:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#c8322b;margin-right:14px;vertical-align:2px}
 #logo{position:absolute;right:34px;bottom:26px;background:rgba(22,24,43,.82);border-radius:14px;padding:6px 14px 2px}
+.ic,.mv{position:absolute;transform:translate(-50%,-100%)}.mv{z-index:2}
+.bub{position:absolute;background:#f6f1e6;border-radius:12px;padding:10px 20px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);transform-origin:20% 100%;white-space:nowrap}
+.bub:after{content:"";position:absolute;left:26px;bottom:-14px;border:9px solid transparent;border-top:14px solid #f6f1e6}
+.bub b{display:block;font:italic 900 46px/1.05 Fraunces;color:#1c1712}.bub span{display:block;font:700 26px Inter;color:#5a4f45;margin-top:2px}
+.lab .alt{position:absolute;left:0;top:0}
+.port{display:flex;gap:40px;align-items:center;width:900px}.pf{flex:none;width:250px;height:310px;border-radius:50%;background-color:#d8ccb4;border:7px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3);overflow:hidden}
+.pf.myst{background:#cdbfa5;display:flex;align-items:flex-end;justify-content:center}.pf.myst svg{width:230px;height:230px}
+.pn{font:900 58px/1.05 Fraunces}.pr{font:800 30px/1.3 Inter;letter-spacing:.05em;text-transform:uppercase;color:#3a3029;margin-top:14px}
+.docz{position:absolute;inset:0;overflow:hidden}.desk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#6b4a2f 0%,#4a3220 55%,#2a1c11 100%)}
+.dstage{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.paper{position:relative;box-shadow:0 30px 60px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4);background:#efe6d0}
+.dstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.hlr{position:absolute;background:rgba(255,214,0,.42);mix-blend-mode:multiply;border-radius:4px}
+.dcap,.fcap{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#f6f1e6;border-radius:10px;padding:14px 30px;font:900 40px Fraunces;color:#1c1712;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap}
+.dcap span,.fcap span{display:block;font:800 22px Inter;letter-spacing:.14em;color:#c8322b;margin-bottom:4px}
+.flat{background:transparent;box-shadow:none;padding:0;width:auto}.flat .paper{border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.flat .fcap{position:relative;left:0;bottom:auto;transform:none;display:inline-block;margin-top:-26px;margin-left:30px}
+.photo{width:900px;padding:18px}.photo .ph{width:864px;height:560px;border-radius:6px;background-size:cover}.photo .cap{margin:16px 10px 4px}
+.race{width:860px}
+#rib{position:absolute;left:56px;bottom:30px;width:1440px;height:60px}#rib .bar{position:absolute;left:0;right:0;top:0;height:16px;border-radius:8px;overflow:hidden;display:flex;box-shadow:0 4px 12px rgba(0,0,0,.35);background:#555}
+#rib .seg{height:100%}#rib .tk{position:absolute;top:22px;transform:translateX(-50%);font:800 20px Inter;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+#ribm{position:absolute;top:-9px;width:6px;height:34px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 0 3px #c8322b,0 4px 10px rgba(0,0,0,.5)}
+#wipe{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.5)}
+#wipe div{position:absolute;top:150px;white-space:nowrap;background:#fff;border-radius:8px;padding:8px 18px;font:900 40px Fraunces;color:#1c1712;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #tex{position:absolute;inset:0;background:url(${furl(path.join(HERE, "cache", "longform", "paper.png"))});background-size:800px;mix-blend-mode:multiply;opacity:.28;pointer-events:none}
 </style>
 <div id="sea"></div>
@@ -202,8 +260,11 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 <path id="route" d="" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
 </g></svg>
 <div id="tex"></div>
-<div id="labs">${labelSets.map((s, i) => s.items.map((it, j) => `<div class="lab${it.big ? "" : " s"}" id="L${i}_${j}">${esc(it.txt)}</div>`).join("")).join("")}<div class="lab s" id="lineLab"></div></div>
-<div id="icons">${iconSets.map((s, i) => s.items.map((it, j) => `<div class="ic" id="I${i}_${j}">${person(it.color, 1.25, true)}</div>`).join("")).join("")}</div>
+<div id="labs">${labelSets.map((s, i) => s.items.map((it, j) => `<div class="lab${it.big ? "" : " s"}" id="L${i}_${j}">${it.txt.includes("|") ? `<span id="L${i}_${j}a">${esc(it.txt.split("|")[0])}</span><span class="alt" id="L${i}_${j}b" style="opacity:0">${esc(it.txt.split("|")[1])}</span>` : esc(it.txt)}</div>`).join("")).join("")}<div class="lab s" id="lineLab"></div></div>
+<div id="icons">${iconSets.map((s, i) => s.items.map((it, j) => `<div class="ic" id="I${i}_${j}">${walker(`I${i}_${j}`, it.color)}</div>`).join("")).join("")}${movers.map((m, i) => `<div class="mv" id="M${i}">${m.sea && m.k === Math.floor(m.n / 2) ? boat : ""}${walker(`M${i}`, m.color)}</div>`).join("")}</div>
+<div id="bubs">${bubbles.map((b, i) => `<div class="bub" id="B${i}" style="opacity:0"><b>${esc(b.a)}</b><span>${esc(b.b)}</span></div>`).join("")}</div>
+<div id="wipe" style="opacity:0"><div id="wipeL" style="right:22px"></div><div id="wipeR" style="left:22px"></div></div>
+<div id="rib" style="opacity:0"><div class="bar">${RIB.segs.map(([a, b, col]) => `<div class="seg" style="width:${((b - a) / (RIB.x1 - RIB.x0) * 100).toFixed(2)}%;margin-left:${a === RIB.segs[0][0] ? ((a - RIB.x0) / (RIB.x1 - RIB.x0) * 100).toFixed(2) : 0}%;background:${col}"></div>`).join("")}</div>${RIB.ticks.map((y) => `<div class="tk" style="left:${((y - RIB.x0) / (RIB.x1 - RIB.x0) * 100).toFixed(2)}%">${y}</div>`).join("")}<div id="ribm"></div></div>
 <div id="dim"></div>
 <div id="kick"></div><div id="year"></div>
 ${CARDS.map((c) => `<div class="${c.cls}" id="${c.id}" style="opacity:0">${c.html}</div>`).join("")}
@@ -244,20 +305,47 @@ window.setT = (t) => {
     S(el, "@d", k.v.d); const p = eout(cl((t - k.t - 0.6) / 1.6)); S(el, "@pathLength", "1"); S(el, "@stroke-dasharray", id === "line" ? (p < 1 ? p.toFixed(3) + " 1" : "0.018 0.012") : p.toFixed(3) + " 1");
     if (id === "line") { const [x, y] = sp(k.v.at); const l = $("lineLab"); S(l, "text", k.v.label); S(l, "left", (x + 150).toFixed(0) + "px"); S(l, "top", (y + 10).toFixed(0) + "px"); S(l, "opacity", cl((t - k.t - 1.6) / 0.4).toFixed(2)); }
   }
-  D.labelSets.forEach((s, i) => { const o = vis(t, s.tIn, s.tOut, 0.4, 0.3); s.items.forEach((it, j) => { const el = $("L" + i + "_" + j); S(el, "opacity", o.toFixed(2)); if (o > 0) { const [x, y] = sp(it.p); S(el, "left", x.toFixed(0) + "px"); S(el, "top", y.toFixed(0) + "px"); } }); });
-  D.iconSets.forEach((s, i) => s.items.forEach((it, j) => { const el = $("I" + i + "_" + j); const o = vis(t, s.tIn + j * 0.05, s.tOut, 0.3, 0.3); S(el, "opacity", o.toFixed(2)); if (o > 0) { const [x, y] = sp(it.p); const sc = 0.4 + 0.6 * eout(cl((t - s.tIn - j * 0.05) / 0.3)); S(el, "left", (x + it.dx).toFixed(0) + "px"); S(el, "top", (y + it.dy + 20).toFixed(0) + "px"); S(el, "transform", "translate(-50%,-100%) scale(" + sc.toFixed(2) + ")"); } }));
+  D.labelSets.forEach((s, i) => { const o = vis(t, s.tIn, s.tOut, 0.4, 0.3); s.items.forEach((it, j) => { const el = $("L" + i + "_" + j); S(el, "opacity", o.toFixed(2)); if (o > 0) { const [x, y] = sp(it.p); S(el, "left", x.toFixed(0) + "px"); S(el, "top", y.toFixed(0) + "px");
+    if (it.flip) { const ph = (t - s.tIn) / 2.6, f = Math.floor(ph) % 2, q = cl((ph - Math.floor(ph)) * 2.6 / 0.4); const vb = ph < 1 ? 0 : (f === 1 ? q : 1 - q); S($("L" + i + "_" + j + "a"), "opacity", (1 - vb).toFixed(2)); S($("L" + i + "_" + j + "b"), "opacity", vb.toFixed(2)); } } }); });
+  const tq = Math.floor(t * 12) / 12;
+  const legs = (id, sw, flip) => { S($(id + "a"), "@transform", "rotate(" + sw.toFixed(0) + " 12 29)"); S($(id + "b"), "@transform", "rotate(" + (-sw).toFixed(0) + " 12 29)"); S($(id + "f"), "@transform", flip ? "translate(24 0) scale(-1 1)" : ""); };
+  const W0 = D.wipes.find((w) => t >= w.tIn && t <= w.tOut), wx = W0 ? 260 + 1560 * ease(cl((t - W0.tA) / (W0.tB - W0.tA))) : -1;
+  D.iconSets.forEach((s, i) => s.items.forEach((it, j) => { const id = "I" + i + "_" + j, el = $(id); let o = vis(t, s.tIn + j * 0.05, s.tOut, 0.3, 0.3);
+    if (o > 0) { const [x, y] = sp(it.p); const w = 0.45 + (it.k % 5) * 0.07, ph = it.k * 1.7, dxw = 13 * Math.sin(w * tq + ph), v = Math.cos(w * tq + ph);
+      const sx = x + it.dx + dxw; if (wx >= 0 && !it.then && sx > wx) o = 0;
+      const sc = 0.4 + 0.6 * eout(cl((t - s.tIn - j * 0.05) / 0.3)); S(el, "left", sx.toFixed(0) + "px"); S(el, "top", (y + it.dy + 20).toFixed(0) + "px"); S(el, "transform", "translate(-50%,-100%) scale(" + sc.toFixed(2) + ")");
+      legs(id, 24 * Math.sin(tq * 9 + it.k) * Math.min(1, Math.abs(v) * 1.6), v < 0); }
+    S(el, "opacity", o.toFixed(2)); }));
+  D.movers.forEach((m, i) => { const id = "M" + i, el = $(id), o = vis(t, m.tA - 0.3, m.tOut, 0.3, 0.3); S(el, "opacity", o.toFixed(2)); if (o <= 0) return;
+    const p = ease(cl((t - m.tA) / Math.max(0.5, m.tB - m.tA))), a = sp(m.a), b = sp(m.b), off = (m.k - (m.n - 1) / 2) * 36;
+    S(el, "left", (a[0] + (b[0] - a[0]) * p + off).toFixed(0) + "px"); S(el, "top", (a[1] + (b[1] - a[1]) * p + 14).toFixed(0) + "px");
+    const moving = p > 0 && p < 1 && !m.sea; legs(id, moving ? 26 * Math.sin(tq * 10 + m.k) : 0, b[0] < a[0]); });
+  D.bubbles.forEach((b, i) => { const el = $("B" + i), o = vis(t, b.tIn, b.tOut, 0.25, 0.3); S(el, "opacity", o.toFixed(2)); if (o <= 0) return; const [x, y] = sp(b.p);
+    S(el, "left", (x - 30).toFixed(0) + "px"); S(el, "top", (y - 80).toFixed(0) + "px"); S(el, "transform", "translate(0,-100%) scale(" + (0.6 + 0.4 * eout(cl((t - b.tIn) / 0.3))).toFixed(2) + ")"); });
+  if (W0) { S($("wipe"), "opacity", vis(t, W0.tIn, W0.tOut).toFixed(2)); S($("wipe"), "left", wx.toFixed(0) + "px"); S($("wipeL"), "text", W0.now); S($("wipeR"), "text", W0.then); S($("wipeL"), "opacity", cl((wx - 600) / 200).toFixed(2)); S($("wipeR"), "opacity", cl((1700 - wx) / 200).toFixed(2)); } else S($("wipe"), "opacity", "0");
   const y = step(D.yearK, t); S($("year"), "text", y && y.v ? y.v : ""); S($("year"), "opacity", y && y.v ? cl((t - y.t) / 0.3).toFixed(2) : "0");
   const kk = step(D.kickK, t); S($("kick"), "text", kk && kk.v ? kk.v : ""); S($("kick"), "opacity", kk && kk.v ? cl((t - kk.t - 4.4) / 0.4).toFixed(2) : "0");
-  let dim = 0, sub = "", subO = 0;
+  let dim = 0, sub = "", subO = 0, cover = 0;
   for (const C of D.CARDS) {
     const el = $(C.id), o = vis(t, C.tIn, C.tOut); S(el, "opacity", o.toFixed(2));
     const centred = C.dim, base = centred ? "translate(-50%,-50%)" : "translateY(-50%)";
     if (C.dim) dim = Math.max(dim, o);
+    if (C.dim || C.full || C.type === "hear") cover = Math.max(cover, o);
     if (o <= 0) continue;
-    S(el, "transform", base + " scale(" + (0.94 + 0.06 * eout(cl((t - C.tIn) / 0.35))).toFixed(3) + ")");
+    if (C.full) S(el, "transform", "none");
+    else if (C.type === "docflat") S(el, "transform", "translateY(-50%) translateX(" + (-140 * (1 - eout(cl((t - C.tIn) / 0.5)))).toFixed(0) + "px) rotate(-2deg)");
+    else S(el, "transform", base + " scale(" + (0.94 + 0.06 * eout(cl((t - C.tIn) / 0.35))).toFixed(3) + ")");
+    if (C.type === "doc3d" || C.type === "docflat") {
+      const hq = eout(cl((t - C.tIn - 1.1) / 0.9)); S($(C.id + "h"), "width", (C.hw * hq).toFixed(1) + "%");
+      if (C.full) { const p = cl((t - C.tIn) / Math.max(2, C.tOut - C.tIn)), e = ease(p), k = 0.3 * e, sc = 0.82 + 0.26 * e;
+        S($(C.id + "s"), "transform", "translate(" + ((0.5 - C.hx) * C.pw * k * sc).toFixed(0) + "px," + ((0.5 - C.hy) * C.ph * k * sc - 20).toFixed(0) + "px) perspective(1800px) rotateX(" + (24 - 18 * e).toFixed(1) + "deg) rotateZ(" + (-3 + 2 * e).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")"); }
+    }
+    if (C.type === "race") for (let j = 0; j < C.n; j++) { const q = eout(cl((t - C.tIn - 0.4 - j * 0.5) / 2.2)); S($(C.id + "l" + j), "@stroke-dasharray", q.toFixed(3) + " 1"); S($(C.id + "t" + j), "@opacity", cl((t - C.tIn - 2.4 - j * 0.5) / 0.4).toFixed(2)); }
     const p = cl((t - C.tIn - 0.2) / 1.2);
     if (C.type === "number") { const v = C.from + (C.to - C.from) * eout(p); S($(C.id + "n"), "text", C.pre + v.toFixed(C.dec) + C.suf); }
-    if (C.type === "grid") for (let j = 0; j < C.n; j++) S($(C.id + "g" + j), "opacity", cl((t - C.tIn - 0.3 - j * 0.025) / 0.2).toFixed(2));
+    if (C.type === "grid") { const nb = C.reAt && t > C.tIn + C.reAt ? C.blueFrom - Math.round((C.blueFrom - C.blue) * eout(cl((t - C.tIn - C.reAt) / 1.6))) : C.blueFrom;
+      for (let j = 0; j < C.n; j++) { S($(C.id + "g" + j), "opacity", cl((t - C.tIn - 0.3 - j * 0.025) / 0.2).toFixed(2)); const gb = $(C.id + "g" + j + "b"); if (gb) S(gb, "opacity", j < nb ? "1" : "0"); }
+      if (C.cap2 && C.reAt) S($(C.id + "cap"), "text", t > C.tIn + C.reAt + 0.8 ? C.cap2 : D.CAP[C.id]); }
     if (C.type === "chart") for (let j = 0; j < C.n; j++) S($(C.id + "b" + j), "transform", "scaleY(" + eout(cl((t - C.tIn - 0.4 - j * 0.35) / 0.8)).toFixed(3) + ")");
     if (C.type === "hear") {
       const q = cl((t - C.clipT) / C.clipD); S($(C.id + "f"), "width", (Math.round(q * 100) ).toFixed(0) + "%");
@@ -266,6 +354,8 @@ window.setT = (t) => {
     }
   }
   S($("dim"), "opacity", (dim * 1).toFixed(2));
+  const rk = step(D.ribK, t), rp = (t2) => { const K = D.ribK; let i = -1; for (let j = 0; j < K.length; j++) if (K[j].t <= t2) i = j; if (i < 0) return K[0].v; if (i === 0) return K[0].v; const e = ease(cl((t2 - K[i].t) / 1.2)); return K[i - 1].v + (K[i].v - K[i - 1].v) * e; };
+  S($("rib"), "opacity", (rk ? Math.min(cl((t - 3) / 0.6), 1 - cover) : 0).toFixed(2)); if (rk) S($("ribm"), "left", (((rp(t) - D.RIB.x0) / (D.RIB.x1 - D.RIB.x0)) * 100).toFixed(2) + "%");
   S($("sub"), "text", sub); S($("sub"), "opacity", subO.toFixed(2));
   return SIG.join("|");
 };
@@ -289,7 +379,10 @@ for (const k of ["jenni", "aland", "narpes", "helsinki"]) {
   cred.push(`${label}: "${f.replace(/\.[a-z0-9]+$/i, "")}" by ${SLS[f] || m.artist}, ${m.license}, ${page_(f)}`);
 }
 for (const f of [...new Set(Object.values(EP.music.acts))]) cred.push(`Music: "${f.replace(/ \(ISRC.*\)\.mp3$/, "")}" by Kevin MacLeod (incompetech.com), ${scoreMeta[f].license}`);
-cred.push("Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/");
+{ const im = JSON.parse(fs.readFileSync(path.join(imgDir, "meta.json"))); const used = new Set(EP.beats.map((b) => b.card?.img).filter(Boolean).map((f) => f.replace("_face", "")));
+  cred.push("Documents, portraits and photos (all via Wikimedia Commons):");
+  for (const [f, m] of Object.entries(im)) if (used.has(f)) cred.push(`${m.what}: ${m.artist}, ${m.license}, ${page_(m.file.replace(/^File:/, ""))}`); }
+cred.push("Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/ , https://creativecommons.org/licenses/by-sa/4.0/");
 cred.push("Map data: Natural Earth (public domain) via world-atlas. Swedish-speaking areas drawn by LingoDude (approximate).");
 fs.writeFileSync(path.join(OUT, "longform_finland_credits.txt"), cred.join("\n") + "\n");
 

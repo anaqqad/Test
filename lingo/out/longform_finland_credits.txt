@@ -8,5 +8,17 @@ Music: "Teller of the Tales" by Kevin MacLeod (incompetech.com), CC BY 3.0
 Music: "Echoes of Time" by Kevin MacLeod (incompetech.com), CC BY 3.0
 Music: "Ossuary 6 - Air" by Kevin MacLeod (incompetech.com), CC BY 3.0
 Music: "Mesmerize" by Kevin MacLeod (incompetech.com), CC BY 3.0
-Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/
+Documents, portraits and photos (all via Wikimedia Commons):
+Treaty of Nöteborg (1323), later Russian copy: unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Dogovor-1323.jpg
+Treaty of Fredrikshamn (Hamina), 1809, last page with signatures: signed by Nikolai Rumyantsev and David Alopaeus for Russia, Curt von Stedingk for Sweden, Public domain, https://commons.wikimedia.org/wiki/File:Treaty_of_Fredrikshamn_last_page_signatures.jpg
+Language Decree of 1863 (Suomen Suuriruhtinanmaan Asetus-Kokous No 26): Alexander II of Russia, Public domain, https://commons.wikimedia.org/wiki/File:Kieliasetus1863a.jpg
+Saima, first issue, 4 January 1844: J. V. Snellman (editor), Public domain, https://commons.wikimedia.org/wiki/File:Saima_First_Issue.png
+Hufvudstadsbladet No 1, 1864: unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Husis_No_1.jpg
+Kalevala, title page of the 1835 edition: Elias Lönnrot, Public domain, https://commons.wikimedia.org/wiki/File:Kalevala1.jpg
+Elias Lönnrot: unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Elias_L%C3%B6nnrot_portrait.jpg
+J. V. Snellman, 1849: Oskar Nylander, Public domain, https://commons.wikimedia.org/wiki/File:JV_Snellman_(Nylander)_1849.jpg
+Johan Ludvig Runeberg, 1863: Jonnmann (Wikimedia Commons), CC BY 3.0, https://commons.wikimedia.org/wiki/File:Johan_Ludvig_Runeberg_1863.jpg
+Tove Jansson, 1956: Reino Loppinen, Public domain, https://commons.wikimedia.org/wiki/File:Tove_Jansson_1956.jpg
+Bilingual street sign Telakkakatu / Docksgatan, Helsinki: Coen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bilingual_street_sign_of_Telakkakatu_in_Punavuori%2C_Helsinki%2C_Finland%2C_2021.jpg
+Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/ , https://creativecommons.org/licenses/by-sa/4.0/
 Map data: Natural Earth (public domain) via world-atlas. Swedish-speaking areas drawn by LingoDude (approximate).
