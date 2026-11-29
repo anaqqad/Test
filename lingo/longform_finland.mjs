@@ -37,6 +37,17 @@ for (const [k, c] of Object.entries(EP.clips)) {
   CLIP[k] = { ...c, wav: out, d: dur(out) };
 }
 
+// ───────── narration: Kokoro lines from longform_tts.py, levelled to -16 LUFS like the recordings ─────────
+const VOICE = opt("voice", "am_michael"), VODIR = path.join(CACHE, "vo_" + VOICE), VO16 = path.join(CACHE, "vo16_" + VOICE);
+fs.mkdirSync(VO16, { recursive: true });
+function VOLINE(id) {
+  const src = path.join(VODIR, id + ".wav"), out = path.join(VO16, id + ".wav");
+  if (!fs.existsSync(src)) throw new Error(`no narration for ${id}: python3.11 longform_tts.py ${key} --voice ${VOICE}`);
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs)
+    spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-2:LRA=11", out]);
+  return { wav: out, d: dur(out) };
+}
+
 // ───────── timeline ─────────
 const words = (s) => String(s || "").replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
 const LEAD = 1.7, TAIL = 1.5;
@@ -58,6 +69,10 @@ for (const B of EP.beats) {
   if (B.cam) lastCam = B.cam;
   if (B.act !== undefined) act = B.act;
   const row = { ...B, act, t0: t, d };
+  if (B.say) { // narration: starts after the card lands (or the camera settles); the beat lasts at least as long as the line
+    const v = VOLINE(B.id), lead = camMove ? 1.0 : 0.5;
+    row.voT = t + lead; row.vo = v.wav; d = row.d = Math.max(d, lead + v.d + 0.7);
+  }
   if (B.hear) row.clipT = t + LEAD;
   t += d;
   if (B.midroll) t += 0.8; // a breath at the act break (mid-roll point)
@@ -307,6 +322,8 @@ async function thumb(b) {
 function mix() {
   const items = [];
   for (const r of T) if (r.hear) items.push({ f: CLIP[r.hear].wav, t: r.clipT, gain: 1 });
+  for (const r of T) if (r.vo) items.push({ f: r.vo, t: r.voT, gain: 1 });
+  const BED = 0.1; // music about 27 dB under the narration (blueprint: at most -30 dB under speech is fine; owner: no loud music)
   // one bed per act, silent from 0.8 s before to 0.6 s after each recording
   const actStart = {}; for (const r of T) if (actStart[r.act] === undefined) actStart[r.act] = r.t0;
   const acts = Object.keys(actStart).map(Number).sort((a, b) => a - b);
@@ -317,7 +334,7 @@ function mix() {
     if (!fs.existsSync(lv)) spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-23:TP=-4:LRA=9", lv]);
     const s = actStart[a], e = a === acts[acts.length - 1] ? TOTAL : actStart[a + 1];
     const holes = T.filter((r) => r.hear && r.clipT >= s && r.clipT < e).map((r) => [r.clipT - 0.8, r.clipT + CLIP[r.hear].d + 0.6]);
-    let cur = s; for (const [h0, h1] of [...holes, [e, e]]) { if (h0 - cur > 1) items.push({ bed: lv, t: cur, off: cur - s, d: h0 - cur, fin: cur === s ? 2.0 : 1.5, fout: 1.6, gain: 1 }); cur = h1; }
+    let cur = s; for (const [h0, h1] of [...holes, [e, e]]) { if (h0 - cur > 1) items.push({ bed: lv, t: cur, off: cur - s, d: h0 - cur, fin: cur === s ? 2.0 : 1.5, fout: 1.6, gain: BED }); cur = h1; }
   }
   const spec = path.join(CACHE, "mix.json"), out = path.join(CACHE, "mix.wav");
   fs.writeFileSync(spec, JSON.stringify({ total: TOTAL, items }));

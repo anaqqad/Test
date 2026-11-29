@@ -19,13 +19,20 @@ SAY = {  # what Kokoro reads instead (the on-screen text is unchanged)
     # v5 (malta4 board rebuild)
     "kitāb": "kitahb", "zàgara": "zah-gara", "zahra": "zah-ra", "Nicosia": "Nee-ko-zee-a", "San Fratello": "San Fra-tello",
     "Brandano de Caxaro": "Brandahno, deh Kasharo",
+    # finland (Finland Swedish long-form)
+    "Nöteborg": "Nur-teh-borg", "Hamina": "Hah-mee-na", "Helsingfors": "Hel-sing-fors", "Elias Lönnrot": "Eh-lee-as Lurn-root",
+    "Kalevala": "Kah-leh-vah-lah", "Saima": "Sigh-ma", "Johan Vilhelm": "Yo-hahn Vil-helm", "Johan Ludvig": "Yo-hahn Lood-vig",
+    "Runeberg": "Roo-neh-bairy", "Uusimaa": "Oo-see-mah", "Åboland": "Oh-bo-land", "Åland": "Oh-land", "Åland's": "Oh-land's",
+    "Närpes": "Nair-pes", "Eckerö": "Ek-keh-rur", "Hufvudstadsbladet": "Hoo-vood-stads-blah-det", "Vårt land": "Vort land",
+    "Svenska Yle": "Sven-ska Ew-leh", "Yle": "Ew-leh", "Tove Jansson": "Toh-veh Yahn-son", "Jenni": "Yenni", "Turku": "Toor-koo",
+    "Nyland": "Nee-land", "Edvin": "Ed-veen",
 }
 
 ap = argparse.ArgumentParser()
 ap.add_argument("key"); ap.add_argument("--voice", required=True); ap.add_argument("--speed", type=float, default=1.0)
 ap.add_argument("--only", default=""); ap.add_argument("--force", action="store_true")
 a = ap.parse_args()
-ep = json.loads(subprocess.run(["node", "-e", f"import('./longform/{a.key}/episode.mjs').then(m=>console.log(JSON.stringify([...Object.values(m.default.openings||{{}}).flat(),...m.default.lines].filter(l=>l.say).map(l=>({{id:l.id,say:l.say}})))))"],
+ep = json.loads(subprocess.run(["node", "-e", f"import('./longform/{a.key}/episode.mjs').then(m=>console.log(JSON.stringify([...Object.values(m.default.openings||{{}}).flat(),...(m.default.lines||[]),...(m.default.beats||[])].filter(l=>l.say).map(l=>({{id:l.id,say:l.say}})))))"],
                                cwd=HERE, capture_output=True, text=True, check=True).stdout)
 vname = os.path.splitext(os.path.basename(a.voice))[0]
 out = os.path.join(HERE, "cache", "longform", a.key, "vo_" + vname); os.makedirs(out, exist_ok=True)  # one folder per voice

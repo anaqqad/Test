@@ -1,4 +1,4 @@
-// Long-form episode (Blueprint 04, cards only, no narration): "Why Did Sweden Rule Finland for Over 550 Years but
+// Long-form episode (Blueprint 04, cards + narration): "Why Did Sweden Rule Finland for Over 550 Years but
 // Leave Only About 5% Swedish Speakers?"   Render: node longform_finland.mjs [--still 10,200] [--thumb]
 // One beat = one card (or one recording). Map state (cam, fill, icons, year, kicker) persists until a beat changes it.
 // Every fact on a card is sourced in ideas/longform_finland_swedish/sources.md. *word* = highlighted.
@@ -23,6 +23,89 @@ const ICONS_OLD = [
   { at: [21.75, 63.15], n: 3, color: C.sv }, { at: [24.4, 60.25], n: 3, color: C.sv }, { at: [22.0, 60.25], n: 3, color: C.sv }, { at: [19.95, 60.2], n: 2, color: C.sv },
   { at: [25.5, 62.2], n: 6, color: C.fi }, { at: [26.5, 64.6], n: 3, color: C.fi }, { at: [23.8, 61.6], n: 4, color: C.fi }, { at: [27.5, 61.2], n: 3, color: C.fi },
 ];
+
+// Narration (Kokoro am_michael, the voice the owner chose for Malta): one line per beat, read by longform_tts.py.
+// Only facts already on the cards (sourced in sources.md). Numbers are written out so the voice reads them right.
+const SAY = {
+  h1: "For more than five hundred and fifty years, Finland was part of the Kingdom of Sweden.",
+  h2: "Swedish became the language of the courts, of government, and of higher education.",
+  h3: "And yet today, only about five percent of people in Finland have Swedish as their first language.",
+  h4: "Picture a hundred people in Finland. About five of them grew up speaking Swedish.",
+  h5: "And here's the twist. During all those centuries of Swedish rule, most people in Finland spoke Finnish.",
+  h6: "The Swedish speakers lived mostly on the coast and on the islands. And that's where they still live today.",
+  h7: "So why did more than five centuries of Swedish rule leave only about five percent Swedish speakers? Let's find out.",
+  a0: "Chapter one. How Swedish came to Finland.",
+  a1: "The traditional story starts with a Swedish crusade to south-west Finland, in the eleven-fifties.",
+  a2: "But historians think that crusade most likely never happened.",
+  a3: "What we do have is written evidence of Swedish rule in Finland from the middle of the twelve-hundreds.",
+  a4: "In thirteen twenty-three, the Treaty of Nöteborg was the first treaty to draw a border between Sweden and Novgorod.",
+  a5: "Swedish settlers came by sea, to the coast and to the archipelago. Estimates speak of thousands of colonists.",
+  a6: "In those coastal areas, Finnish speakers became a minority.",
+  a7: "But inland, people kept on speaking Finnish.",
+  a8: "And Finnish is a very different language. It's Uralic, related to Estonian and Karelian, and distantly to Hungarian. Swedish is Germanic, like English and German. Here's what Finnish sounds like. This is Jenni.",
+  a10: "From the sixteenth century, Swedish was the main language of the courts, the administration, and higher education.",
+  a11: "Finnish took in about eleven hundred Swedish loanwords, many of them originally from Latin or Greek.",
+  a12: "Sweden's new law code of seventeen thirty-four was also translated into Finnish, so that Finnish speakers could understand it.",
+  a13: "In the seventeen-hundreds, almost twenty percent of the people spoke Swedish.",
+  a14: "Now let's go to Åland, the islands between Sweden and Finland. Its dialects are close to the Swedish of nearby Sweden. Listen to Gustav, recorded in Eckerö in nineteen seventy-one.",
+  b0: "Chapter two. Eighteen-oh-nine. The rule changes.",
+  b1: "In eighteen-oh-eight, Sweden and Russia went to war. It's known as the Finnish War.",
+  b2: "On the seventeenth of September, eighteen-oh-nine, the Treaty of Hamina handed Finland to the Russian Empire.",
+  b3: "Finland became the Grand Duchy of Finland, autonomous, under the Russian tsar.",
+  b4: "But here's the surprise. Swedish stayed the only language of the administration.",
+  b5: "At that time, about fifteen percent of the population spoke Swedish.",
+  b6: "In eighteen-twelve, the capital moved from Turku to Helsinki, closer to Saint Petersburg, to reduce Swedish influence.",
+  b7: "And Helsinki was then a mainly Swedish-speaking town, called Helsingfors.",
+  b8: "In eighteen thirty-five, Elias Lönnrot published the Kalevala, an epic compiled from Finnish folk poetry.",
+  b9: "In eighteen forty-four, Johan Vilhelm Snellman started a newspaper called Saima.",
+  b10: "He argued that Finnish should take over from Swedish, in schools and in government.",
+  b11: "And Snellman's own mother tongue was Swedish. So was that of many of the early Finnish-language activists.",
+  b12: "On the thirtieth of July, eighteen sixty-three, a language decree of Tsar Alexander the Second raised Finnish to equal status with Swedish.",
+  b13: "From eighteen sixty-five, state offices had to serve the public in Finnish when asked.",
+  b14: "More and more secondary schools began teaching in Finnish.",
+  b15: "Finnish-speaking workers and students moved to Helsinki, and by nineteen hundred the city was mostly Finnish-speaking.",
+  b16: "By then, Swedish speakers were down to twelve point nine percent, out of two point six million people.",
+  b17: "In nineteen-oh-two, a second language decree made Finnish an official language of the administration.",
+  b18: "And in nineteen seventeen, the Grand Duchy ended. Finland became independent.",
+  c0: "Chapter three. Where Swedish survived.",
+  c1: "Today, Finland's Swedish speakers live mostly in four coastal areas.",
+  c2: "Ostrobothnia, on the west coast.",
+  c3: "Nyland, or Uusimaa in Finnish, the south coast around Helsinki.",
+  c4: "Åboland, the archipelago around Turku.",
+  c5: "And Åland. The shaded areas on the map are approximate.",
+  c6: "Everywhere else, Finnish is the everyday language.",
+  c7: "Åland has its own story. In nineteen nineteen, ninety-six point four percent of its voters signed a petition to join Sweden.",
+  c8: "But Finland kept Åland, and in nineteen twenty-one the League of Nations confirmed its autonomy.",
+  c9: "Today, Swedish is Åland's only official language, and eighty-five percent of its people speak it as their first language.",
+  c10: "Back on the mainland, this is Närpes, in Ostrobothnia. Until twenty sixteen, it was the last Swedish-only municipality on the mainland.",
+  c11: "Its dialect is known to be hard to understand, even for other Swedish speakers. Listen to Edvin, recorded in nineteen eighty-two.",
+  c13: "In Helsinki, about five and a half percent of the people are native Swedish speakers.",
+  c14: "There, Swedish and Finnish live side by side, and many Swedish speakers are bilingual. This is a young woman from Helsinki, recorded in two thousand six.",
+  c16: "One thing you might notice: most Finland Swedish has no tonal word accent, unlike most of the Swedish spoken in Sweden.",
+  d0: "Chapter four. The number.",
+  d1: "Here's the share of Swedish speakers in Finland over time. Almost twenty percent in the seventeen-hundreds. Fifteen in eighteen-oh-nine. Twelve point nine in nineteen hundred. Eight point six in nineteen fifty. Five point nine in nineteen ninety. And five point one today.",
+  d2: "But look at the number of people, not the share.",
+  d3: "In nineteen eighty, there were about three hundred thousand Swedish speakers. In twenty twenty-one, about two hundred and eighty-eight thousand.",
+  d4: "So the Swedish-speaking group barely shrank. The Finnish-speaking population simply grew much faster.",
+  d5: "In the second half of the nineteen-hundreds, many Finns moved to Sweden, and an estimated thirty to fifty percent of them were Swedish speakers.",
+  d6: "There's another reason. In Finland, you register one language: Finnish or Swedish. Not both.",
+  d7: "In bilingual families, about seventy percent register their children as Swedish-speaking, according to a two thousand seven estimate.",
+  d8: "And a first language is one thing. Speaking Swedish is another.",
+  d9: "Swedish is a compulsory subject in all Finnish schools, starting by sixth grade at the latest.",
+  d10: "In twenty twelve, forty-four percent of other Finnish citizens could hold a conversation in Swedish.",
+  e0: "Chapter five. What's left.",
+  e1: "Section seventeen of Finland's constitution says it plainly. The national languages of Finland are Finnish and Swedish.",
+  e2: "Authorities must provide for the needs of Finnish and Swedish speakers on an equal basis.",
+  e3: "Thirty-three of Finland's three hundred and eight municipalities are officially bilingual with Swedish.",
+  e4: "The public broadcaster Yle runs Svenska Yle, and Hufvudstadsbladet is a national Swedish-language daily newspaper.",
+  e5: "Even Finland's national anthem, Vårt land, was written in Swedish, by Johan Ludvig Runeberg, and only later translated into Finnish.",
+  e6: "And Tove Jansson, who created the Moomins, wrote in Swedish.",
+  e7: "So. Fifteen percent in eighteen-oh-nine. Five point one percent today.",
+  e8: "Swedish ruled Finland's courts and schools. But at home, most people always spoke Finnish.",
+  e9: "The Swedish speakers on the coast never left. And their language is still there.",
+  e10: "So, is five percent a small number, or a long survival? Tell us in the comments. And if you speak Finland Swedish, tell us where you're from.",
+};
+const withSay = (beats) => beats.map((b) => (SAY[b.id] ? { ...b, say: SAY[b.id] } : b));
 
 export default {
   key: "finland",
@@ -57,7 +140,7 @@ export default {
     helsinki: { file: "Finland Swedish Helsingfors Nyland dialect young woman SLS 2098 2006 5.oga", a: 143.6, b: 166.6, name: "HELSINKI SWEDISH", place: "Helsinki, Nyland · recorded 2006", year: "a woman aged 27", flag: "fi", wojak: "wojaks/s_swe_f.png",
       credit: "SLS 2098 2006:5 · CC BY 4.0", lines: [[0.2, "…even if you get really mad"], [2.8, "when the child asks for the seventeenth time:"], [7.1, "“Why, why, why, why, why?”"], [9.4, "You try. Okay, it’s really hard."], [12.4, "It’s easy when you can hand the children back"], [16.4, "and mum and dad come to get them."], [18.4, "“Finally! I’ve heard 777 whys in three hours.”"]] },
   },
-  beats: [
+  beats: withSay([
     // ───────── 0. HOOK ─────────
     { id: "h1", act: 0, cam: BALTIC, fill: { sweden: C.kingdom, finland: C.kingdom, aland: C.kingdom }, year: "1200s–1809",
       labels: [["SWEDEN", [15.5, 62.5]], ["FINLAND", [26.5, 63.5]], ["Stockholm", "stockholm"]],
@@ -172,5 +255,5 @@ export default {
     { id: "e8", card: { text: "Swedish ruled Finland’s *courts and schools*, but most people at home always spoke *Finnish*." } },
     { id: "e9", fill: { finland: null }, icons: ICONS_TODAY.slice(0, 4), card: { text: "The Swedish speakers on the *coast* never left. Their *language* is still there." } },
     { id: "e10", year: null, kicker: null, card: { type: "end" } },
-  ],
+  ]),
 };
