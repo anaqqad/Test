@@ -24,3 +24,6 @@ comments/
 song/out/
 incoming/
 sounds_data/phoible.csv
+
+# hand-held inserts: scans are copied from incoming/ (gitignored there too)
+lingo/handdoc/public/fin/doc_*.jpg

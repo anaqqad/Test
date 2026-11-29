@@ -18,6 +18,7 @@ import * as d3 from "d3-geo";
 import * as topo from "topojson-client";
 import { logoSvg } from "./render.mjs";
 
+const PY = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"); // Windows: `python`; ImageMagick calls go through img_tool.py (Pillow)
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const W = 1920, H = 1080, FPS = 30, OX = 270; // OX: map subject sits right of centre, cards on the left
 const args = process.argv.slice(2);
@@ -26,6 +27,8 @@ const has = (k) => args.includes("--" + k);
 const key = "finland";
 const EP = (await import(pathToFileURL(path.join(HERE, "longform", key, "episode.mjs")).href)).default;
 const CACHE = path.join(HERE, "cache", "longform", key), OUT = path.join(HERE, "out"), INC = path.join(HERE, "incoming", "longform_finland");
+const PAPER = path.join(HERE, "cache", "longform", "paper.png"); // grain texture, normally made by longform.mjs
+if (!fs.existsSync(PAPER)) { fs.mkdirSync(path.dirname(PAPER), { recursive: true }); spawnSync(PY, [path.join(HERE, "img_tool.py"), "paper", PAPER]); }
 fs.mkdirSync(path.join(CACHE, "clips"), { recursive: true }); fs.mkdirSync(path.join(OUT, "brand"), { recursive: true });
 const nm = (p) => path.join(HERE, "node_modules", p), furl = (p) => pathToFileURL(p).href;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -146,7 +149,7 @@ const yearNum = (v) => { if (!v) return null; const s = String(v); if (/today/.t
 const ribK = yearK.map((k) => ({ t: k.t, v: yearNum(k.v) })).filter((k) => k.v);
 const RIB = { x0: 1100, x1: 2030, segs: [[1150, 1250, "rgba(217,164,65,.45)", "LEGEND"], [1250, 1809, "#d9a441", "SWEDEN"], [1809, 1917, "#c0463c", "RUSSIA"], [1917, 2024, "#e8eef7", "INDEPENDENT"]], ticks: [1200, 1323, 1500, 1700, 1809, 1917, 2024] };
 const imgDir = path.join(INC, "img"), IMG = (f) => furl(path.join(imgDir, f));
-const imgWH = (f) => spawnSync("identify", ["-format", "%w %h ", path.join(imgDir, f)], { encoding: "utf8" }).stdout.trim().split(" ").slice(0, 2).map(Number);
+const imgWH = (f) => spawnSync(PY, [path.join(HERE, "img_tool.py"), "wh", path.join(imgDir, f)], { encoding: "utf8" }).stdout.trim().split(/\s+/).slice(0, 2).map(Number);
 // cards
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const hl = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b class="hl">$1</b>');
@@ -159,7 +162,7 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   const c = r.card || {}; const id = "c" + i; let html = "", cls = "card", extra = {};
   if (r.hear) {
     const k = CLIP[r.hear]; cls = "hear";
-    const wj = path.join(CACHE, `wj_${r.hear}.png`); if (!fs.existsSync(wj)) spawnSync("convert", [path.join(HERE, k.wojak), "-trim", "+repage", "-resize", "420x420", wj]);
+    const wj = path.join(CACHE, `wj_${r.hear}.png`); if (!fs.existsSync(wj)) spawnSync(PY, [path.join(HERE, "img_tool.py"), "trim", path.join(HERE, k.wojak), wj, "420x420"]);
     html = `<div class="qrow"><div class="wj" style="background-image:url('${furl(wj)}')"><img class="fl" src="${flagUrl(k.flag)}"></div>
       <div class="qbody"><div class="qk"><span class="eq">${[0, 1, 2, 3].map((j) => `<i id="${id}e${j}"></i>`).join("")}</span>REAL RECORDING · ${esc(k.name)}</div><div class="qt2" id="${id}q"></div>
       <div class="qs">${esc(k.place)}${k.year ? " · " + esc(k.year) : ""}</div></div></div><div class="bar"><div class="barf" id="${id}f"></div></div>`;
@@ -183,6 +186,12 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   }
   else if (c.type === "pin") { cls = "pin"; html = `<div class="pimg" style="background-image:url('${IMG(c.img)}')"></div><div class="pcap">${esc(c.cap)}</div>`; extra = { p: P(c.at), rot: c.rot ?? -3 }; }
   else if (c.type === "plate") { cls = "plate"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap">${esc(c.cap)}</div>`; extra = { full: true }; }
+  else if (c.type === "dochand" && fs.existsSync(path.join(CACHE, "hand", r.id, "f_0001.jpg"))) {
+    // owner-approved hand-held-document skill (HandHeldDocSynth), pre-rendered by handdoc/render.mjs as a frame sequence
+    const hd = path.join(CACHE, "hand", r.id); cls = "docz";
+    html = `<img id="${id}v" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="dcap"><span>${esc(c.kicker)}</span>${esc(c.title)}</div>`;
+    extra = { hand: furl(hd) + "/f_", nfr: fs.readdirSync(hd).filter((n) => /^f_\d+\.jpg$/.test(n)).length };
+  }
   else if (c.type === "dochand") {
     const [iw, ih] = imgWH(c.img), ph = 1000, pw = Math.round(ph * iw / ih), [x0, y0, x1, y1] = c.hl; cls = "docz";
     const hx = { l: -pw / 2 - 200, r: pw / 2 - 100 }, tx = { l: -pw / 2 - 50, r: pw / 2 - 70 }, hy = ph / 2 - 330;
@@ -307,7 +316,7 @@ const D = ${JSON.stringify(DATA)};
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x)), ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, eout = (x) => 1 - Math.pow(1 - x, 3);
 const hex = (c) => c ? [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16), 1] : null;
-let SIG; const cache = new Map();
+let SIG, HD = []; const cache = new Map();
 function S(el, prop, v) { SIG.push(v); const k = el.id + prop; if (cache.get(k) === v) return; cache.set(k, v); if (prop[0] === "@") el.setAttribute(prop.slice(1), v); else if (prop === "text") el.textContent = v; else el.style[prop] = v; }
 const step = (K, t) => { let v; for (const k of K) if (k.t <= t) v = k; return v; };
 function drift(k, i, t) { // camera never sits still: a slow push-in (even keyframes) or pull-out (odd), with a sideways drift
@@ -329,7 +338,7 @@ function fillAt(K, t) {
 }
 const vis = (t, tIn, tOut, fi = 0.35, fo = 0.3) => Math.min(cl((t - tIn) / fi), cl((tOut - t) / fo));
 window.setT = (t) => {
-  SIG = [];
+  SIG = []; HD = [];
   const c = cam(t), tr = "translate(" + (D.W / 2 + D.OX) + " " + D.H / 2 + ") scale(" + c.z.toFixed(5) + ") translate(" + (-c.x).toFixed(2) + " " + (-c.y).toFixed(2) + ")";
   S($("cam"), "@transform", tr);
   const sp = (p) => [(p[0] - c.x) * c.z + D.W / 2 + D.OX, (p[1] - c.y) * c.z + D.H / 2];
@@ -378,7 +387,9 @@ window.setT = (t) => {
         S($(C.id + "s"), "transform", "translate(" + ((0.5 - C.hx) * C.pw * k * sc).toFixed(0) + "px," + ((0.5 - C.hy) * C.ph * k * sc - 20).toFixed(0) + "px) perspective(1800px) rotateX(" + (24 - 18 * e).toFixed(1) + "deg) rotateZ(" + (-3 + 2 * e).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")"); }
     }
     if (C.type === "plate") { const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn)); S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
-    if (C.type === "dochand") { const hq = eout(cl((t - C.tIn - 1.0) / 0.9)); S($(C.id + "h"), "width", (C.hw * hq).toFixed(1) + "%"); const e = eout(cl((t - C.tIn) / 0.7)), tt = t - C.tIn;
+    if (C.type === "dochand" && C.hand) { const n = Math.min(C.nfr, Math.max(1, Math.floor((t - C.tIn) * 30) + 1)), el = $(C.id + "v");
+      S(el, "@src", C.hand + String(n).padStart(4, "0") + ".jpg"); if (!el.complete) HD.push(el.decode().catch(() => {})); }
+    else if (C.type === "dochand") { const hq = eout(cl((t - C.tIn - 1.0) / 0.9)); S($(C.id + "h"), "width", (C.hw * hq).toFixed(1) + "%"); const e = eout(cl((t - C.tIn) / 0.7)), tt = t - C.tIn;
       S($(C.id + "s"), "transform", "translate(0," + (260 * (1 - e) + 6 * Math.sin(tt * 1.7)).toFixed(1) + "px) rotate(" + (-1.5 + 0.8 * Math.sin(tt * 1.1)).toFixed(2) + "deg) scale(" + (1.0 + 0.05 * cl(tt / 4.6)).toFixed(3) + ")"); }
     if (C.type === "race") for (let j = 0; j < C.n; j++) { const q = eout(cl((t - C.tIn - 0.4 - j * 0.5) / 2.2)); S($(C.id + "l" + j), "@stroke-dasharray", q.toFixed(3) + " 1"); S($(C.id + "t" + j), "@opacity", cl((t - C.tIn - 2.4 - j * 0.5) / 0.4).toFixed(2)); }
     const p = cl((t - C.tIn - 0.2) / 1.2);
@@ -402,7 +413,8 @@ window.setT = (t) => {
     S($("vdot"), "top", yp); S($("varr"), "top", yp); S($("varr"), "opacity", ya.toFixed(2)); S($("varr"), "transform", "translateY(-50%) translateX(" + (-70 * (1 - ya)).toFixed(0) + "px)");
     const yv = step(D.yearK, t), ys = yv && yv.v ? String(yv.v) : ""; S($("vartx"), "text", /^\d{4}$/.test(ys) ? ys : "~" + rk.v); }
   S($("sub"), "opacity", "0");
-  return SIG.join("|");
+  const sig = SIG.join("|");
+  return HD.length ? Promise.all(HD).then(() => sig) : sig; // hand-held frames: wait until the new frame is decoded
 };
 </script>`;
 const pageFile = path.join(CACHE, "page.html"); fs.writeFileSync(pageFile, page);
@@ -436,7 +448,7 @@ async function thumb(b) {
   const th = EP.thumb, tw = 1280, thh = 720, c = { c: [23.6, 62.6], h: 9.2 };
   const [cx, cy] = proj(c.c), z = thh / (c.h * pxPerDeg), tr = `translate(${tw * 0.6} ${thh / 2 + 30}) scale(${z}) translate(${-cx} ${-cy})`;
   const sp = (ll) => { const [x, y] = proj(ll); return [(x - cx) * z + tw * 0.6, (y - cy) * z + thh / 2 + 30]; };
-  const wj = path.join(CACHE, "thumb_wj.png"); spawnSync("convert", [path.join(HERE, th.wojak), "-trim", "+repage", wj]);
+  const wj = path.join(CACHE, "thumb_wj.png"); spawnSync(PY, [path.join(HERE, "img_tool.py"), "trim", path.join(HERE, th.wojak), wj]);
   const stroke = (w, col) => [...Array(16)].map((_, i) => { const a = (i / 16) * 2 * Math.PI; return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${col}`; }).join(",");
   const [bx, by] = sp([22.5, 63.5]);
   const html = `<!doctype html><meta charset="utf-8">${fontCss}<style>*{margin:0;padding:0}body{width:${tw}px;height:${thh}px;overflow:hidden}.a{position:absolute}
@@ -477,12 +489,16 @@ function mix() {
   }
   const spec = path.join(CACHE, "mix.json"), out = path.join(CACHE, "mix.wav");
   fs.writeFileSync(spec, JSON.stringify({ total: TOTAL, items }));
-  const r = spawnSync("python3", [path.join(HERE, "longform_finland_mix.py"), spec, out], { stdio: "inherit" }); if (r.status) throw new Error("mix failed");
+  const r = spawnSync(PY, [path.join(HERE, "longform_finland_mix.py"), spec, out], { stdio: "inherit" }); if (r.status) throw new Error("mix failed");
   return out;
 }
 
 // ───────── render ─────────
-const b = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium", args: ["--font-render-hinting=none", "--disable-lcd-text"] });
+// Windows: playwright-core's own Chromium build, or any installed ms-playwright chromium-* folder
+const winChromium = () => { const own = chromium.executablePath(); if (fs.existsSync(own)) return own;
+  const root = path.join(process.env.LOCALAPPDATA || "", "ms-playwright"); const d = fs.existsSync(root) ? fs.readdirSync(root).filter((n) => /^chromium-\d+$/.test(n)).sort().pop() : null;
+  return d ? path.join(root, d, "chrome-win64", "chrome.exe") : own; };
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || (process.platform === "win32" ? winChromium() : "/opt/pw-browsers/chromium"), args: ["--font-render-hinting=none", "--disable-lcd-text"] });
 async function openPage() { const p = await b.newPage({ viewport: { width: W, height: H } }); await p.goto(furl(pageFile)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); return p; }
 if (has("thumb")) { await thumb(b); if (!opt("still") && !has("full")) { await b.close(); process.exit(0); } }
 if (has("audio-only")) { console.log(mix()); await b.close(); process.exit(0); }
