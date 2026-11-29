@@ -38,7 +38,7 @@ for (const [k, c] of Object.entries(EP.clips)) {
 }
 
 // ───────── narration: Kokoro lines from longform_tts.py, levelled to -16 LUFS like the recordings ─────────
-const VOICE = opt("voice", "am_michael"), VODIR = path.join(CACHE, "vo_" + VOICE), VO16 = path.join(CACHE, "vo16_" + VOICE);
+const VOICE = opt("voice", "am_fenrir"), VODIR = path.join(CACHE, "vo_" + VOICE), VO16 = path.join(CACHE, "vo16_" + VOICE);
 fs.mkdirSync(VO16, { recursive: true });
 function VOLINE(id) {
   const src = path.join(VODIR, id + ".wav"), out = path.join(VO16, id + ".wav");

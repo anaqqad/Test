@@ -24,7 +24,7 @@ const ICONS_OLD = [
   { at: [25.5, 62.2], n: 6, color: C.fi }, { at: [26.5, 64.6], n: 3, color: C.fi }, { at: [23.8, 61.6], n: 4, color: C.fi }, { at: [27.5, 61.2], n: 3, color: C.fi },
 ];
 
-// Narration (Kokoro am_michael, the voice the owner chose for Malta): one line per beat, read by longform_tts.py.
+// Narration (Kokoro am_fenrir, the voice of the final Malta videos): one line per beat, read by longform_tts.py.
 // Only facts already on the cards (sourced in sources.md). Numbers are written out so the voice reads them right.
 const SAY = {
   h1: "For more than five hundred and fifty years, Finland was part of the Kingdom of Sweden.",
