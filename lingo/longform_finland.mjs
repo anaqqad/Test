@@ -195,8 +195,8 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   else if (c.type === "race") {
     const X = (y) => 40 + (y - c.x0) / (c.x1 - c.x0) * 680, Y = (v) => 380 - v / c.max * 340;
     const line = (s, j, col) => `<path id="${id}l${j}" d="M${s.pts.map(([y, v]) => X(y).toFixed(0) + "," + Y(v).toFixed(0)).join(" L")}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="0 1"/>`
-      + `<text id="${id}t${j}" x="${X(s.pts[s.pts.length - 1][0]) - 6}" y="${Y(s.pts[s.pts.length - 1][1]) - 20}" text-anchor="end" font-family="Fraunces" font-weight="900" font-size="34" fill="${col}" opacity="0">${esc(s.label)}</text>`;
-    html = `<div class="kick">${esc(c.caption)}</div><svg viewBox="0 0 760 420" style="width:720px;height:398px"><line x1="40" y1="380" x2="730" y2="380" stroke="#8a7d6c" stroke-width="2"/>${c.years.map((y) => `<text x="${X(y)}" y="412" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#d9d2c4">${y}</text>`).join("")}${c.series.map((s, j) => line(s, j, s.color)).join("")}</svg><div class="cap" style="font-size:24px">${esc(c.note)}</div>`;
+      + `<text id="${id}t${j}" x="${X((c.x0 + c.x1) / 2 - 15)}" y="${Y((s.pts[1][1] + s.pts[2][1]) / 2) - (j === 0 ? 40 : 22)}" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="32" fill="${col}" opacity="0">${esc(s.label)}</text>`;
+    html = `<div class="kick">${esc(c.caption)}</div><svg viewBox="0 0 760 420" style="width:720px;height:398px"><line x1="40" y1="380" x2="730" y2="380" stroke="#8a7d6c" stroke-width="2"/>${c.years.map((y) => `<text x="${X(y)}" y="412" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#d9d2c4">${y}</text>`).join("")}${(c.yticks || []).map(([v, lab]) => `<line x1="40" x2="730" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.12)" stroke-width="2"/><text x="44" y="${Y(v) - 8}" font-family="Inter" font-weight="800" font-size="20" fill="#9c958a">${lab}</text>`).join("")}${c.series.map((s2) => s2.pts.filter((_, k, all) => k === 0 || k === all.length - 1).map(([y, v]) => `<text x="${X(y)}" y="${Y(v) - 14}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="19" fill="${s2.color}">${s2.fmt ? s2.fmt(v) : v}</text>`).join("")).join("")}${c.series.map((s, j) => line(s, j, s.color)).join("")}</svg><div class="cap" style="font-size:24px">${esc(c.note)}</div>`;
     cls = "card race"; extra = { n: c.series.length };
   }
   else { html = `<div class="tx">${hl(c.text)}</div>`; }
@@ -217,7 +217,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:800 30px Inter;letter-spacing:.1em;color:#2b2118;text-shadow:0 0 6px #fff,0 0 3px #fff,0 0 12px rgba(255,255,255,.8)}
 .lab.s{font:italic 700 34px Fraunces;letter-spacing:0}
 .ic{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.card,.hear{position:absolute;left:48px;bottom:48px;width:max-content;max-width:900px;background:rgba(19,21,38,.92);border:1px solid rgba(255,255,255,.09);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1;transform-origin:0 100%}
+.card,.hear{position:absolute;left:48px;bottom:48px;width:max-content;max-width:900px;background:rgba(19,21,38,.97);border:1px solid rgba(255,255,255,.09);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1;transform-origin:0 100%}
 .tx{font:700 48px/1.2 Fraunces;max-width:830px}.hl{color:#ff5b4f;font-weight:800;white-space:nowrap}
 .num .big{font:900 170px/1 Fraunces;color:#ff5b4f}.cap{font:800 34px/1.3 Inter;letter-spacing:.06em;color:#d9d2c4;margin-top:14px;text-transform:uppercase}
 .kick{font:800 24px Inter;letter-spacing:.14em;color:#f2b84b;margin-bottom:14px}
@@ -255,7 +255,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .paper{position:relative;box-shadow:0 30px 60px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4);background:#efe6d0}
 .dstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
 .hlr{position:absolute;background:rgba(255,214,0,.42);mix-blend-mode:multiply;border-radius:4px}
-.dcap,.fcap{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#f6f1e6;border-radius:10px;padding:14px 30px;font:900 40px Fraunces;color:#1c1712;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap}
+.dcap,.fcap{position:absolute;left:48px;bottom:48px;background:rgba(19,21,38,.94);border-radius:10px;padding:14px 28px;font:900 38px Fraunces;color:#f3ede1;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap}
 .dcap span,.fcap span{display:block;font:800 22px Inter;letter-spacing:.14em;color:#c8322b;margin-bottom:4px}
 .flat{background:transparent;box-shadow:none;border:0;padding:0;width:auto;max-width:none;top:50%;bottom:auto;left:64px}.flat .paper{border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .flat .fcap{position:relative;left:0;bottom:auto;transform:none;display:inline-block;margin-top:-26px;margin-left:30px}
@@ -276,8 +276,8 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a3350 0%,#151a2c 70%,#0b0e18 100%)}.hstage{position:absolute;left:50%;top:54%}
 .hstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}.hand{position:absolute;width:300px}.hand.r{transform:scaleX(-1)}
 .thumb{position:absolute;width:120px}.thumb.r{transform:scaleX(-1)}
-#vt{position:absolute;right:58px;top:150px;bottom:110px;width:16px}#vt .vbar{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#555;box-shadow:0 0 0 2px rgba(19,21,38,.85),0 4px 12px rgba(0,0,0,.35)}
-#vt .seg{position:absolute;left:0;right:0}#vt .tk{position:absolute;right:26px;transform:translateY(-50%);font:800 19px Inter;color:#f3ede1;background:rgba(19,21,38,.8);border-radius:5px;padding:2px 7px}
+#vt{position:absolute;right:118px;top:150px;bottom:130px;width:16px}#vt .vbar{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#555;box-shadow:0 0 0 2px rgba(19,21,38,.85),0 4px 12px rgba(0,0,0,.35)}
+#vt .seg{position:absolute;left:0;right:0}#vt .tk{position:absolute;left:26px;transform:translateY(-50%);font:800 19px Inter;color:#f3ede1;background:rgba(19,21,38,.8);border-radius:5px;padding:2px 7px}
 #varr{position:absolute;right:24px;transform:translateY(-50%);display:flex;align-items:center}#varr span{background:#e8262b;color:#fff;font:900 34px Fraunces;padding:4px 16px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 #varr:after{content:"";border:14px solid transparent;border-left:18px solid #e8262b;margin-left:-1px}
 #vdot{position:absolute;left:-5px;width:26px;height:6px;border-radius:3px;background:#fff;transform:translateY(-50%);box-shadow:0 0 0 2px #e8262b}
@@ -368,7 +368,7 @@ window.setT = (t) => {
     if (C.dim) dim = Math.max(dim, o);
     if (C.dim || C.full || C.type === "hear" || C.type === "pin" || C.type === "docflat") cover = Math.max(cover, o);
     if (o <= 0) continue;
-    if (C.type === "pin") { const [px, py] = sp(C.p); const q = eout(cl((t - C.tIn) / 0.5)); S(el, "left", (px - 310).toFixed(0) + "px"); S(el, "top", (py - 470 + 40 * (1 - q)).toFixed(0) + "px"); S(el, "transform", "rotate(" + C.rot + "deg) scale(" + (0.9 + 0.1 * q).toFixed(3) + ")"); }
+    if (C.type === "pin") { const [px, py] = sp(C.p); const q = eout(cl((t - C.tIn) / 0.5)); S(el, "left", (px - 310).toFixed(0) + "px"); S(el, "top", (py - 530 + 40 * (1 - q)).toFixed(0) + "px"); S(el, "transform", "rotate(" + C.rot + "deg) scale(" + (0.9 + 0.1 * q).toFixed(3) + ")"); }
     else if (C.full) S(el, "transform", "none");
     else if (C.type === "docflat") S(el, "transform", "translateY(-50%) translateX(" + (-140 * (1 - eout(cl((t - C.tIn) / 0.5)))).toFixed(0) + "px) rotate(-2deg)");
     else S(el, "transform", base + " scale(" + (0.94 + 0.06 * eout(cl((t - C.tIn) / 0.35))).toFixed(3) + ")");
