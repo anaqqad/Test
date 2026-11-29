@@ -1,9 +1,9 @@
-# Long-form draft: Why Did Sweden Rule Finland for 600 Years but Leave Only About 5% Swedish Speakers?
+# Long-form script: Why Did Sweden Rule Finland for Over 550 Years but Leave Only About 5% Swedish Speakers?
 
 Target length: about 11 minutes (8–12 min format, with room for mid-rolls at the act breaks).
 Format: map explainer in the blueprint 04 style (`lingo/blueprints/long-form-thelanguagemap.md`), person icons on the map, cards and real recordings.
 
-Status: DRAFT. Facts marked [VERIFIED] were checked on Wikipedia on 2026-11-29. Facts marked [CHECK] must be sourced before recording.
+Status: BUILT (2026-11-29). Every [CHECK] was resolved; sources in `sources.md`. The on-screen text is in `lingo/longform/finland/episode.mjs` (render: `node lingo/longform_finland.mjs`).
 
 ## Sources and recordings
 - Åland Swedish, 1971: Society of Swedish Literature in Finland (SLS 2269 1971:30), CC BY 4.0, already used in the Swedish video (new segment needed).
@@ -16,7 +16,7 @@ Status: DRAFT. Facts marked [VERIFIED] were checked on Wikipedia on 2026-11-29. 
 ### Act 0: Hook (0:00–0:55)
 - Map of the Baltic, Sweden and Finland, with Finnish and Swedish icons walking on Finland.
 - Narration: "For about 600 years, Finland was ruled from Stockholm. Yet today, almost nobody in Finland speaks Swedish. Here is how that happened."
-- [CHECK] Length of Swedish rule: Sweden controlled Finland from the 13th century to 1809. Work out the exact years before saying "600 years".
+- [RESOLVED] Written evidence of Swedish rule starts in the mid-1200s; rule ended 17 September 1809 (Treaty of Hamina): about 560 years. "600" only counts the doubtful 1150s crusade, so the title says "Over 550 Years".
 
 ### Act 1: How Swedish came to Finland (0:55–3:00)
 - Swedish colonisation of Finland during the Northern Crusades, 12th to 14th centuries, focused on the coast and the archipelago. [VERIFIED: Finland Swedish article]
@@ -27,7 +27,7 @@ Status: DRAFT. Facts marked [VERIFIED] were checked on Wikipedia on 2026-11-29. 
 ### Act 2: The rule changes (3:00–5:30)
 - 1809: Finland passed to the Russian Empire after the Finnish War (1808–1809). [VERIFIED: Grand Duchy of Finland article]
 - The Grand Duchy of Finland (1809–1917) kept Swedish as the administrative language for a long time.
-- [CHECK] Finnish became the main language of education and media later in the 19th century, with the rise of Finnish nationalism. Find a source before narrating the dates.
+- [RESOLVED] Kalevala 1835; Snellman’s Saima 1844; Language Decree 30 July 1863 (Finnish equal in status with Swedish), 1865 extension, 1902 decree; Helsinki mostly Finnish-speaking by 1900. Exact year of the first Finnish-language secondary school not used (sources differ).
 - Map: the border moves east; a timeline card for each date.
 
 ### Act 3: Where Swedish survived (5:30–8:00)
@@ -37,12 +37,12 @@ Status: DRAFT. Facts marked [VERIFIED] were checked on Wikipedia on 2026-11-29. 
 - Map: person icons on the coast, one per region; the island of Åland with its own icon.
 
 ### Act 4: The number (8:00–9:30)
-- [CHECK] The Swedish-speaking share. The figure to use must be sourced (Statistics Finland). Do not use 5% until it is checked.
-- Card: "Swedish speakers are a minority: about 5% of Finns, [CHECK figure]."
+- [RESOLVED] Statistics Finland: 287,933 Swedish speakers, 5.2% (2021); 5.1% in 2024 (Languages of Finland, citing Statistics Finland). "About 5%" is correct.
+- Card: 5.1% (2024), with the history 1700s ~20%, 1809 15%, 1900 12.9%, 1950 8.6%, 1990 5.9%.
 - Explain the difference between "first language" and "second language": Swedish is also taught in all Finnish schools.
 
 ### Act 5: What's left (9:30–11:00)
-- Swedish is one of Finland's two national languages, and Finland's constitution protects it. [CHECK the constitutional wording before narrating]
+- [RESOLVED] Constitution Section 17(1): "The national languages of Finland are Finnish and Swedish."
 - The question at the end: is 5% a small number, or a long survival after 600 years of rule?
 - Map: all regions lit together, then fading back to the coast.
 

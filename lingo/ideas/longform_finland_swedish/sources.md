@@ -1,7 +1,7 @@
 # Sources: "Why Did Sweden Rule Finland for Over 550 Years but Leave Only About 5% Swedish Speakers?"
 
 Checked 2026-11-29. Wikipedia text read through the API (plain-text extracts). Every on-screen card in
-`lingo/longform_finland/episode.mjs` uses only the facts below. Facts that could not be confirmed were dropped
+`lingo/longform/finland/episode.mjs` uses only the facts below. Facts that could not be confirmed were dropped
 (list at the end).
 
 ## Title: the length of Swedish rule (was [CHECK] "600 years")
@@ -46,7 +46,7 @@ Checked 2026-11-29. Wikipedia text read through the API (plain-text extracts). E
 - Åland dialects are closer to the Swedish of nearby Sweden (Finland_Swedish; Languages_of_Finland).
 
 ## Act 2: the rule changes (was [CHECK] "Finnish became the main language later in the 19th century")
-- Finnish War 1808–1809; Treaty of Hamina 17 September 1809; Grand Duchy of Finland 1809–1917 (Finnish_War; Grand_Duchy_of_Finland).
+- Finnish War 1808–1809; Treaty of Hamina 17 September 1809; Grand Duchy of Finland 1809–1917, ending with independence in 1917 (Finnish_War; Grand_Duchy_of_Finland).
 - "Swedish was the sole language of the administration under both Swedish and Russian rule, until Tsar Alexander II's
   language decrees of 1863 and 1902 made Finnish official" (Languages_of_Finland).
 - Alexander II signed the decree raising Finnish to equal status with Swedish on 30 July 1863; extended 1865 (state
@@ -84,12 +84,12 @@ Checked 2026-11-29. Wikipedia text read through the API (plain-text extracts). E
 ## Recordings (all Wikimedia Commons, licences read from each file page, 2026-11-29)
 - Åland: "Finland Swedish Eckerö Åland dialect 1971.ogg", Society of Swedish Literature in Finland (SLS 2269 1971:30),
   speaker Gustav Adolf Mattsson (b. 1896, Överby, Eckerö), interviewer Per-Henrik Solstrand, CC BY 4.0.
-  Segment used here: 185.6–211.5 s (day wages); the Swedish video used 0–20.8 s. Meaning from the SLS transcript on the file page.
+  Segment used here: 188.9–210.55 s (day wages); the Swedish video used 0–20.8 s. Meaning from the SLS transcript on the file page.
 - Närpes: "Finland Swedish Närpes Österbotten dialect 1982.ogg", SLS 2269 1982:68, speaker Edvin Nixhoim (b. 1937,
   Nämpnäs), interviewer Ann-Marie Ivars, CC BY 4.0. Segment used: 134.5–160.5 s (Finnish buyers came for the herring);
   the Swedish video used 0.9–21.6 s.
-- Helsinki: "Finland Swedish Helsingfors Nyland dialect young woman SLS 2098 2006 5.oga", SLS 2098 2006:5 (speaker aged 27), CC BY 4.0.
-- Finnish: "WIKITONGUES- Jenni speaking Finnish.webm", Wikitongues, CC BY 3.0 (transcript and translation on the file page).
+- Helsinki: "Finland Swedish Helsingfors Nyland dialect young woman SLS 2098 2006 5.oga", SLS 2098 2006:5 (a woman aged 27), CC BY 4.0. Segment used: 143.6–166.6 s (children asking "why"); meaning from the SLS transcript on the file page.
+- Finnish: "WIKITONGUES- Jenni speaking Finnish.webm", Wikitongues, CC BY 3.0. Segment used: 0.7–21.5 s (transcript and English translation on the file page). Only the audio track was kept locally.
 - Music bed: Kevin MacLeod (incompetech.com), CC BY 3.0, via Wikimedia Commons (same files as the Malta video).
 - Map data: Natural Earth (public domain) via world-atlas 10m/50m. The Swedish-speaking coastal areas are drawn by hand as
   approximate shapes after the list of bilingual municipalities; they are labelled as approximate on screen.

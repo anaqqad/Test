@@ -1,0 +1,361 @@
+// Long-form map explainer, cards only (no narration): Finland Swedish (Blueprint 04 look).
+//   node longform_finland.mjs [--still 12,90,h3,a9@5] [--workers 3] [--preview] [--thumb] [--audio-only]
+//   episode:  longform/finland/episode.mjs   recordings: incoming/longform_finland/   music: EP.music
+//   output:   out/longform_finland.mp4, out/longform_finland_credits.txt, out/longform_finland_chapters.txt,
+//             out/brand/thumbL_finland.png (with --thumb)
+// Map: Natural Earth (public domain) via world-atlas; the Swedish-speaking coastal areas are hand-drawn approximations.
+// Frames whose whole on-screen state is unchanged reuse the previous JPEG (most of a card hold is still), so a
+// full 11-minute render needs only a fraction of the screenshots.
+import fs from "node:fs";
+import path from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
+import * as d3 from "d3-geo";
+import * as topo from "topojson-client";
+import { logoSvg } from "./render.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const W = 1920, H = 1080, FPS = 30, OX = 270; // OX: map subject sits right of centre, cards on the left
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf("--" + k); return i < 0 ? d : args[i + 1] ?? true; };
+const has = (k) => args.includes("--" + k);
+const key = "finland";
+const EP = (await import(pathToFileURL(path.join(HERE, "longform", key, "episode.mjs")).href)).default;
+const CACHE = path.join(HERE, "cache", "longform", key), OUT = path.join(HERE, "out"), INC = path.join(HERE, "incoming", "longform_finland");
+fs.mkdirSync(path.join(CACHE, "clips"), { recursive: true }); fs.mkdirSync(path.join(OUT, "brand"), { recursive: true });
+const nm = (p) => path.join(HERE, "node_modules", p), furl = (p) => pathToFileURL(p).href;
+const r1 = (n) => Math.round(n * 10) / 10;
+const dur = (f) => parseFloat(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout);
+
+// ───────── recordings: cut, fade, level to -16 LUFS ─────────
+const CLIP = {};
+for (const [k, c] of Object.entries(EP.clips)) {
+  const out = path.join(CACHE, "clips", `${k}_${c.a}_${c.b}.wav`), d = c.b - c.a;
+  if (!fs.existsSync(out)) spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", String(c.a), "-t", String(d), "-i", path.join(INC, c.file), "-vn", "-ac", "1", "-ar", "48000",
+    "-af", `highpass=f=70,afade=t=in:d=0.12,afade=t=out:st=${(d - 0.35).toFixed(2)}:d=0.35,loudnorm=I=-16:TP=-2:LRA=11`, out]);
+  CLIP[k] = { ...c, wav: out, d: dur(out) };
+}
+
+// ───────── timeline ─────────
+const words = (s) => String(s || "").replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
+const LEAD = 1.7, TAIL = 1.5;
+let t = 0; const T = []; let lastCam = null, act = 0;
+for (const B of EP.beats) {
+  const c = B.card || {}; let d;
+  if (B.hear) d = LEAD + CLIP[B.hear].d + TAIL;
+  else if (c.type === "chapter") d = 4.6;
+  else if (c.type === "title") d = 6.5;
+  else if (c.type === "end") d = 11;
+  else if (c.type === "grid") d = 9;
+  else if (c.type === "chart") d = 12;
+  else if (c.type === "versus") d = 8.5;
+  else if (c.type === "number") d = Math.max(6.5, 3.4 + words(c.caption) / 2.4);
+  else if (c.type === "quote" || c.type === "doc") d = Math.max(8, 3 + words(c.text + " " + (c.title || "")) / 2.2);
+  else d = Math.max(5.0, 2.4 + words(c.text) / 2.35);
+  const camMove = B.cam && B.cam !== lastCam;
+  if (camMove && !B.hear && c.type !== "chapter") d += 1.0;
+  if (B.cam) lastCam = B.cam;
+  if (B.act !== undefined) act = B.act;
+  const row = { ...B, act, t0: t, d };
+  if (B.hear) row.clipT = t + LEAD;
+  t += d;
+  if (B.midroll) t += 0.8; // a breath at the act break (mid-roll point)
+  row.t1 = t;
+  T.push(row);
+}
+const TOTAL = t + 0.3;
+console.log(`  ${T.length} beats, total ${TOTAL.toFixed(1)} s (${Math.floor(TOTAL / 60)}:${String(Math.round(TOTAL % 60)).padStart(2, "0")})`);
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const chapters = [{ t: 0, title: "Intro" }, ...T.filter((r) => r.card?.type === "chapter").map((r) => ({ t: r.t0, title: r.card.title }))];
+const midrolls = T.filter((r) => r.midroll).map((r) => r.t1 - 0.4);
+fs.writeFileSync(path.join(OUT, "longform_finland_chapters.txt"), chapters.map((c) => `${fmt(c.t)} ${c.title}`).join("\n") + "\n\nMid-roll points: " + midrolls.map(fmt).join(", ") + "\n");
+
+// ───────── map geometry ─────────
+const S = 6000, pxPerDeg = S * Math.PI / 180;
+const proj = d3.geoAzimuthalEqualArea().rotate([-22, -62]).scale(S).translate([0, 0]).clipExtent([[-4200, -3600], [4200, 3600]]);
+const gp = d3.geoPath(proj).digits(1);
+const P = (k) => { const ll = Array.isArray(k) ? k : EP.places[k]; if (!ll) throw new Error("no place " + k); return proj(ll).map(r1); };
+const w50 = JSON.parse(fs.readFileSync(nm("world-atlas/countries-50m.json"))), f50 = topo.feature(w50, w50.objects.countries).features;
+const w10 = JSON.parse(fs.readFileSync(nm("world-atlas/countries-10m.json"))), f10 = topo.feature(w10, w10.objects.countries).features;
+const near = (f) => { const [[a, b], [c, d]] = d3.geoBounds(f); return c > -15 && a < 60 && d > 48 && b < 78; };
+const landD = f50.filter(near).filter((f) => !["246", "752", "248"].includes(f.id)).map((f) => gp(f) || "").join("");
+const REG = Object.fromEntries(Object.entries(EP.regions).map(([k, v]) => [k, gp(f10.find((x) => x.id === v.id))]));
+const ring = (pts) => { let r = [...pts, pts[0]]; if (d3.geoArea({ type: "Polygon", coordinates: [r] }) > 2 * Math.PI) r = r.reverse(); return r; };
+const AREA = Object.fromEntries(Object.entries(EP.areas).map(([k, pts]) => [k, gp({ type: "Polygon", coordinates: [ring(pts)] })]));
+const finD = REG.finland;
+
+// camera keyframes
+const camK = [];
+for (const r of T) if (r.cam) { const [x, y] = proj(r.cam.c); const z = H / (r.cam.h * pxPerDeg); const last = camK[camK.length - 1]; if (!last || last.x !== x || last.y !== y || last.z !== z) camK.push({ t: r.t0, x, y, z }); }
+// fills (regions + areas)
+const fillK = {}; for (const k of [...Object.keys(REG), ...Object.keys(AREA)]) fillK[k] = [];
+for (const r of T) if (r.fill) for (const [k, v] of Object.entries(r.fill)) { if (!fillK[k]) throw new Error("no region " + k); fillK[k].push({ t: r.t0 + 0.2, c: v }); }
+// persistent states: year, kicker, line, route
+const stepK = (prop) => T.filter((r) => prop in r).map((r) => ({ t: r.t0, v: r[prop] }));
+const yearK = stepK("year"), kickK = stepK("kicker");
+const lineK = stepK("line").map((k) => ({ ...k, v: k.v && { d: "M" + k.v.pts.map((p) => P(p).join(",")).join(" L"), label: k.v.label, at: P(k.v.pts[Math.floor(k.v.pts.length / 2)]) } }));
+const routeK = stepK("route").map((k) => { if (!k.v) return k; const a = P(k.v.from), b = P(k.v.to), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return { ...k, v: { d: `M${a} Q${r1(mx - dy * 0.25)},${r1(my + dx * 0.25)} ${b}` } }; });
+// labels: a set lasts until the next beat that sets labels or moves the camera
+const labelSets = []; let curL = null;
+for (const r of T) {
+  if (r.labels || (r.cam && curL)) { if (curL) curL.tOut = r.t0; curL = null; }
+  if (r.labels && r.labels.length) { curL = { tIn: r.t0 + (r.cam ? 1.0 : 0.3), tOut: TOTAL, items: r.labels.map(([txt, at]) => ({ txt, p: P(at), big: txt === txt.toUpperCase() })) }; labelSets.push(curL); }
+}
+// person icons: a set lasts until the next beat that sets icons
+const iconSets = []; let curI = null;
+for (const r of T) if (r.icons) {
+  if (curI) curI.tOut = r.t0; curI = null;
+  if (r.icons.length) {
+    const items = []; r.icons.forEach((g) => { const p = P(g.at); for (let i = 0; i < g.n; i++) { const row = Math.floor(i / 3), col = i % 3, inRow = Math.min(3, g.n - row * 3); items.push({ p, dx: (col - (inRow - 1) / 2) * 42, dy: row * 46 - 22 * Math.floor((g.n - 1) / 3), color: g.color, k: items.length }); } });
+    curI = { tIn: r.t0 + (r.cam ? 1.1 : 0.4), tOut: TOTAL, items }; iconSets.push(curI);
+  }
+}
+// cards
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const hl = (s) => esc(s).replace(/\*([^*]+)\*/g, '<b class="hl">$1</b>');
+const person = (c, s = 1, badge = false) => `<svg viewBox="${badge ? "-6 -5 32 36" : "0 0 20 28"}" style="width:${(badge ? 32 : 20) * s}px;height:${(badge ? 36 : 28) * s}px">${badge ? `<rect x="-5" y="-4" width="30" height="34" rx="9" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1"/>` : ""}<circle cx="10" cy="6" r="5.2" fill="${c}" stroke="#fff" stroke-width="${badge ? 0 : 1.4}"/><path d="M1.5 27 v-7.5 a8.5 8.5 0 0 1 17 0 v7.5z" fill="${c}" stroke="#fff" stroke-width="${badge ? 0 : 1.4}"/></svg>`;
+const flagUrl = (c) => furl(nm(`flag-icons/flags/4x3/${c}.svg`));
+const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
+  const c = r.card || {}; const id = "c" + i; let html = "", cls = "card", extra = {};
+  if (r.hear) {
+    const k = CLIP[r.hear]; cls = "hear";
+    const wj = path.join(CACHE, `wj_${r.hear}.png`); if (!fs.existsSync(wj)) spawnSync("convert", [path.join(HERE, k.wojak), "-trim", "+repage", "-resize", "420x420", wj]);
+    html = `<div class="rec">● REAL RECORDING</div><div class="hrow"><div class="wj" style="background-image:url('${furl(wj)}')"><img class="fl" src="${flagUrl(k.flag)}"></div>
+      <div><div class="hn">${esc(k.name)}</div><div class="hp">${esc(k.place)}</div><div class="hs">${esc(k.year)}</div></div></div>
+      <div class="bar"><div class="barf" id="${id}f"></div></div><div class="hc">${esc(k.credit)}</div>`;
+    extra = { clipT: r.clipT, clipD: k.d, lines: k.lines };
+  } else if (c.type === "number") { cls = "card num"; html = `<div class="big" id="${id}n">0</div><div class="cap">${esc(c.caption)}</div>`; extra = { from: c.from, to: c.to, dec: c.dec, pre: c.prefix || "", suf: c.suffix || "" }; }
+  else if (c.type === "grid") { cls = "card grid"; html = `<div class="gw">${Array.from({ length: c.n }, (_, j) => `<span class="gi" id="${id}g${j}">${person(j < c.blue ? EP.colors.sv : EP.colors.fi, 1.55)}</span>`).join("")}</div><div class="cap">${esc(c.caption)}</div>`; extra = { n: c.n }; }
+  else if (c.type === "chart") { cls = "card chart"; const mx = Math.max(...c.bars.map((b) => b[1])); html = `<div class="kick">${esc(c.caption)}</div><div class="bars">${c.bars.map((b, j) => `<div class="bc"><div class="bv">${esc(b[2])}</div><div class="bb" id="${id}b${j}" style="height:${(b[1] / mx * 330).toFixed(0)}px"></div><div class="bl">${esc(b[0])}</div></div>`).join("")}</div>`; extra = { n: c.bars.length }; }
+  else if (c.type === "versus") { cls = "card vs"; html = `<div class="vsr"><div><div class="vy">${esc(c.a[0])}</div><div class="vn">${esc(c.a[1])}</div></div><div class="va">→</div><div><div class="vy">${esc(c.b[0])}</div><div class="vn">${esc(c.b[1])}</div></div></div><div class="cap">${esc(c.caption)}</div>`; }
+  else if (c.type === "quote") { cls = "card quote"; html = `<div class="kick">${esc(c.kicker)}</div><div class="qt">“${esc(c.text)}”</div>`; }
+  else if (c.type === "doc") { cls = "card doc"; html = `<div class="kick">${esc(c.kicker)}</div><div class="dt">${esc(c.title)}</div><div class="tx">${hl(c.text)}</div>`; }
+  else if (c.type === "chapter") { cls = "chap"; html = `<div class="chn">CHAPTER ${c.num}</div><div class="cht">${esc(c.title)}</div>`; }
+  else if (c.type === "title") { cls = "titlec"; html = `<div class="tk">LINGODUDE</div><div class="tt">${EP.cardTitle.map(esc).join("<br>")}</div>`; }
+  else if (c.type === "end") { cls = "endc"; html = `<div class="el">${logoSvg(120)}</div><div class="et">Which minority language should we map next?</div><div class="es">Every voice in this video is a real recording. Credits in the description.</div>`; }
+  else { html = `<div class="tx">${hl(c.text)}</div>`; }
+  return { id, type: r.hear ? "hear" : c.type || "text", cls, html, tIn: r.t0 + (r.card?.type === "chapter" ? 0.15 : r.cam && !r.hear ? 0.9 : 0.25), tOut: r.t1 - (r.midroll ? 1.1 : 0.3), dim: ["chapter", "title", "end"].includes(c.type), ...extra };
+});
+
+// ───────── page ─────────
+const fontCss = ["fraunces/700.css", "fraunces/800.css", "fraunces/900.css", "fraunces/700-italic.css", "inter/700.css", "inter/800.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${furl(nm("@fontsource/" + f))}">`).join("");
+const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, CARDS: CARDS.map(({ html, cls, ...x }) => x) };
+const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
+*{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;background:#174a63;font-family:Inter}
+.a{position:absolute}#sea{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 48%,#2c7090 0%,#21607e 50%,#143a4f 100%)}
+#map{position:absolute;inset:0}.land{fill:#e9dcbf;stroke:#c9b48e;stroke-width:1}.reg{stroke:rgba(60,40,20,.35);stroke-width:1}
+#hi{filter:drop-shadow(0 5px 0 rgba(70,45,20,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+#dim{position:absolute;inset:0;background:rgba(14,26,34,.62)}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:800 30px Inter;letter-spacing:.1em;color:#2b2118;text-shadow:0 0 6px #fff,0 0 3px #fff,0 0 12px rgba(255,255,255,.8)}
+.lab.s{font:italic 700 34px Fraunces;letter-spacing:0}
+.ic{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.card,.hear{position:absolute;left:64px;top:50%;width:820px;background:#f6f1e6;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.42);padding:44px 50px;color:#1c1712}
+.tx{font:700 54px/1.2 Fraunces}.hl{color:#c8322b;font-weight:800}
+.num .big{font:900 200px/1 Fraunces;color:#c8322b}.cap{font:800 34px/1.3 Inter;letter-spacing:.06em;color:#3a3029;margin-top:14px;text-transform:uppercase}
+.kick{font:800 28px Inter;letter-spacing:.12em;color:#c8322b;margin-bottom:18px}
+.qt{font:italic 700 62px/1.2 Fraunces}.dt{font:900 66px/1.1 Fraunces;margin-bottom:16px}
+.doc{background:#fbf5e4;border:3px solid #cbb98f}
+.gw{display:grid;grid-template-columns:repeat(10,1fr);gap:6px 10px;justify-items:center}.gi{display:block}
+.bars{display:flex;align-items:flex-end;justify-content:space-between;height:430px;padding-top:10px}.bc{display:flex;flex-direction:column;align-items:center;width:104px}
+.bb{width:78px;background:#2f6fd0;border-radius:6px 6px 0 0;transform-origin:bottom}.bv{font:900 34px Fraunces;color:#c8322b;margin-bottom:8px}.bl{font:800 30px Inter;margin-top:10px;color:#3a3029}
+.vs{width:900px}.vsr{display:flex;align-items:center;justify-content:space-around;text-align:center}.vy{font:800 40px Inter;color:#3a3029}.vn{font:900 84px/1.1 Fraunces;color:#c8322b}.va{font:900 90px Fraunces;color:#1c1712}
+.chap,.titlec,.endc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f6f1e6;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;padding:56px 80px;color:#1c1712}
+.chn{font:800 34px Inter;letter-spacing:.2em;color:#c8322b;margin-bottom:12px}.cht{font:900 96px/1.1 Fraunces;white-space:nowrap}
+.tk{font:800 30px Inter;letter-spacing:.24em;color:#c8322b;margin-bottom:20px}.tt{font:900 80px/1.14 Fraunces;white-space:nowrap}
+.endc{background:#16182b;color:#fff;padding:60px 90px}.et{font:800 64px/1.2 Fraunces;margin-top:26px;white-space:nowrap}.es{font:700 30px Inter;margin-top:20px;color:#cfd3e6}
+.rec{display:inline-block;background:#c8322b;color:#fff;font:800 26px Inter;letter-spacing:.12em;padding:6px 16px;border-radius:6px;margin-bottom:22px}
+.hrow{display:flex;gap:30px;align-items:center}.wj{position:relative;flex:none;width:230px;height:230px;border-radius:50%;background:#dfe7ef center 18%/cover no-repeat;border:6px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fl{position:absolute;right:-14px;bottom:4px;width:86px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.hn{font:800 50px/1.1 Inter;color:#1c1712}.hp{font:700 34px/1.25 Inter;color:#3a3029;margin-top:10px}.hs{font:italic 700 32px/1.25 Fraunces;color:#3a3029;margin-top:6px}
+.bar{height:16px;border-radius:8px;background:#d9cfbd;margin-top:30px;overflow:hidden}.barf{height:100%;width:0;background:#c8322b}
+.hc{font:700 26px Inter;color:#6a5f55;margin-top:14px}
+#sub{position:absolute;left:960px;bottom:54px;transform:translateX(-50%);max-width:1640px;background:#fff;border-radius:10px;padding:14px 30px;font:700 46px/1.2 Inter;color:#111;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center}
+#year{position:absolute;right:56px;top:44px;background:#fff;border-radius:8px;padding:6px 22px;font:900 58px Fraunces;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#kick{position:absolute;left:56px;top:48px;background:#fff;border-radius:30px;padding:10px 26px;font:800 28px Inter;letter-spacing:.12em;color:#1c1712;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#kick:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#c8322b;margin-right:14px;vertical-align:2px}
+#logo{position:absolute;right:34px;bottom:26px;background:rgba(22,24,43,.82);border-radius:14px;padding:6px 14px 2px}
+#tex{position:absolute;inset:0;background:url(${furl(path.join(HERE, "cache", "longform", "paper.png"))});background-size:800px;mix-blend-mode:multiply;opacity:.28;pointer-events:none}
+</style>
+<div id="sea"></div>
+<svg id="map" viewBox="0 0 ${W} ${H}"><defs><clipPath id="finclip"><path d="${finD}"/></clipPath></defs><g id="cam">
+<path class="land" d="${landD}" vector-effect="non-scaling-stroke"/>
+<g id="hi">${Object.entries(REG).map(([k, d]) => `<path id="r_${k}" class="reg" d="${d}" fill="#e9dcbf" vector-effect="non-scaling-stroke"/>`).join("")}
+<g clip-path="url(#finclip)">${Object.entries(AREA).map(([k, d]) => `<path id="r_${k}" d="${d}" fill="none"/>`).join("")}</g></g>
+<path id="line" d="" fill="none" stroke="#c8322b" stroke-width="5" stroke-dasharray="14 10" vector-effect="non-scaling-stroke"/>
+<path id="route" d="" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</g></svg>
+<div id="tex"></div>
+<div id="labs">${labelSets.map((s, i) => s.items.map((it, j) => `<div class="lab${it.big ? "" : " s"}" id="L${i}_${j}">${esc(it.txt)}</div>`).join("")).join("")}<div class="lab s" id="lineLab"></div></div>
+<div id="icons">${iconSets.map((s, i) => s.items.map((it, j) => `<div class="ic" id="I${i}_${j}">${person(it.color, 1.25, true)}</div>`).join("")).join("")}</div>
+<div id="dim"></div>
+<div id="kick"></div><div id="year"></div>
+${CARDS.map((c) => `<div class="${c.cls}" id="${c.id}" style="opacity:0">${c.html}</div>`).join("")}
+<div id="sub" style="opacity:0"></div>
+<div id="logo">${logoSvg(58)}</div>
+<script>
+const D = ${JSON.stringify(DATA)};
+const $ = (id) => document.getElementById(id);
+const cl = (x) => Math.max(0, Math.min(1, x)), ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, eout = (x) => 1 - Math.pow(1 - x, 3);
+const hex = (c) => c ? [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16), 1] : null;
+let SIG; const cache = new Map();
+function S(el, prop, v) { SIG.push(v); const k = el.id + prop; if (cache.get(k) === v) return; cache.set(k, v); if (prop[0] === "@") el.setAttribute(prop.slice(1), v); else if (prop === "text") el.textContent = v; else el.style[prop] = v; }
+const step = (K, t) => { let v; for (const k of K) if (k.t <= t) v = k; return v; };
+function cam(t) {
+  const K = D.camK; let i = -1; for (let j = 0; j < K.length; j++) if (K[j].t <= t) i = j;
+  if (i < 0) return K[0]; const k = K[i]; if (i === 0) return k; const p = ease(cl((t - k.t) / 1.7)), a = K[i - 1];
+  return { x: a.x + (k.x - a.x) * p, y: a.y + (k.y - a.y) * p, z: Math.exp(Math.log(a.z) + (Math.log(k.z) - Math.log(a.z)) * p) };
+}
+function fillAt(K, t) {
+  let i = -1; for (let j = 0; j < K.length; j++) if (K[j].t <= t) i = j;
+  const cur = i < 0 ? null : hex(K[i].c), prev = i < 1 ? null : hex(K[i - 1].c);
+  const p = i < 0 ? 1 : ease(cl((t - K[i].t) / 0.9));
+  const a = prev || (cur ? [...cur.slice(0, 3), 0] : null), b = cur || (prev ? [...prev.slice(0, 3), 0] : null);
+  if (!a && !b) return "none";
+  const m = a.map((v, j) => v + (b[j] - v) * p); return m[3] < 0.004 ? "none" : "rgba(" + m.slice(0, 3).map(Math.round).join(",") + "," + m[3].toFixed(2) + ")";
+}
+const vis = (t, tIn, tOut, fi = 0.35, fo = 0.3) => Math.min(cl((t - tIn) / fi), cl((tOut - t) / fo));
+window.setT = (t) => {
+  SIG = [];
+  const c = cam(t), tr = "translate(" + (D.W / 2 + D.OX) + " " + D.H / 2 + ") scale(" + c.z.toFixed(5) + ") translate(" + (-c.x).toFixed(2) + " " + (-c.y).toFixed(2) + ")";
+  S($("cam"), "@transform", tr);
+  const sp = (p) => [(p[0] - c.x) * c.z + D.W / 2 + D.OX, (p[1] - c.y) * c.z + D.H / 2];
+  for (const k in D.fillK) { const el = $("r_" + k), f = fillAt(D.fillK[k], t); S(el, "@fill", f === "none" && el.classList.contains("reg") ? "#e9dcbf" : f); }
+  // border line / route (draw-in)
+  for (const [id, K] of [["line", D.lineK], ["route", D.routeK]]) {
+    const k = step(K, t), el = $(id);
+    if (!k || !k.v) { S(el, "@d", ""); if (id === "line") S($("lineLab"), "opacity", "0"); continue; }
+    S(el, "@d", k.v.d); const p = eout(cl((t - k.t - 0.6) / 1.6)); S(el, "@pathLength", "1"); S(el, "@stroke-dasharray", id === "line" ? (p < 1 ? p.toFixed(3) + " 1" : "0.018 0.012") : p.toFixed(3) + " 1");
+    if (id === "line") { const [x, y] = sp(k.v.at); const l = $("lineLab"); S(l, "text", k.v.label); S(l, "left", (x + 150).toFixed(0) + "px"); S(l, "top", (y + 10).toFixed(0) + "px"); S(l, "opacity", cl((t - k.t - 1.6) / 0.4).toFixed(2)); }
+  }
+  D.labelSets.forEach((s, i) => { const o = vis(t, s.tIn, s.tOut, 0.4, 0.3); s.items.forEach((it, j) => { const el = $("L" + i + "_" + j); S(el, "opacity", o.toFixed(2)); if (o > 0) { const [x, y] = sp(it.p); S(el, "left", x.toFixed(0) + "px"); S(el, "top", y.toFixed(0) + "px"); } }); });
+  D.iconSets.forEach((s, i) => s.items.forEach((it, j) => { const el = $("I" + i + "_" + j); const o = vis(t, s.tIn + j * 0.05, s.tOut, 0.3, 0.3); S(el, "opacity", o.toFixed(2)); if (o > 0) { const [x, y] = sp(it.p); const sc = 0.4 + 0.6 * eout(cl((t - s.tIn - j * 0.05) / 0.3)); S(el, "left", (x + it.dx).toFixed(0) + "px"); S(el, "top", (y + it.dy + 20).toFixed(0) + "px"); S(el, "transform", "translate(-50%,-100%) scale(" + sc.toFixed(2) + ")"); } }));
+  const y = step(D.yearK, t); S($("year"), "text", y && y.v ? y.v : ""); S($("year"), "opacity", y && y.v ? cl((t - y.t) / 0.3).toFixed(2) : "0");
+  const kk = step(D.kickK, t); S($("kick"), "text", kk && kk.v ? kk.v : ""); S($("kick"), "opacity", kk && kk.v ? cl((t - kk.t - 4.4) / 0.4).toFixed(2) : "0");
+  let dim = 0, sub = "", subO = 0;
+  for (const C of D.CARDS) {
+    const el = $(C.id), o = vis(t, C.tIn, C.tOut); S(el, "opacity", o.toFixed(2));
+    const centred = C.dim, base = centred ? "translate(-50%,-50%)" : "translateY(-50%)";
+    if (C.dim) dim = Math.max(dim, o);
+    if (o <= 0) continue;
+    S(el, "transform", base + " scale(" + (0.94 + 0.06 * eout(cl((t - C.tIn) / 0.35))).toFixed(3) + ")");
+    const p = cl((t - C.tIn - 0.2) / 1.2);
+    if (C.type === "number") { const v = C.from + (C.to - C.from) * eout(p); S($(C.id + "n"), "text", C.pre + v.toFixed(C.dec) + C.suf); }
+    if (C.type === "grid") for (let j = 0; j < C.n; j++) S($(C.id + "g" + j), "opacity", cl((t - C.tIn - 0.3 - j * 0.025) / 0.2).toFixed(2));
+    if (C.type === "chart") for (let j = 0; j < C.n; j++) S($(C.id + "b" + j), "transform", "scaleY(" + eout(cl((t - C.tIn - 0.4 - j * 0.35) / 0.8)).toFixed(3) + ")");
+    if (C.type === "hear") {
+      const q = cl((t - C.clipT) / C.clipD); S($(C.id + "f"), "width", (Math.round(q * 100) ).toFixed(0) + "%");
+      const rel = t - C.clipT; let cur = null; for (const L of C.lines) if (L[0] <= rel) cur = L;
+      if (cur && rel < C.clipD + 0.6) { sub = cur[1]; subO = Math.min(o, cl((C.clipD + 0.6 - rel) / 0.3)); }
+    }
+  }
+  S($("dim"), "opacity", (dim * 1).toFixed(2));
+  S($("sub"), "text", sub); S($("sub"), "opacity", subO.toFixed(2));
+  return SIG.join("|");
+};
+</script>`;
+const pageFile = path.join(CACHE, "page.html"); fs.writeFileSync(pageFile, page);
+
+// ───────── credits ─────────
+const meta = JSON.parse(fs.readFileSync(path.join(INC, "meta.json")));
+const scoreMeta = JSON.parse(fs.readFileSync(path.join(HERE, EP.music.dir, "meta.json")));
+const page_ = (f) => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+const SLS = {
+  "Finland Swedish Eckerö Åland dialect 1971.ogg": "Society of Swedish Literature in Finland (SLS 2269 1971:30; speaker Gustav Adolf Mattsson, interviewer Per-Henrik Solstrand)",
+  "Finland Swedish Närpes Österbotten dialect 1982.ogg": "Society of Swedish Literature in Finland (SLS 2269 1982:68; speaker Edvin Nixhoim, interviewer Ann-Marie Ivars)",
+  "Finland Swedish Helsingfors Nyland dialect young woman SLS 2098 2006 5.oga": "Society of Swedish Literature in Finland (SLS 2098 2006:5)",
+};
+const commonsName = (f) => f.replace(/\.audio\.ogg$/, ".webm");
+const cred = ["Audio credits (all via Wikimedia Commons):"];
+for (const k of ["jenni", "aland", "narpes", "helsinki"]) {
+  const c = EP.clips[k], f = commonsName(c.file), m = meta[f]; if (!m) throw new Error("no licence for " + f);
+  const label = { jenni: "Finnish", aland: "Åland Swedish (Eckerö, 1971)", narpes: "Närpes Swedish (Ostrobothnia, 1982)", helsinki: "Helsinki Swedish (2006)" }[k];
+  cred.push(`${label}: "${f.replace(/\.[a-z0-9]+$/i, "")}" by ${SLS[f] || m.artist}, ${m.license}, ${page_(f)}`);
+}
+for (const f of [...new Set(Object.values(EP.music.acts))]) cred.push(`Music: "${f.replace(/ \(ISRC.*\)\.mp3$/, "")}" by Kevin MacLeod (incompetech.com), ${scoreMeta[f].license}`);
+cred.push("Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/");
+cred.push("Map data: Natural Earth (public domain) via world-atlas. Swedish-speaking areas drawn by LingoDude (approximate).");
+fs.writeFileSync(path.join(OUT, "longform_finland_credits.txt"), cred.join("\n") + "\n");
+
+// ───────── thumbnail ─────────
+async function thumb(b) {
+  const th = EP.thumb, tw = 1280, thh = 720, c = { c: [23.6, 62.6], h: 9.2 };
+  const [cx, cy] = proj(c.c), z = thh / (c.h * pxPerDeg), tr = `translate(${tw * 0.6} ${thh / 2 + 30}) scale(${z}) translate(${-cx} ${-cy})`;
+  const sp = (ll) => { const [x, y] = proj(ll); return [(x - cx) * z + tw * 0.6, (y - cy) * z + thh / 2 + 30]; };
+  const wj = path.join(CACHE, "thumb_wj.png"); spawnSync("convert", [path.join(HERE, th.wojak), "-trim", "+repage", wj]);
+  const stroke = (w, col) => [...Array(16)].map((_, i) => { const a = (i / 16) * 2 * Math.PI; return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${col}`; }).join(",");
+  const [bx, by] = sp([22.5, 63.5]);
+  const html = `<!doctype html><meta charset="utf-8">${fontCss}<style>*{margin:0;padding:0}body{width:${tw}px;height:${thh}px;overflow:hidden}.a{position:absolute}
+  #sea{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,#2c7090 0%,#21607e 45%,#143a4f 100%)}</style><div id="sea"></div>
+  <svg class="a" style="inset:0" viewBox="0 0 ${tw} ${thh}"><defs><clipPath id="fc"><path d="${finD}"/></clipPath></defs><g transform="${tr}">
+  <path d="${landD}" fill="#e9dcbf" stroke="#c9b48e" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  <g style="filter:drop-shadow(0 5px 0 rgba(70,45,20,.4)) drop-shadow(0 10px 14px rgba(0,0,0,.3))"><path d="${REG.sweden}" fill="${EP.colors.kingdom}" stroke="rgba(60,40,20,.35)" vector-effect="non-scaling-stroke"/>
+  <path d="${REG.finland}" fill="${EP.colors.fi}" stroke="rgba(60,40,20,.35)" vector-effect="non-scaling-stroke"/><path d="${REG.aland}" fill="${EP.colors.sv}"/>
+  <g clip-path="url(#fc)">${Object.values(AREA).map((d) => `<path d="${d}" fill="${EP.colors.sv}"/>`).join("")}</g></g></g></svg>
+  <div class="a" style="left:${bx + 6}px;top:${by - 6}px;transform:translate(0,-100%);background:#fbf7ee;border-radius:12px;padding:6px 18px;font:italic 800 46px Fraunces;color:#1c1712;box-shadow:0 8px 18px rgba(0,0,0,.45)">${th.bubble}</div>
+  <div class="a" style="left:0;top:0;width:${tw}px;height:78px;background:#fff;text-align:center;font:800 50px/80px Montserrat;color:#111">${th.name}</div>
+  <div class="a" style="right:40px;top:104px;width:210px;height:140px;background:url('${flagUrl(th.flag)}') center/cover;box-shadow:0 6px 18px rgba(0,0,0,.45)"></div>
+  <img class="a" src="${furl(wj)}" style="left:-20px;bottom:0;height:440px">
+  <div class="a" style="right:40px;bottom:262px;background:#c8322b;border-radius:8px;padding:6px 16px;font:800 30px Inter;letter-spacing:.06em;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4)">${th.tag}</div>
+  <div class="a" style="right:40px;bottom:40px;text-align:right;font:800 112px/1.0 Montserrat;color:#e8262b;text-shadow:${stroke(7, "#fff")},0 10px 20px rgba(0,0,0,.45)">${th.hook.join("<br>")}</div>`;
+  const f = path.join(CACHE, "thumb.html"); fs.writeFileSync(f, html);
+  const p = await b.newPage({ viewport: { width: tw, height: thh } }); await p.goto(furl(f)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  const out = path.join(OUT, "brand", "thumbL_finland.png"); await p.screenshot({ path: out }); await p.close(); console.log(out);
+}
+
+// ───────── audio mix ─────────
+function mix() {
+  const items = [];
+  for (const r of T) if (r.hear) items.push({ f: CLIP[r.hear].wav, t: r.clipT, gain: 1 });
+  // one bed per act, silent from 0.8 s before to 0.6 s after each recording
+  const actStart = {}; for (const r of T) if (actStart[r.act] === undefined) actStart[r.act] = r.t0;
+  const acts = Object.keys(actStart).map(Number).sort((a, b) => a - b);
+  const beds = {};
+  for (const a of acts) {
+    const f = EP.music.acts[a]; if (!f) continue;
+    const src = path.join(HERE, EP.music.dir, f), lv = path.join(CACHE, "bed23_" + f.replace(/[^A-Za-z0-9]+/g, "_") + ".wav");
+    if (!fs.existsSync(lv)) spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-23:TP=-4:LRA=9", lv]);
+    const s = actStart[a], e = a === acts[acts.length - 1] ? TOTAL : actStart[a + 1];
+    const holes = T.filter((r) => r.hear && r.clipT >= s && r.clipT < e).map((r) => [r.clipT - 0.8, r.clipT + CLIP[r.hear].d + 0.6]);
+    let cur = s; for (const [h0, h1] of [...holes, [e, e]]) { if (h0 - cur > 1) items.push({ bed: lv, t: cur, off: cur - s, d: h0 - cur, fin: cur === s ? 2.0 : 1.5, fout: 1.6, gain: 1 }); cur = h1; }
+  }
+  const spec = path.join(CACHE, "mix.json"), out = path.join(CACHE, "mix.wav");
+  fs.writeFileSync(spec, JSON.stringify({ total: TOTAL, items }));
+  const r = spawnSync("python3", [path.join(HERE, "longform_finland_mix.py"), spec, out], { stdio: "inherit" }); if (r.status) throw new Error("mix failed");
+  return out;
+}
+
+// ───────── render ─────────
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium", args: ["--font-render-hinting=none", "--disable-lcd-text"] });
+async function openPage() { const p = await b.newPage({ viewport: { width: W, height: H } }); await p.goto(furl(pageFile)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); return p; }
+if (has("thumb")) { await thumb(b); if (!opt("still") && !has("full")) { await b.close(); process.exit(0); } }
+if (has("audio-only")) { console.log(mix()); await b.close(); process.exit(0); }
+const stills = opt("still");
+if (stills) {
+  const p = await openPage();
+  const list = String(stills).split(",").map((s) => { if (!/^[a-z]/.test(s)) return +s; const [id, off] = s.split("@"); const r = T.find((x) => x.id === id); if (!r) throw new Error("no beat " + id); return off === "end" ? r.t1 - 0.5 : r.t0 + (off ? +off : 2.2); });
+  for (const s of list) { await p.evaluate((x) => window.setT(x), s); const f = path.join(OUT, `longform_finland_${s.toFixed(1)}s.png`); await p.screenshot({ path: f }); console.log(f); }
+  await b.close(); process.exit(0);
+}
+const mixFile = mix();
+const workers = +opt("workers", 3), nF = Math.ceil(TOTAL * FPS), per = Math.ceil(nF / workers);
+const parts = []; let shots = 0;
+await Promise.all(Array.from({ length: workers }, async (_, w) => {
+  const p = await openPage(), f0 = w * per, f1 = Math.min(nF, f0 + per), out = path.join(CACHE, `part${w}.mp4`); parts[w] = out;
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-c:v", "libx264", "-preset", has("preview") ? "veryfast" : "medium", "-crf", "24", "-tune", "stillimage", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
+  let lastSig = null, lastBuf = null;
+  for (let f = f0; f < f1; f++) {
+    const sig = await p.evaluate((x) => window.setT(x), f / FPS);
+    if (sig !== lastSig) { lastBuf = await p.screenshot({ type: "jpeg", quality: 92 }); lastSig = sig; shots++; }
+    if (!ff.stdin.write(lastBuf)) await new Promise((r) => ff.stdin.once("drain", r));
+    if (w === 0 && f % 600 === 0) console.log(`  frame ${f}/${f1} (worker 0), ${shots} screenshots so far`);
+  }
+  ff.stdin.end(); await new Promise((r) => ff.on("close", r)); await p.close();
+}));
+await b.close();
+console.log(`  ${shots} screenshots for ${nF} frames`);
+fs.writeFileSync(path.join(CACHE, "parts.txt"), parts.map((p) => `file '${p}'`).join("\n"));
+const final = path.join(OUT, "longform_finland.mp4");
+spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", path.join(CACHE, "parts.txt"), "-i", mixFile, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final], { stdio: "inherit" });
+for (const p of parts) fs.rmSync(p, { force: true });
+console.log(final);
