@@ -491,7 +491,7 @@ centuries, until the "Language Question" made Maltese official (1934, to verify)
 
 ## 10. Open decisions for the owner
 
-1. **The narrator.** LingoDude has had no narration so far. Options:
+1. **The narrator.** DECIDED (owner, 2026-11-29): every long-form video is narrated with Kokoro **am_fenrir** (the Malta voice), `--speed 1.2`, about 175–180 wpm including breath gaps. The narrator tells the story; cards show only keywords and numbers, never the spoken sentence. Never ship a cards-only long-form. Earlier options were:
    - (a) the owner records the voice-over: real, and the best fit for the rules;
    - (b) local Piper TTS: free, but synthetic, so it needs the owner's OK and YouTube's altered-content box;
    - (c) a paid TTS: needs approval before any paid use.

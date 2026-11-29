@@ -25,7 +25,7 @@ SAY = {  # what Kokoro reads instead (the on-screen text is unchanged)
     "Runeberg": "Roo-neh-bairy", "Uusimaa": "Oo-see-mah", "Åboland": "Oh-bo-land", "Åland": "Oh-land", "Åland's": "Oh-land's",
     "Närpes": "Nair-pes", "Eckerö": "Ek-keh-rur", "Hufvudstadsbladet": "Hoo-vood-stads-blah-det", "Vårt land": "Vort land",
     "Svenska Yle": "Sven-ska Ew-leh", "Yle": "Ew-leh", "Tove Jansson": "Toh-veh Yahn-son", "Jenni": "Yenni", "Turku": "Toor-koo",
-    "Nyland": "Nee-land", "Edvin": "Ed-veen",
+    "Nyland": "Nee-land", "Edvin": "Ed-veen", "Snappertuna": "Snap-per-too-na", "Nämpnäs": "Nemp-ness",
 }
 
 ap = argparse.ArgumentParser()

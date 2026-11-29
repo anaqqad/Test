@@ -51,7 +51,7 @@ Status: BUILT (2026-11-29). Every [CHECK] was resolved; sources in `sources.md`.
 - After Act 3 (around 8:00)
 
 ## Production notes
-- Narrator: Kokoro am_fenrir, the AI voice of the final Malta videos (owner, 2026-11-29: the cards-only cut had no voice). Lines are the `SAY` map in `episode.mjs`; `python3.11 longform_tts.py finland --voice am_fenrir`. Tick YouTube's altered/synthetic box.
+- Narrator: Kokoro am_fenrir, the AI voice of the final Malta videos (owner, 2026-11-29: the cards-only cut had no voice). Lines are the `SAY` map in `episode.mjs`; `python3.11 longform_tts.py finland --voice am_fenrir --speed 1.2`. v2 (owner: "too slow, he's just reading cards"): story-told narration in the reference style (assumption overturned, planted mystery paid off with Snellman, punch lines, first person at the surprises), cards show keywords only, ~174 wpm including breath gaps (reference 178), beats timed by the voice; 9:19. Tick YouTube's altered/synthetic box.
 - Real recordings only; credit every recording in the description.
 - Photos: our own drawn maps; any photo needs a free licence.
 - Thumbnail: red hook, PART label not needed (one-off), Swedish speech from the Åland recording.

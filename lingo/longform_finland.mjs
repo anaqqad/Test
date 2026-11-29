@@ -50,7 +50,7 @@ function VOLINE(id) {
 
 // ───────── timeline ─────────
 const words = (s) => String(s || "").replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
-const LEAD = 1.7, TAIL = 1.5;
+const LEAD = 0.9, TAIL = 0.8; // the narration introduces each recording, so only a short lead-in
 let t = 0; const T = []; let lastCam = null, act = 0;
 for (const B of EP.beats) {
   const c = B.card || {}; let d;
@@ -69,9 +69,10 @@ for (const B of EP.beats) {
   if (B.cam) lastCam = B.cam;
   if (B.act !== undefined) act = B.act;
   const row = { ...B, act, t0: t, d };
-  if (B.say) { // narration: starts after the card lands (or the camera settles); the beat lasts at least as long as the line
-    const v = VOLINE(B.id), lead = camMove ? 1.0 : 0.5;
-    row.voT = t + lead; row.vo = v.wav; d = row.d = Math.max(d, lead + v.d + 0.7);
+  if (B.say) { // narration drives the clock (blueprint 04 §2.1: ~178 wpm, a short breath between sentences, no reading holds)
+    const v = VOLINE(B.id), lead = camMove ? 0.45 : 0.15;
+    const minD = { number: 3.6, grid: 4.5, chart: 6, versus: 3.8, chapter: 2.4, title: 4.5, end: 9 }[c.type] || 0;
+    row.voT = t + lead; row.vo = v.wav; d = row.d = Math.max(minD, lead + v.d + 0.35);
   }
   if (B.hear) row.clipT = t + LEAD;
   t += d;
@@ -166,7 +167,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .lab.s{font:italic 700 34px Fraunces;letter-spacing:0}
 .ic{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .card,.hear{position:absolute;left:64px;top:50%;width:820px;background:#f6f1e6;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.42);padding:44px 50px;color:#1c1712}
-.tx{font:700 54px/1.2 Fraunces}.hl{color:#c8322b;font-weight:800}
+.tx{font:700 54px/1.2 Fraunces}.hl{color:#c8322b;font-weight:800;white-space:nowrap}
 .num .big{font:900 200px/1 Fraunces;color:#c8322b}.cap{font:800 34px/1.3 Inter;letter-spacing:.06em;color:#3a3029;margin-top:14px;text-transform:uppercase}
 .kick{font:800 28px Inter;letter-spacing:.12em;color:#c8322b;margin-bottom:18px}
 .qt{font:italic 700 62px/1.2 Fraunces}.dt{font:900 66px/1.1 Fraunces;margin-bottom:16px}

@@ -9,11 +9,11 @@ For more than 550 years, from the 1200s to 1809, Finland was part of the Kingdom
 Which minority language should we map next? Tell us in the comments 👇
 
 0:00 Intro
-0:56 How Swedish Came to Finland
-3:45 1809: The Rule Changes
-6:06 Where Swedish Survived
-8:51 The Number
-10:27 What's Left
+0:40 How Swedish Came to Finland
+3:07 1809: The Rule Changes
+5:01 Where Swedish Survived
+7:09 The Number
+8:18 What's Left
 
 Sources: Statistics Finland (Population structure 2021: 287,933 Swedish speakers, 5.2%), Wikipedia articles Languages of Finland (5.1% in 2024), Finland under Swedish rule, Swedish-speaking population of Finland, Grand Duchy of Finland, Fennoman movement, Åland, Närpes; Constitution of Finland, Section 17. Swedish rule: the traditional start (a crusade in the 1150s) is doubtful; written evidence starts in the mid-1200s, and Swedish rule ended on 17 September 1809. Shares and estimates vary by source and year. The Swedish-speaking areas on the map are approximate.
 
