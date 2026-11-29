@@ -26,4 +26,7 @@ incoming/
 sounds_data/phoible.csv
 
 # hand-held inserts: scans are copied from incoming/ (gitignored there too)
-lingo/handdoc/public/fin/doc_*.jpg
+handdoc/public/fin/doc_*.jpg
+
+# deliverables over GitHub's 100 MB file limit stay local (upload to YouTube from here)
+videos/*_v4.mp4
