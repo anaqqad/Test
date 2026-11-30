@@ -35,5 +35,9 @@ Branch: ccr-8ac24617-wsx0n3 (anaqqad/Test).
 - Done 2026-11-29 (local): replaced the two hand-held shots (a4d 1323 treaty ~1:11, b12 1863 decree ~4:33) with the owner's approved **hand-held-document** skill
   (on the PC: `C:\Users\anass\.claude\skills\hand-held-document`, Remotion `HandHeldDocSynth`). Highlights: 1323 heading (x 0-34%, y 0-6.5%);
   1863 title block (x 6-94%, y 36-47%). On-screen label without "Wikimedia/Commons" text.
+- v5 (2026-11-30, owner feedback "you switch too quickly, people can't read"): end-card credit line removed; documents held ~2 s
+  longer (max 6.6 s, hand-held plate now 7 s), full-screen images +2 s, short portraits +1.5 s, short text cards +1 s; the four
+  Gate 2 open items fixed (b16 grid 1900, music under chapter cards, 4 s music tail, year chip cleared on b0). 10:36, -14.5 LUFS.
+  Uploaded PRIVATE to LingoDude: https://youtu.be/-D1cK1qCJnM (local file videos/..._v5.mp4, not in git).
 - Owner questions still open: title "Over 550 Years" vs "600"; thumbnail hook "Only 5%?!"; new Wojak for the Helsinki speaker; Finnish video flags (Karelian, Ludic, Veps).
 - v3 MP4 in lingo/videos/ is modified but uncommitted (large file; committing was blocked by the safety check).

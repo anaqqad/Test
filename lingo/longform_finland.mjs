@@ -80,6 +80,17 @@ for (const B of EP.beats) {
     const minD = { number: 3.6, grid: 4.5, chart: 6, versus: 3.8, chapter: 3.6, title: 4.5, end: 7, plate: 4, pin: 4 }[c.type] || 3.2;
     row.voT = t + lead; row.vo = v.wav; row.voD = v.d; d = row.d = Math.max(minD, lead + v.d + 0.5);
   }
+  // owner, 2026-11-30: "you switch too quickly, people can't read". Hold after the narration: documents ~2 s longer on screen
+  // (shown up to 6.6 s), full-screen images +2 s, short portraits +1.5 s, short text cards +1 s, end card +4 s music tail.
+  if (!B.hear) {
+    const ty = c.type || (B.card ? "text" : "");
+    if (["dochand", "doc3d"].includes(ty)) d = Math.max(d, Math.min(d, 4.6) + 2.0, Math.min(d + 2.0, 7.2));
+    else if (["plate", "photo", "docflat"].includes(ty)) d += 2.0;
+    else if (ty === "portrait" && d < 6) d += 1.5;
+    else if (["text", "number", "grid", "quote", "versus", "race", "pin"].includes(ty) && d < 6.5) d += 1.0;
+    else if (ty === "end") d += 4.0;
+    row.d = d;
+  }
   if (B.hear) row.clipT = t + LEAD;
   t += d;
   if (B.midroll) t += 0.8; // a breath at the act break (mid-roll point)
@@ -175,7 +186,7 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   else if (c.type === "doc") { cls = "card doc"; html = `<div class="kick">${esc(c.kicker)}</div><div class="dt">${esc(c.title)}</div><div class="tx">${hl(c.text)}</div>`; }
   else if (c.type === "chapter") { cls = "chap"; html = `<div class="chn">CHAPTER ${c.num}</div><div class="cht">${esc(c.title)}</div>`; }
   else if (c.type === "title") { cls = "titlec"; html = `<div class="tk">LINGODUDE</div><div class="tt">${EP.cardTitle.map(esc).join("<br>")}</div>`; }
-  else if (c.type === "end") { cls = "endc"; html = `<div class="el">${logoSvg(120)}</div><div class="et">Which minority language should we map next?</div><div class="es">Every voice in this video is a real recording. Credits in the description.</div>`; }
+  else if (c.type === "end") { cls = "endc"; html = `<div class="el">${logoSvg(120)}</div><div class="et">Which minority language should we map next?</div>`; }
   else if (c.type === "portrait") { cls = "card port"; html = `<div class="pf${c.mystery ? " myst" : ""}" style="${c.mystery ? "" : `background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 25%"};background-size:${c.zoom || "cover"}`}">${c.mystery ? `<svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20" fill="#2b2118"/><path d="M14 100 a36 34 0 0 1 72 0z" fill="#2b2118"/><text x="50" y="45" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="30" fill="#f6f1e6">?</text></svg>` : ""}</div><div class="pt"><div class="pn">${esc(c.name)}</div><div class="pr">${hl(c.role)}</div></div>`; }
   else if (c.type === "doc3d" || c.type === "docflat") {
     const [iw, ih] = imgWH(c.img), ph = c.type === "doc3d" ? 860 : 700, pw = Math.round(ph * iw / ih), [x0, y0, x1, y1] = c.hl;
@@ -210,7 +221,7 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   }
   else { html = `<div class="tx">${hl(c.text)}</div>`; }
   const tIn = r.t0 + (r.card?.type === "chapter" ? 0.15 : r.cam && !r.hear && !["plate", "dochand", "doc3d"].includes(c.type) ? 0.9 : 0.25);
-  let tOut = r.t1 - (r.midroll ? 1.1 : 0.3); if (["doc3d", "dochand"].includes(c.type)) tOut = Math.min(tOut, tIn + 4.6); // 3D documents never linger
+  let tOut = r.t1 - (r.midroll ? 1.1 : 0.3); if (["doc3d", "dochand"].includes(c.type)) tOut = Math.min(tOut, tIn + 6.6); // 3D documents: ~6.6 s max (owner: 2 s longer than before)
   return { id, type: r.hear ? "hear" : c.type || "text", cls, html, tIn, tOut, voT: r.voT ?? r.t0, voD: r.voD ?? r.d, dim: ["chapter", "title", "end"].includes(c.type), ...extra };
 });
 
@@ -485,7 +496,12 @@ function mix() {
     if (!fs.existsSync(lv)) spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-23:TP=-4:LRA=9", lv]);
     const s = actStart[a], e = a === acts[acts.length - 1] ? TOTAL : actStart[a + 1];
     const holes = T.filter((r) => r.hear && r.clipT >= s && r.clipT < e).map((r) => [r.clipT - 0.8, r.clipT + CLIP[r.hear].d + 0.6]);
-    let cur = s; for (const [h0, h1] of [...holes, [e, e]]) { if (h0 - cur > 1) items.push({ bed: lv, t: cur, off: cur - s, d: h0 - cur, fin: cur === s ? 2.0 : 1.5, fout: 1.6, gain: BED }); cur = h1; }
+    let cur = s; for (const [h0, h1] of [...holes, [e, e]]) { if (h0 - cur > 1) items.push({ bed: lv, t: cur, off: cur - s + 2.5, d: h0 - cur + (h0 === e && e < TOTAL ? 1.2 : 0), fin: cur === s ? 0.5 : 1.5, fout: h0 === TOTAL ? 4.0 : 1.6, gain: BED }); cur = h1; }
+    // (+2.5 s skips the tracks' silent lead-in) no dead air on chapter cards and the end card: lift the bed there (fades in and out)
+    for (const r of T.filter((r) => ["chapter", "end"].includes(r.card?.type) && r.t0 >= s && r.t0 < e)) {
+      const d0 = r.card.type === "end" ? TOTAL - r.t0 : r.t1 - r.t0;
+      items.push({ bed: lv, t: r.t0, off: r.t0 - s + 2.5, d: d0, fin: 0.3, fout: r.card.type === "end" ? 4.0 : 1.2, gain: 0.3 });
+    }
   }
   const spec = path.join(CACHE, "mix.json"), out = path.join(CACHE, "mix.wav");
   fs.writeFileSync(spec, JSON.stringify({ total: TOTAL, items }));

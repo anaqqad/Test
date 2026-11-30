@@ -5,8 +5,8 @@ import React from "react";
 import { Composition, registerRoot } from "remotion";
 import { HandHeldDocSynth } from "./HandHeldDocSynth";
 
-export const LEN = 150; // 5 s at 30 fps (the dochand shot is capped at 4.6 s)
-const T = { push: [0, 5], mark: [1.0, 2.6], dim: [2.7, 3.5] };
+export const LEN = 210; // 7 s at 30 fps (the dochand shot is capped at 6.6 s)
+const T = { push: [0, 7], mark: [1.0, 2.6], dim: [2.7, 3.5] };
 
 // a4d: Treaty of Nöteborg 1323, later Russian copy (456 x 609): the heading
 const A4d: React.FC = () => (

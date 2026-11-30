@@ -220,7 +220,7 @@ export default {
     { id: "a15", hear: "aland", midroll: true },
 
     // ───────── 2. THE RULE CHANGES ─────────
-    { id: "b0", act: 2, kicker: "THE RULE CHANGES", card: { type: "chapter", num: 2, title: "1809: The Rule Changes" } },
+    { id: "b0", act: 2, kicker: "THE RULE CHANGES", year: null, card: { type: "chapter", num: 2, title: "1809: The Rule Changes" } },
     { id: "b1", cam: BALTIC, year: "1808", labels: [["SWEDEN", [15.5, 62.5]], ["RUSSIAN EMPIRE", [33, 63.5]]], fill: { sweden: C.kingdom, finland: C.kingdom, aland: C.kingdom, russia: C.ru, ostro: null, nyland: null, aboland: null }, icons: [],
       card: { text: "*1808–1809*: the *Finnish War* between Sweden and Russia." } },
     { id: "b2", year: "1809", card: { type: "doc3d", img: "doc_1809.jpg", hl: [0.06, 0.5, 0.96, 0.9], kicker: "17 SEPTEMBER 1809 · TREATY OF HAMINA", title: "The last page: signatures and seals" } },
@@ -242,7 +242,7 @@ export default {
     { id: "b15", cam: NYLAND, labels: [["Helsinki|Helsingfors", "helsinki"]], year: "1900", walk: [{ from: [25.0, 61.1], to: "helsinki", n: 4, color: C.fi }],
       card: { text: "x" } },
     { id: "b15p", card: { type: "plate", img: "pl_helsinki1900.jpg", cap: "Helsinki in the 1890s · photochrom print" } },
-    { id: "b16", cam: FINLAND, labels: [], year: "1900", card: { type: "grid", n: 100, blueFrom: 15, blue: 13, reAt: 1.0, caption: "1809: ABOUT 15 IN 100", caption2: "1900: ABOUT 13 IN 100" } },
+    { id: "b16", cam: FINLAND, labels: [], year: "1900", card: { type: "grid", n: 100, blue: 13, caption: "1900: ABOUT 13 IN 100 SPOKE SWEDISH" } },
     { id: "b17", year: "1902", card: { text: "*1902*: a second language decree. *Finnish* is now an *official* language of the administration." } },
     { id: "b18", year: "1917", fill: { finland: C.indep, aland: C.indep, russia: C.grey }, card: { text: "*1917*: the Grand Duchy ends. Finland becomes *independent*." } },
 

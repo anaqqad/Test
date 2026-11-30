@@ -9,11 +9,11 @@ For more than 550 years, from the 1200s to 1809, Finland was part of the Kingdom
 Which minority language should we map next? Tell us in the comments 👇
 
 0:00 Intro
-0:41 How Swedish Came to Finland
-3:07 1809: The Rule Changes
-5:03 Where Swedish Survived
-7:13 The Number
-8:22 What's Left
+0:48 How Swedish Came to Finland
+3:27 1809: The Rule Changes
+5:46 Where Swedish Survived
+8:04 The Number
+9:19 What's Left
 
 Sources: Statistics Finland (Population structure 2021: 287,933 Swedish speakers, 5.2%), Wikipedia articles Languages of Finland (5.1% in 2024), Finland under Swedish rule, Swedish-speaking population of Finland, Grand Duchy of Finland, Fennoman movement, Åland, Närpes; Constitution of Finland, Section 17. Swedish rule: the traditional start (a crusade in the 1150s) is doubtful; written evidence starts in the mid-1200s, and Swedish rule ended on 17 September 1809. Shares and estimates vary by source and year. The Swedish-speaking areas on the map are approximate.
 
@@ -23,7 +23,7 @@ Finnish: "WIKITONGUES- Jenni speaking Finnish" by Wikitongues, CC BY 3.0, https:
 Närpes Swedish (Ostrobothnia, 1982): "Finland Swedish Närpes Österbotten dialect 1982" by the Society of Swedish Literature in Finland (SLS 2269 1982:68; speaker Edvin Nixhoim, interviewer Ann-Marie Ivars), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Finland_Swedish_N%C3%A4rpes_%C3%96sterbotten_dialect_1982.ogg
 Helsinki Swedish (2006): "Finland Swedish Helsingfors Nyland dialect young woman SLS 2098 2006 5" by the Society of Swedish Literature in Finland (SLS 2098 2006:5), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Finland_Swedish_Helsingfors_Nyland_dialect_young_woman_SLS_2098_2006_5.oga
 Translations of the dialect clips follow the standard-Swedish transcripts of the Society of Swedish Literature in Finland on the file pages.
-Music: "Long Note Two", "Teller of the Tales", "Echoes of Time", "Ossuary 6 - Air" and "Mesmerize" by Kevin MacLeod (incompetech.com), CC BY 3.0, via Wikimedia Commons
+Music: "Long Note Two", "Teller of the Tales", "Echoes of Time", "Ossuary 6 - Air" and "Mesmerize" by Kevin MacLeod (incompetech.com), CC BY 3.0
 Licences: https://creativecommons.org/licenses/by/4.0/ , https://creativecommons.org/licenses/by/3.0/ , https://creativecommons.org/licenses/by-sa/4.0/
 Documents, portraits and photos (all via Wikimedia Commons):
 Treaty of Nöteborg (1323), later Russian copy: unknown author, Public domain, https://commons.wikimedia.org/wiki/File:Dogovor-1323.jpg
