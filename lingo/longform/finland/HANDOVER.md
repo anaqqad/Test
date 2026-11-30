@@ -45,5 +45,9 @@ Branch: ccr-8ac24617-wsx0n3 (anaqqad/Test).
   New thumbnail (owner pick): "Why Not / Swedish?!", no tag, no 5% marker (`--thumb --alts` renders the other options).
   Uploaded PRIVATE to LingoDude: https://youtu.be/4-aV4mKN0XQ (local file videos/..._v6.mp4, not in git). The v5 upload
   (-D1cK1qCJnM) was deleted from the channel on the owner's request (2026-11-30).
+- v7 (2026-11-30, owner: "this highlight was off, correct it and publish directly"): the highlight boxes on the
+  Hufvudstadsbladet, Kalevala and SAIMA pages sat above the titles; moved onto the titles (measured from the scans).
+  **PUBLISHED (Public) on LingoDude: https://youtu.be/wIU71mrkQ1s**, after processing and checks finished with no notices;
+  end screen "1 video, 1 subscribe" added. v6 (https://youtu.be/4-aV4mKN0XQ) is still private on the channel.
 - Owner questions still open: title "Over 550 Years" vs "600"; new Wojak for the Helsinki speaker; Finnish video flags (Karelian, Ludic, Veps).
 - v3 MP4 in lingo/videos/ is modified but uncommitted (large file; committing was blocked by the safety check).
