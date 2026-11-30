@@ -38,12 +38,12 @@ Branch: ccr-8ac24617-wsx0n3 (anaqqad/Test).
 - v5 (2026-11-30, owner feedback "you switch too quickly, people can't read"): end-card credit line removed; documents held ~2 s
   longer (max 6.6 s, hand-held plate now 7 s), full-screen images +2 s, short portraits +1.5 s, short text cards +1 s; the four
   Gate 2 open items fixed (b16 grid 1900, music under chapter cards, 4 s music tail, year chip cleared on b0). 10:36, -14.5 LUFS.
-  Uploaded PRIVATE to LingoDude: https://youtu.be/-D1cK1qCJnM (local file videos/..._v5.mp4, not in git).
+  Uploaded private, later deleted (replaced by v6).
 - v6 (2026-11-30, owner: "you added stops between sentences"): the +1 s on text cards and +1.5 s on portraits were removed
   (the owner only asked for documents and full-screen images). Documents and full-screen images keep their ~2 s hold, and the
   next sentence starts 1.5 s early over the held image (J-cut), leaving a ~1.4 s breath instead of ~3 s. 9:58, -14.4 LUFS.
   New thumbnail (owner pick): "Why Not / Swedish?!", no tag, no 5% marker (`--thumb --alts` renders the other options).
   Uploaded PRIVATE to LingoDude: https://youtu.be/4-aV4mKN0XQ (local file videos/..._v6.mp4, not in git). The v5 upload
-  (https://youtu.be/-D1cK1qCJnM) is still private on the channel; delete it only if the owner says so.
+  (-D1cK1qCJnM) was deleted from the channel on the owner's request (2026-11-30).
 - Owner questions still open: title "Over 550 Years" vs "600"; new Wojak for the Helsinki speaker; Finnish video flags (Karelian, Ludic, Veps).
 - v3 MP4 in lingo/videos/ is modified but uncommitted (large file; committing was blocked by the safety check).
