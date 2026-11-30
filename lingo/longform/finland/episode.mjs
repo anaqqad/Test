@@ -162,6 +162,12 @@ export default {
     oulu: [25.47, 65.01], tampere: [23.76, 61.5], kuopio: [27.68, 62.89], porvoo: [25.66, 60.39],
   },
   thumb: { name: "Finland Swedish", flag: "fi", wojak: "wojaks/sv_ala.png", tag: "SWEDISH RULE: 1200s–1809", hook: ["Only", "5%?!"], bubble: "Hej!" },
+  // hook options (owner 2026-11-30: "better hook"): node longform_finland.mjs --thumb --alts -> out/brand/thumbL_finland_<k>.png
+  thumbAlt: {
+    a: { tag: "RULED BY SWEDEN 550+ YEARS", hook: ["Why Not", "Swedish?!"], pill: "5%" },
+    b: { hook: ["550 Years", "Wasted?!"], tag: "ONLY 5% STILL SPEAK SWEDISH" },
+    c: { tag: "SWEDEN RULED FOR 550+ YEARS", hook: ["So Why", "Finnish?!"], pill: "5%" },
+  },
   music: { // Kevin MacLeod (incompetech.com), CC BY 3.0, via Wikimedia Commons; one quiet bed per act, silent under recordings
     dir: "incoming/malta3/score",
     acts: { 0: "Long Note Two (ISRC USUAN1100420).mp3", 1: "Teller of the Tales (ISRC USUAN1400020).mp3", 2: "Echoes of Time (ISRC USUAN1300029).mp3",

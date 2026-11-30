@@ -455,13 +455,13 @@ cred.push("Map data: Natural Earth (public domain) via world-atlas. Swedish-spea
 fs.writeFileSync(path.join(OUT, "longform_finland_credits.txt"), cred.join("\n") + "\n");
 
 // ───────── thumbnail ─────────
-async function thumb(b) {
-  const th = EP.thumb, tw = 1280, thh = 720, c = { c: [23.6, 62.6], h: 9.2 };
+async function thumb(b, th = EP.thumb, suffix = "") {
+  const tw = 1280, thh = 720, c = { c: [23.6, 62.6], h: 9.2 };
   const [cx, cy] = proj(c.c), z = thh / (c.h * pxPerDeg), tr = `translate(${tw * 0.6} ${thh / 2 + 30}) scale(${z}) translate(${-cx} ${-cy})`;
   const sp = (ll) => { const [x, y] = proj(ll); return [(x - cx) * z + tw * 0.6, (y - cy) * z + thh / 2 + 30]; };
   const wj = path.join(CACHE, "thumb_wj.png"); spawnSync(PY, [path.join(HERE, "img_tool.py"), "trim", path.join(HERE, th.wojak), wj]);
   const stroke = (w, col) => [...Array(16)].map((_, i) => { const a = (i / 16) * 2 * Math.PI; return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${col}`; }).join(",");
-  const [bx, by] = sp([22.5, 63.5]);
+  const [bx, by] = sp([22.5, 63.5]), [px, py] = [640, 345];
   const html = `<!doctype html><meta charset="utf-8">${fontCss}<style>*{margin:0;padding:0}body{width:${tw}px;height:${thh}px;overflow:hidden}.a{position:absolute}
   #sea{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,#2c7090 0%,#21607e 45%,#143a4f 100%)}</style><div id="sea"></div>
   <svg class="a" style="inset:0" viewBox="0 0 ${tw} ${thh}"><defs><clipPath id="fc"><path d="${finD}"/></clipPath></defs><g transform="${tr}">
@@ -470,6 +470,7 @@ async function thumb(b) {
   <path d="${REG.finland}" fill="${EP.colors.fi}" stroke="rgba(60,40,20,.35)" vector-effect="non-scaling-stroke"/><path d="${REG.aland}" fill="${EP.colors.sv}"/>
   <g clip-path="url(#fc)">${Object.values(AREA).map((d) => `<path d="${d}" fill="${EP.colors.sv}"/>`).join("")}</g></g></g></svg>
   <div class="a" style="left:${bx + 6}px;top:${by - 6}px;transform:translate(0,-100%);background:#fbf7ee;border-radius:12px;padding:6px 18px;font:italic 800 46px Fraunces;color:#1c1712;box-shadow:0 8px 18px rgba(0,0,0,.45)">${th.bubble}</div>
+  ${th.pill ? `<div class="a" style="left:${px}px;top:${py}px;transform:translate(-50%,-50%);background:${EP.colors.sv};border:4px solid #fff;border-radius:12px;padding:2px 16px;font:800 44px Montserrat;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.45)">${th.pill}</div>` : ""}
   <div class="a" style="left:0;top:0;width:${tw}px;height:78px;background:#fff;text-align:center;font:800 50px/80px Montserrat;color:#111">${th.name}</div>
   <div class="a" style="right:40px;top:104px;width:210px;height:140px;background:url('${flagUrl(th.flag)}') center/cover;box-shadow:0 6px 18px rgba(0,0,0,.45)"></div>
   <img class="a" src="${furl(wj)}" style="left:-20px;bottom:0;height:440px">
@@ -477,7 +478,7 @@ async function thumb(b) {
   <div class="a" style="right:40px;bottom:40px;text-align:right;font:800 112px/1.0 Montserrat;color:#e8262b;text-shadow:${stroke(7, "#fff")},0 10px 20px rgba(0,0,0,.45)">${th.hook.join("<br>")}</div>`;
   const f = path.join(CACHE, "thumb.html"); fs.writeFileSync(f, html);
   const p = await b.newPage({ viewport: { width: tw, height: thh } }); await p.goto(furl(f)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  const out = path.join(OUT, "brand", "thumbL_finland.png"); await p.screenshot({ path: out }); await p.close(); console.log(out);
+  const out = path.join(OUT, "brand", "thumbL_finland" + suffix + ".png"); await p.screenshot({ path: out }); await p.close(); console.log(out);
 }
 
 // ───────── audio mix ─────────
@@ -516,7 +517,7 @@ const winChromium = () => { const own = chromium.executablePath(); if (fs.exists
   return d ? path.join(root, d, "chrome-win64", "chrome.exe") : own; };
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || (process.platform === "win32" ? winChromium() : "/opt/pw-browsers/chromium"), args: ["--font-render-hinting=none", "--disable-lcd-text"] });
 async function openPage() { const p = await b.newPage({ viewport: { width: W, height: H } }); await p.goto(furl(pageFile)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); return p; }
-if (has("thumb")) { await thumb(b); if (!opt("still") && !has("full")) { await b.close(); process.exit(0); } }
+if (has("thumb")) { if (EP.thumbAlt && has("alts")) for (const [k, v] of Object.entries(EP.thumbAlt)) await thumb(b, { ...EP.thumb, ...v }, "_" + k); else await thumb(b); if (!opt("still") && !has("full")) { await b.close(); process.exit(0); } }
 if (has("audio-only")) { console.log(mix()); await b.close(); process.exit(0); }
 const stills = opt("still");
 if (stills) {
