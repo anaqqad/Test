@@ -474,7 +474,7 @@ async function thumb(b, th = EP.thumb, suffix = "") {
   <div class="a" style="left:0;top:0;width:${tw}px;height:78px;background:#fff;text-align:center;font:800 50px/80px Montserrat;color:#111">${th.name}</div>
   <div class="a" style="right:40px;top:104px;width:210px;height:140px;background:url('${flagUrl(th.flag)}') center/cover;box-shadow:0 6px 18px rgba(0,0,0,.45)"></div>
   <img class="a" src="${furl(wj)}" style="left:-20px;bottom:0;height:440px">
-  <div class="a" style="right:40px;bottom:262px;background:#c8322b;border-radius:8px;padding:6px 16px;font:800 30px Inter;letter-spacing:.06em;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4)">${th.tag}</div>
+  ${th.tag ? `<div class="a" style="right:40px;bottom:262px;background:#c8322b;border-radius:8px;padding:6px 16px;font:800 30px Inter;letter-spacing:.06em;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4)">${th.tag}</div>` : ""}
   <div class="a" style="right:40px;bottom:40px;text-align:right;font:800 112px/1.0 Montserrat;color:#e8262b;text-shadow:${stroke(7, "#fff")},0 10px 20px rgba(0,0,0,.45)">${th.hook.join("<br>")}</div>`;
   const f = path.join(CACHE, "thumb.html"); fs.writeFileSync(f, html);
   const p = await b.newPage({ viewport: { width: tw, height: thh } }); await p.goto(furl(f)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);

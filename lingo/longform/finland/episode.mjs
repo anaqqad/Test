@@ -164,9 +164,9 @@ export default {
   thumb: { name: "Finland Swedish", flag: "fi", wojak: "wojaks/sv_ala.png", tag: "SWEDISH RULE: 1200s–1809", hook: ["Only", "5%?!"], bubble: "Hej!" },
   // hook options (owner 2026-11-30: "better hook"): node longform_finland.mjs --thumb --alts -> out/brand/thumbL_finland_<k>.png
   thumbAlt: {
-    a: { tag: "RULED BY SWEDEN 550+ YEARS", hook: ["Why Not", "Swedish?!"], pill: "5%" },
-    b: { hook: ["550 Years", "Wasted?!"], tag: "ONLY 5% STILL SPEAK SWEDISH" },
-    c: { tag: "SWEDEN RULED FOR 550+ YEARS", hook: ["So Why", "Finnish?!"], pill: "5%" },
+    a: { tag: "", hook: ["Why Not", "Swedish?!"] },
+    b: { hook: ["550 Years", "Wasted?!"], tag: "" },
+    c: { tag: "", hook: ["So Why", "Finnish?!"] },
   },
   music: { // Kevin MacLeod (incompetech.com), CC BY 3.0, via Wikimedia Commons; one quiet bed per act, silent under recordings
     dir: "incoming/malta3/score",
