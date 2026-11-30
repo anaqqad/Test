@@ -78,18 +78,19 @@ for (const B of EP.beats) {
   if (B.say) { // narration drives the clock (blueprint 04 §2.1: ~178 wpm, a short breath between sentences, no reading holds)
     const v = VOLINE(B.id), lead = camMove ? 0.45 : 0.15;
     const minD = { number: 3.6, grid: 4.5, chart: 6, versus: 3.8, chapter: 3.6, title: 4.5, end: 7, plate: 4, pin: 4 }[c.type] || 3.2;
-    row.voT = t + lead; row.vo = v.wav; row.voD = v.d; d = row.d = Math.max(minD, lead + v.d + 0.5);
+    const prev = T[T.length - 1], ok = prev && prev.hold > 0 && !prev.midroll && !["chapter", "title", "end"].includes(c.type);
+    const early = ok ? Math.min(1.5, prev.hold) : 0; row.jcut = early || undefined;
+    row.voT = t + lead - early; row.vo = v.wav; row.voD = v.d; d = row.d = Math.max(minD, lead + v.d + 0.5 - early);
   }
-  // owner, 2026-11-30: "you switch too quickly, people can't read". Hold after the narration: documents ~2 s longer on screen
-  // (shown up to 6.6 s), full-screen images +2 s, short portraits +1.5 s, short text cards +1 s, end card +4 s music tail.
+  // owner, 2026-11-30: "you switch too quickly, people can't read" -> only documents (~2 s longer, shown up to 6.6 s) and
+  // full-screen images (+2 s) are held; end card +4 s music tail. Owner, same day: no extra stops between sentences, so the
+  // next sentence starts up to 1.5 s early while the document/image is still on screen (J-cut), leaving a ~1 s breath.
   if (!B.hear) {
-    const ty = c.type || (B.card ? "text" : "");
+    const ty = c.type || (B.card ? "text" : ""), d0 = d;
     if (["dochand", "doc3d"].includes(ty)) d = Math.max(d, Math.min(d, 4.6) + 2.0, Math.min(d + 2.0, 7.2));
     else if (["plate", "photo", "docflat"].includes(ty)) d += 2.0;
-    else if (ty === "portrait" && d < 6) d += 1.5;
-    else if (["text", "number", "grid", "quote", "versus", "race", "pin"].includes(ty) && d < 6.5) d += 1.0;
     else if (ty === "end") d += 4.0;
-    row.d = d;
+    row.d = d; row.hold = ty === "end" ? 0 : d - d0;
   }
   if (B.hear) row.clipT = t + LEAD;
   t += d;

@@ -333,3 +333,10 @@ NEXT PROJECT (owner, 2026-11-25): Infinite Language Generator + "AI deciphering 
 SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Could Learn a Language Without
    Studying It?" (Linguistic DNA Transfer: a text that turns from English into Spanish as you read).
    Full concept, references, experiment design and visuals: ideas/linguistic_dna_transfer.md.
+
+40. "English Accents Around the World Be Like" (owner, 2026-11-30: "I'll make this video later").
+    Reference: https://www.youtube.com/watch?v=bouhr_DR6A8
+    Fits the meme-category style. Real recordings only: each accent needs a free-licence clip of a native speaker
+    (Wikitongues "speaking English" files on Commons, Lingua Libre English speakers by region, CC YouTube clips).
+    Check how many accents have a real recording before planning (Scottish, Irish, Indian, Nigerian, Jamaican,
+    Australian, South African, Singaporean, Texan...). Not started.

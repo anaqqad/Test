@@ -161,7 +161,7 @@ export default {
     eckero: [19.6, 60.21], narpes: [21.33, 62.47], vaasa: [21.62, 63.1], hamina: [27.2, 60.57], noteborg: [31.04, 59.95],
     oulu: [25.47, 65.01], tampere: [23.76, 61.5], kuopio: [27.68, 62.89], porvoo: [25.66, 60.39],
   },
-  thumb: { name: "Finland Swedish", flag: "fi", wojak: "wojaks/sv_ala.png", tag: "SWEDISH RULE: 1200s–1809", hook: ["Only", "5%?!"], bubble: "Hej!" },
+  thumb: { name: "Finland Swedish", flag: "fi", wojak: "wojaks/sv_ala.png", tag: "", hook: ["Why Not", "Swedish?!"], bubble: "Hej!" }, // owner pick 2026-11-30 (option a); was "Only 5%?!"
   // hook options (owner 2026-11-30: "better hook"): node longform_finland.mjs --thumb --alts -> out/brand/thumbL_finland_<k>.png
   thumbAlt: {
     a: { tag: "", hook: ["Why Not", "Swedish?!"] },
