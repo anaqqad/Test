@@ -344,3 +344,17 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     (Wikitongues "speaking English" files on Commons, Lingua Libre English speakers by region, CC YouTube clips).
     Check how many accents have a real recording before planning (Scottish, Irish, Indian, Nigerian, Jamaican,
     Australian, South African, Singaporean, Texan...). Not started.
+
+41. "How Do You Say 'I Love You' in a Language With No Word for It?" (owner, 2026-12-01).
+    Premise: in some languages people rarely or never say the phrase, and show love with actions and customs instead.
+    Accuracy: every language CAN express love; the hook is that the everyday phrase is rare or awkward, not missing.
+    Good cases: Japanese ('aishiteru' exists but is rarely said; 'suki da' or no words at all), Mandarin ('wǒ ài nǐ'
+    is rare among older couples; care is shown with food: 'have you eaten?'), Korean, and languages where 'love' and
+    'like' are the same verb (e.g. Spanish 'te quiero' vs 'te amo' runs the other way). Check every claim; "language X
+    has no word for love" is usually a myth. Real recordings only. Not started.
+
+42. "Why Do Some Languages Have No Word for 'Yes' or 'No'?" (owner, 2026-12-01).
+    Irish and Welsh answer by repeating the verb (Irish 'An bhfuil tú tuirseach?' 'Tá.' / 'Níl.'; Welsh 'ydw', 'oes',
+    'do' depend on the verb and tense). Show what that does to a simple conversation. Other candidates: Scottish
+    Gaelic, Latin (no single yes/no word), Mandarin (echoes the verb: 'Nǐ qù ma?' 'Qù.'), Finnish (often echoes the
+    verb). Real recordings only (Wikitongues, Lingua Libre). Not started.
