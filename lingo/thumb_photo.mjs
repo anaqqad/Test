@@ -67,6 +67,7 @@ export const PHOTO_CREDITS = {
   untrans: "Prague skyline: photo by MurderousPass, CC0, via Wikimedia Commons",
   whistled2: "Amazon rainforest: photo by CIAT (Neil Palmer), CC BY-SA 2.0, via Wikimedia Commons",
   extinct2: "Reindeer in Lapland: photo by jill.s (Flickr), CC BY-SA 2.0, via Wikimedia Commons",
+  isl_malagasy: "Avenue of the Baobabs, Morondava, Madagascar: photo by Cactus0625, CC BY-SA 4.0, via Wikimedia Commons",
   conwords: "Nile crocodile on the Zambezi River, Zimbabwe: photo by Christoph Strässler, CC BY-SA 2.0, via Wikimedia Commons",
   rules2: "Sailing through the Ilulissat Icefjord, Greenland: photo by Vincent van Zeijst, CC BY 3.0, via Wikimedia Commons",
   ancient6: "Mongolian steppes: photo by Francisco Anzola, CC BY 2.0, via Wikimedia Commons",
@@ -90,6 +91,7 @@ const T = {
   untrans: { name: "Czech", photo: "untrans", pos: "50% 50%", flag: "cz", hook: ["No English", "Word?!"], hookSize: 86 },
   whistled2: { part: "PART 2", name: "Pirahã", photo: "whistled2", pos: "50% 50%", flag: "br", hook: ["NO", "WORDS"] },
   extinct2: { part: "PART 2", name: "Northern Sami", photo: "extinct2", pos: "50% 50%", flag: "no", hook: ["Almost", "Gone"] },
+  islands: { part: "PART 1", name: "Malagasy", photo: "isl_malagasy", pos: "50% 55%", flag: "mg", hook: ["This Isn't", "African?!"] },
   conwords: { name: "Esperanto", photo: "conwords", pos: "50% 50%", flag: "eo", flagUrl: pathToFileURL(path.join(HERE, "flags", "eo.svg")).href, hook: ["Crocodile", "Talk?!"] },
   rules2: { part: "PART 2", name: "Greenlandic", photo: "rules2", pos: "60% 45%", flag: "gl", hook: ["One", "Word?!"] },
   ancient5: { part: "PART 5", name: "Beothuk", photo: "ancient5", pos: "50% 50%", flag: "ca", hook: ["Not One", "Sentence Left"], hookSize: 86 },
@@ -151,14 +153,15 @@ ${t.flag2 ? `<div class="a" style="right:360px;top:112px;width:300px;height:200p
 <div class="a" style="right:40px;bottom:56px;width:${t.hookW || 720}px;text-align:right;font-weight:800;font-size:${t.hookSize || 104}px;line-height:1.02;color:${t.hookColor || "#e8262b"};text-shadow:${stroke(7, "#fff")},0 10px 20px rgba(0,0,0,.45)">${t.hook.join("<br>")}</div>`;
 
 const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(T);
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium" });
 for (const k of keys) {
   // a character drawn elsewhere (e.g. made in ChatGPT, transparent PNG) wins over the built-in drawing
   const own = path.join(HERE, "wojaks", `${k}.png`);
   if (fs.existsSync(own)) {
     // trim the transparent margin so the character sits right on the bottom edge (owner: no gap under the Wojak)
     const trimmed = path.join(HERE, "cache", "pages", `wj_${k}.png`);
-    execFileSync("convert", [own, "-trim", "+repage", trimmed]);
+    if (process.platform === "win32") execFileSync(process.env.PYTHON || "python", [path.join(HERE, "img_tool.py"), "trim", own, trimmed]); // Windows: `convert` is the disk tool
+    else execFileSync("convert", [own, "-trim", "+repage", trimmed]);
     T[k].img = pathToFileURL(trimmed).href;
   }
   const f = path.join(HERE, "cache", "pages", `thumbP_${k}.html`);

@@ -74,7 +74,7 @@ b{font-weight:800;color:var(--accent)}
 // ---------------- page templates ----------------
 function storyPage(video, item, idx, dur, audio) {
   const accent = video.accent || "#d1495b";
-  const n = item.cards.length, step = n > 1 ? Math.min(5.0, (dur - 1.1 - 2.2) / (n - 1)) : 0;
+  const n = item.cards.length, step = n > 1 ? Math.min(video.fullClip ? 7.5 : 5.0, (dur - 1.1 - 2.2) / (n - 1)) : 0; // fullClip: spread the cards over the longer clip
   const times = item.cards.map((_, i) => 1.1 + i * step);
   if (video.reveal && n > 1) times[n - 1] = Math.max(times[n - 1], +(dur - 6.5).toFixed(2)); // reveal videos: the translation card waits until the clip has finished
   const caps = item.noCaptions ? [] : audio?.captions || [];
@@ -280,6 +280,7 @@ export function logoSvg(h = 120, dark = false) {
 export function segDuration(video, item, an) {
   const full = video.layout === "ranking" ? 11.0 : +(1.4 + 5.0 * item.cards.length + 1.2).toFixed(2);
   if (video.reveal) return +Math.max(full, (an && an.end ? an.end : 0) + 7.0).toFixed(2); // reveal: listen first, then 6.5 s to read the translation
+  if (video.fullClip && an && an.end) return +Math.max(full, an.end + 0.8).toFixed(2); // fullClip: play the whole 20-25 s recording (owner, 2026-11-22)
   if (video.sim && an && an.end) return +Math.max(an.end + 0.8, 9.5).toFixed(2); // generated audio: fit the voice exactly
   if (!an || !an.end || an.end >= full - 1.0) return full;
   const floor = video.layout === "ranking" ? 5.0 : 1.2 + 1.6 * item.cards.length;

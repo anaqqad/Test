@@ -3920,4 +3920,86 @@ export const VIDEOS = {
       },
     ],
   },
+  islands: {
+    title: "Island Languages be like…", // audio: build_islands.py (Wikitongues on Commons, 25 s each); photos: cache/islands/photo_credits.json
+    part: "Part 1",
+    layout: "story",
+    fullClip: true, // each 25 s recording plays to the end
+    counterLabel: "speakers",
+    accent: "#0077b6",
+    items: [
+      {
+        name: "Malagasy", wojak: "isl_malagasy", flag: "mg", speakers: "~25M", scene: "tropical", loc: null, photo: "isl_malagasy", place: "Morondava, Madagascar", photoPos: "50% 60%",
+        cards: [
+          "Madagascar sits right next to Africa, but Malagasy is not an African language: its roots are in 'Borneo', about 7,000 km away.",
+          "Its closest relative is 'Ma’anyan', spoken in southern Borneo. The first settlers sailed across the Indian Ocean more than a thousand years ago.",
+          "The capital 'Antananarivo' means 'City of the Thousand', after a thousand warriors who guarded it.",
+        ],
+        audio: { file: "cache/audio/islands/malagasy.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Fijian", wojak: "isl_fijian", flag: "fj", speakers: "~350,000", scene: "tropical", loc: null, photo: "isl_fijian", place: "Yasawa Islands, Fiji", photoPos: "50% 50%",
+        cards: [
+          "Fijian is one of Fiji’s 'three official languages', next to English and Fiji Hindi.",
+          "In Fijian, 'c' is said like 'th', 'b' like 'mb' and 'd' like 'nd'.",
+          "That’s why the town of Nadi is pronounced 'Nandi', and the greeting 'bula' sounds like 'mbula'.",
+        ],
+        audio: { file: "cache/audio/islands/fijian.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Greenlandic", wojak: "r_kal", flag: "gl", speakers: "~57,000", scene: "greenland", loc: null, photo: "isl_greenlandic", place: "Nuuk, Greenland", photoPos: "50% 50%",
+        cards: [
+          "Greenland is the 'world’s biggest island', and since 2009 Greenlandic, an Inuit language, has been its only official language.",
+          "Almost everyone lives on the coast: the inside of the island is an 'ice sheet' up to 3 km thick.",
+          "With about 57,000 speakers, Greenlandic has 'more speakers' than any other Inuit language.",
+        ],
+        audio: { file: "cache/audio/islands/greenlandic.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Tuvaluan", wojak: "isl_tuvaluan", flag: "tv", speakers: "~11,000", scene: "tropical", loc: null, photo: "isl_tuvaluan", place: "Funafuti, Tuvalu", photoPos: "50% 50%",
+        cards: [
+          "Tuvalu is the 'fourth-smallest country' on Earth: nine tiny islands and atolls with about 11,000 people.",
+          "Its highest point is only about '4.6 metres' above the sea, so rising seas threaten the language’s whole homeland.",
+          "Tuvalu’s internet ending is '.tv', and renting it to TV websites earns the country millions every year.",
+        ],
+        audio: { file: "cache/audio/islands/tuvaluan.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Nauruan", wojak: "isl_nauruan", flag: "nr", speakers: "~6,000", scene: "tropical", loc: null, photo: "isl_nauruan", place: "Nauru", photoPos: "50% 50%",
+        cards: [
+          "Nauru is the world’s 'third-smallest country': one island of 21 km² that you can drive around in about half an hour.",
+          "Nauruan is a Micronesian language, but linguists still 'don’t fully understand' how it fits with its relatives.",
+          "Nauru has 'no official capital', and the last census to count them found only about 6,000 Nauruan speakers.",
+        ],
+        audio: { file: "cache/audio/islands/nauruan.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Miyako", wojak: "e_miyako", flag: "jp", speakers: "mostly elderly", scene: "tropical", loc: null, photo: "isl_miyako", place: "Miyako Islands, Okinawa, Japan", photoPos: "50% 50%",
+        cards: [
+          "Miyako is one of the Ryukyuan languages of Okinawa: a 'sister of Japanese', not a dialect of it.",
+          "Schoolchildren caught speaking it once had to wear a 'dialect tag' around their neck as punishment.",
+          "UNESCO lists Miyako as 'severely endangered': almost all fluent speakers are now elderly.",
+        ],
+        audio: { file: "cache/audio/islands/miyako.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Niuafo'ou", wojak: "isl_niuafoou", flag: "to", speakers: "~500", scene: "tropical", loc: null, photo: "isl_niuafoou", place: "Niuafo’ou, Tonga (from space)", photoPos: "50% 50%",
+        cards: [
+          "Niuafo’ou is a 'volcanic ring island' in the far north of Tonga, with a huge crater lake in the middle.",
+          "It was nicknamed 'Tin Can Island': with no harbour, mail arrived in sealed tins that swimmers carried to shore.",
+          "After an eruption in 1946 the whole island was evacuated, and today 'Tongan' is slowly replacing the island’s own language.",
+        ],
+        audio: { file: "cache/audio/islands/niuafo_ou.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Ainu", wojak: "e_ainu", flag: "jp", speakers: "a handful", scene: "forest", loc: null, photo: "isl_ainu", place: "Lake Mashū, Hokkaido, Japan", photoPos: "50% 50%",
+        cards: [
+          "Ainu is the language of the indigenous people of Hokkaido. It is an 'isolate': it has no proven relatives anywhere.",
+          "Many Hokkaido place names are Ainu: 'Sapporo' is usually explained as 'big dry river'.",
+          "Japan’s parliament recognised the Ainu as an indigenous people in '2008'; a law followed in 2019.",
+        ],
+        audio: { file: "cache/audio/islands/ainu.wav", start: 0, voice: "f" },
+      },
+    ],
+  },
 };

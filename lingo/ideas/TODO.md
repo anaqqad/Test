@@ -100,7 +100,11 @@ channel thumbnail look with the hook in red, rankings count down from 10 to 1.
    - Click Languages be like: Xhosa, Zulu, Hadza, Sandawe, Taa (!Xóõ), Ju|'hoan, Nama (Khoekhoe), Sotho; Dahalo.
    - Mixed Languages be like: Michif (French nouns + Cree verbs), Media Lengua (Spanish words + Quechua grammar),
      Gurindji Kriol, Mednyj Aleut, Light Warlpiri, Mbugu (Ma'a).
-   - Island Languages be like: Faroese, Rapa Nui, Chamorro, Tiwi, Jèrriais, Guernésiais, Palauan, Nauruan,
+   - Island Languages be like (Part 1 DONE 2026-12-01, `islands`: Malagasy, Fijian, Greenlandic, Tuvaluan, Nauruan, Miyako,
+     Niuafo'ou, Ainu; Samoan dropped, only 11 s on Commons. Part 2 plan: Icelandic, Maltese, Sicilian, Sardinian, Manx,
+     Scottish Gaelic, Shetlandic, Jamaican Patois. Part 3: Balinese, Tagalog, Ilocano, Iban, Batak Toba, Acehnese,
+     Minangkabau, Tok Pisin/Bislama; all on Commons as Wikitongues. Still no recording: Hawaiian, Chamorro, Rapa Nui,
+     Corsican (Wikitongues on YouTube), Faroese, Tahitian, Tongan, Palauan). Original list: Faroese, Rapa Nui, Chamorro, Tiwi, Jèrriais, Guernésiais, Palauan, Nauruan,
      Hawaiian, Kalaallisut (Greenlandic), Corsican, Sardinian.
    - Creole Languages be like (owner asked again 2026-11-16: keep it on the list, planned as a series): Haitian
      Creole, Papiamento, Tok Pisin, Jamaican Patois, Chavacano, Bislama, Seychellois, Mauritian, Cape Verdean,
