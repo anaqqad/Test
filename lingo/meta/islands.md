@@ -54,3 +54,4 @@ island languages, island languages be like, Malagasy language, Fijian language, 
 - Ad suitability: None of the above
 - Thumbnail: lingo/videos/island_languages_be_like_part1_thumb.png (PART 1 label)
 - Uploaded PRIVATE to LingoDude 2026-12-01: https://youtu.be/SfRZ1xOFaMY (monetisation on, ad rating None of the above, end screen 1 video + 1 subscribe)
+- Playlist (Public, oldest first): "Island Languages be like…" created 2026-12-01; Part 1 added. Parts 2 and 3 go in it.
