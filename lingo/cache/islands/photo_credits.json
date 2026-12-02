@@ -46,5 +46,53 @@
   "artist": "Miya.m",
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hokkaido,_Japan,_Lake_Mash%C5%AB,_2008.jpg"
+ },
+ "icelandic": {
+  "file": "Kirkjufell, Iceland, 20240714 1631 0713.jpg",
+  "artist": "Jakub Hałun",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kirkjufell,_Iceland,_20240714_1631_0713.jpg"
+ },
+ "maltese": {
+  "file": "Panorama of Grand Harbour from the Upper Barrakka Gardens - panoramio.jpg",
+  "artist": "Björn S.",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Grand_Harbour_from_the_Upper_Barrakka_Gardens_-_panoramio.jpg"
+ },
+ "manx": {
+  "file": "Peel castle and beach, Isle of Man - geograph.org.uk - 6222129.jpg",
+  "artist": "Patrick Hamilton",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Peel_castle_and_beach,_Isle_of_Man_-_geograph.org.uk_-_6222129.jpg"
+ },
+ "gaelic": {
+  "file": "Old Man of Storr, Isle of Skye, Scotland.jpg",
+  "artist": "rboed*",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Man_of_Storr,_Isle_of_Skye,_Scotland.jpg"
+ },
+ "shetlandic": {
+  "file": "Summer Evening at Lerwick Harbour, Shetland - geograph.org.uk - 5825734.jpg",
+  "artist": "Andrew Tryon",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Summer_Evening_at_Lerwick_Harbour,_Shetland_-_geograph.org.uk_-_5825734.jpg"
+ },
+ "hokkien": {
+  "file": "Str of George Town, Penang, Malaysia..JPG",
+  "artist": "Milei.vencel",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Str_of_George_Town,_Penang,_Malaysia..JPG"
+ },
+ "patois": {
+  "file": "Jamaica - Negril - 048.jpg",
+  "artist": "This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. Image can be used in accordance with the terms of the СС-BY-SA license. Other photos can be seen here.",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jamaica_-_Negril_-_048.jpg"
+ },
+ "thumb2_lagoon": {
+  "file": "Malta - Ghajnsielem - Comino + Large Blue Lagoon Rock + Small Blue Lagoon Rock + Cominotto + Blue Lagoon 02 ies.jpg",
+  "artist": "Frank Vincentz",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malta_-_Ghajnsielem_-_Comino_%2B_Large_Blue_Lagoon_Rock_%2B_Small_Blue_Lagoon_Rock_%2B_Cominotto_%2B_Blue_Lagoon_02_ies.jpg"
  }
 }

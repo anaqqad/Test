@@ -4002,4 +4002,86 @@ export const VIDEOS = {
       },
     ],
   },
+  islands2: {
+    title: "Island Languages be like…", // audio: build_islands2.py (Wikitongues on Commons, 25 s each); photos: cache/islands/photo_credits.json
+    part: "Part 2",
+    layout: "story",
+    fullClip: true,
+    counterLabel: "speakers",
+    accent: "#0077b6",
+    items: [
+      {
+        name: "Icelandic", wojak: "sv_isl", flag: "is", speakers: "~350,000", scene: "faroe", loc: null, photo: "isl_icelandic", place: "Kirkjufell, Iceland", photoPos: "50% 50%",
+        cards: [
+          "Icelandic has changed so little that Icelanders can still read the 'sagas' written about 800 years ago.",
+          "Instead of borrowing words, Iceland builds new ones: a computer is a 'tölva', a mix of 'number' and 'prophetess'.",
+          "Most Icelanders have 'no family name': they are the 'son' or 'dóttir' of their father’s or mother’s first name.",
+        ],
+        audio: { file: "cache/audio/islands2/icelandic.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Maltese", wojak: "ar_mlt", flag: "mt", speakers: "~520,000", scene: "faroe", loc: null, photo: "isl_maltese", place: "Grand Harbour, Valletta, Malta", photoPos: "50% 50%",
+        cards: [
+          "Maltese is the only 'Semitic language' that is official in the European Union, and it is written in the Latin alphabet.",
+          "Its grammar and core words come from 'Arabic', but roughly half of its vocabulary comes from Italian and Sicilian.",
+          "Malta is deeply Catholic, yet in church people call God 'Alla', the same word as in Arabic.",
+        ],
+        audio: { file: "cache/audio/islands2/maltese.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Sicilian", wojak: "it_sic_m", flag: "it", speakers: "~4.7 million", scene: "faroe", loc: null, photo: "it_sicilian", place: "Palermo, Sicily", photoPos: "50% 50%",
+        cards: [
+          "Linguists count Sicilian as a 'separate Romance language', with words from Greek, Arabic, Norman French and Spanish.",
+          "Poets at the Sicilian court in the 1200s wrote some of the first Italian poetry, and one of them invented the 'sonnet'.",
+          "This speaker’s grandparents came from Sicily to America. He learned Sicilian 'as an adult', after it died out in his family.",
+        ],
+        audio: { file: "cache/audio/islands2/sicilian.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Sardinian", wojak: "es_srd", flag: "it", speakers: "~1 million", scene: "faroe", loc: null, photo: "it_sardinian", place: "Near Nuoro, Sardinia", photoPos: "50% 50%",
+        cards: [
+          "Sardinian is often called the Romance language 'closest to Latin': 'house' is still 'domo', from Latin 'domus'.",
+          "Sardinia is the 'second-largest island' in the Mediterranean, after Sicily.",
+          "Since 1999 Italy has recognised Sardinian by law as a 'separate language', not an Italian dialect.",
+        ],
+        audio: { file: "cache/audio/islands2/sardinian.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Manx", wojak: "isl_manx", flag: "im", speakers: "~2,000", scene: "faroe", loc: null, photo: "isl_manx", place: "Peel Castle, Isle of Man", photoPos: "50% 50%",
+        cards: [
+          "The last native speaker of Manx, 'Ned Maddrell', died in 1974.",
+          "Learners brought it back: today children can go to a 'Manx-language primary school' on the island.",
+          "Manx is written with 'English-style spelling', so it looks nothing like its cousins, Irish and Scottish Gaelic.",
+        ],
+        audio: { file: "cache/audio/islands2/manx.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Scottish Gaelic", wojak: "sl2_gla", flag: "gb-sct", speakers: "~60,000", scene: "faroe", loc: null, photo: "isl_gaelic", place: "Isle of Skye, Scotland", photoPos: "50% 50%",
+        cards: [
+          "Gaelic came to Scotland from 'Ireland'. The name Scotland itself comes from the Scoti, Gaelic speakers from Ireland.",
+          "Its strongest home is the 'Outer Hebrides', islands where about half the people can still speak it.",
+          "The word 'whisky' comes from Gaelic 'uisge beatha': 'water of life'.",
+        ],
+        audio: { file: "cache/audio/islands2/scottish_gaelic.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Shetlandic", wojak: "u2_she_f", flag: "gb-sct", speakers: "~10,000", scene: "faroe", loc: null, photo: "isl_shetlandic", place: "Lerwick, Shetland", photoPos: "50% 50%",
+        cards: [
+          "Shetland is closer to 'Norway' than to Edinburgh, and it belonged to Norway and Denmark until 1469.",
+          "Shetlandic is Scots full of words from 'Norn', the Norse language the islands spoke until about the 1700s.",
+          "You are hearing the poet 'Christine De Luca' reading her poem 'Discontinuity' in Shetlandic.",
+        ],
+        audio: { file: "cache/audio/islands2/shetlandic.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Penang Hokkien", wojak: "isl_hokkien", flag: "my", speakers: "~400,000", scene: "faroe", loc: null, photo: "isl_hokkien", place: "George Town, Penang, Malaysia", photoPos: "50% 50%",
+        cards: [
+          "Penang is an island off Malaysia. Its Chinese community speaks its own Hokkien, brought from 'Fujian', China.",
+          "It is full of 'Malay words': soap is 'sabun' and a policeman is a 'mata', from Malay 'mata-mata'.",
+          "Many young Penangites now grow up with 'Mandarin' or English, so local groups campaign to keep it alive.",
+        ],
+        audio: { file: "cache/audio/islands2/penang_hokkien.wav", start: 0, voice: "m" },
+      },
+    ],
+  },
 };
