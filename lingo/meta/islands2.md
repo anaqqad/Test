@@ -55,3 +55,4 @@ island languages, island languages be like, Icelandic language, Maltese language
 - Ad suitability: None of the above
 - Thumbnail: lingo/videos/island_languages_be_like_part2_thumb.png (PART 2 label)
 - Playlist: add to "Island Languages be like…"
+- Uploaded to LingoDude 2026-12-02 and published PUBLIC (owner: "publish public"): https://youtu.be/hsDBseHhtps (monetisation on, ad rating None of the above = Safe for ads, copyright no issues, end screen 1 video + 1 subscribe, in the playlist)
