@@ -4084,4 +4084,86 @@ export const VIDEOS = {
       },
     ],
   },
+  islands3: {
+    title: "Island Languages be like…", // audio: build_islands3.py (Commons: Wikitongues, LibriVox, France 3 Corse; 25 s each); photos: cache/islands/photo_credits.json
+    part: "Part 3",
+    layout: "story",
+    fullClip: true,
+    counterLabel: "speakers",
+    accent: "#0077b6",
+    items: [
+      {
+        name: "Faroese", wojak: "isl_faroese", flag: "fo", speakers: "~70,000", scene: "faroe", loc: null, photo: "isl_faroese", place: "Gásadalur, Faroe Islands", photoPos: "50% 50%",
+        cards: [
+          "The Faroe Islands are '18 islands' between Iceland and Norway, and their name probably means 'Sheep Islands'.",
+          "For centuries 'Danish' was the language of church and school. Faroese only got its written standard in 1846.",
+          "You are hearing the 'Universal Declaration of Human Rights', read in Faroese.",
+        ],
+        audio: { file: "cache/audio/islands3/faroese.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Jèrriais", wojak: "isl_jerriais", flag: "je", speakers: "<3,000", scene: "faroe", loc: null, photo: "isl_jerriais", place: "Mont Orgueil, Gorey, Jersey", photoPos: "50% 50%",
+        cards: [
+          "Jèrriais is the 'Norman French' of Jersey, an island much closer to France than to England.",
+          "Jersey is a leftover of the 'Duchy of Normandy': it stayed with the English Crown when Normandy became French in 1204.",
+          "You are hearing 'Ben Spink', a Jèrriais teacher. Today the language is taught in Jersey’s schools again.",
+        ],
+        audio: { file: "cache/audio/islands3/jèrriais.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Corsican", wojak: "p2_corsican", flag: "fr", speakers: "~105,000", scene: "faroe", loc: null, photo: "isl_corsican", place: "Corte, Corsica", photoPos: "50% 50%",
+        cards: [
+          "Corsican is much closer to 'Tuscan Italian' than to French, even though Corsica has been French since 1768.",
+          "'Napoleon' was born in Corsica the year after France took it, and he grew up speaking Corsican.",
+          "You are hearing a villager from 'Antisanti', talking about his village post office in a Corsican TV report.",
+        ],
+        audio: { file: "cache/audio/islands3/corsican.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Tagalog", wojak: "isl_tagalog", flag: "ph", speakers: "~30 million", scene: "faroe", loc: null, photo: "isl_tagalog", place: "Manila Bay, Philippines", photoPos: "50% 50%",
+        cards: [
+          "Tagalog is the base of 'Filipino', the national language of the Philippines, a country of over 7,000 islands.",
+          "It took thousands of 'Spanish' words: a table is a 'mesa', and 'kumusta' comes from '¿cómo está?'.",
+          "Many Filipinos mix it with English in everyday talk, a style known as 'Taglish'.",
+        ],
+        audio: { file: "cache/audio/islands3/tagalog.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Ilocano", wojak: "isl_ilocano", flag: "ph", speakers: "~8 million", scene: "faroe", loc: null, photo: "isl_ilocano", place: "Calle Crisologo, Vigan, Philippines", photoPos: "50% 50%",
+        cards: [
+          "Ilocano comes from the northwest of 'Luzon', the biggest island of the Philippines.",
+          "Most Filipino families in 'Hawaii' have Ilocano roots, from plantation workers who came in the 1900s.",
+          "This speaker, 'June', tells how he moved to New York and found his first jobs there.",
+        ],
+        audio: { file: "cache/audio/islands3/ilocano.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Balinese", wojak: "isl_balinese", flag: "id", speakers: "~3 million", scene: "faroe", loc: null, photo: "isl_balinese", place: "Tegallalang rice terraces, Bali", photoPos: "50% 50%",
+        cards: [
+          "Bali is a 'Hindu' island in mostly Muslim Indonesia, and Balinese is its own language, not Indonesian.",
+          "Balinese has 'speech levels': you choose different words when you talk to a priest than to a friend.",
+          "She opens with 'Om Swastiastu', the Hindu greeting used all over Bali.",
+        ],
+        audio: { file: "cache/audio/islands3/balinese.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Minangkabau", wojak: "isl_minang", flag: "id", speakers: "~5.5 million", scene: "faroe", loc: null, photo: "isl_minang", place: "Pagaruyung Palace, West Sumatra", photoPos: "50% 50%",
+        cards: [
+          "The Minangkabau of 'Sumatra' are the world’s largest 'matrilineal' society: land and family names pass through the mother.",
+          "Their houses have roofs that curve up like 'buffalo horns', and 'Padang food' from here is sold all over Indonesia.",
+          "Young Minang men traditionally leave home to work and learn elsewhere: a custom called 'merantau'.",
+        ],
+        audio: { file: "cache/audio/islands3/minangkabau.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Iban", wojak: "isl_iban", flag: "my", speakers: "~800,000", scene: "faroe", loc: null, photo: "isl_iban", place: "Iban longhouse, Sarawak, Borneo", photoPos: "50% 50%",
+        cards: [
+          "Iban is spoken on 'Borneo', the world’s third-largest island, mostly in Sarawak, Malaysia.",
+          "The Iban traditionally live in 'longhouses': a whole village under one long roof.",
+          "Iban is a close relative of 'Malay': 'aku' means 'I' in both.",
+        ],
+        audio: { file: "cache/audio/islands3/iban.wav", start: 0, voice: "f" },
+      },
+    ],
+  },
 };
