@@ -1,0 +1,52 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Javanese",
+  "start": 3.2,
+  "dur": 25.44
+ },
+ {
+  "name": "Sundanese",
+  "start": 28.64,
+  "dur": 25.72
+ },
+ {
+  "name": "Batak Toba",
+  "start": 54.36,
+  "dur": 25.76
+ },
+ {
+  "name": "Haitian Creole",
+  "start": 80.12,
+  "dur": 25.56
+ },
+ {
+  "name": "Tok Pisin",
+  "start": 105.68,
+  "dur": 25.72
+ },
+ {
+  "name": "Bislama",
+  "start": 131.4,
+  "dur": 25.72
+ },
+ {
+  "name": "Lemerig",
+  "start": 157.12,
+  "dur": 25.22
+ },
+ {
+  "name": "Natügu",
+  "start": 182.34,
+  "dur": 25.7
+ },
+ {
+  "name": "outro",
+  "start": 208.04,
+  "dur": 4
+ }
+]

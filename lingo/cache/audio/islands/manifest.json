@@ -1,0 +1,106 @@
+{
+ "Malagasy": {
+  "sig": "islands|Malagasy",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Candy speaking Malagasy.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Candy_speaking_Malagasy.webm"
+   }
+  ]
+ },
+ "Fijian": {
+  "sig": "islands|Fijian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Mila speaking Fijian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Mila_speaking_Fijian.webm"
+   }
+  ]
+ },
+ "Greenlandic": {
+  "sig": "islands|Greenlandic",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Mark speaking Greenlandic.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Mark_speaking_Greenlandic.webm"
+   }
+  ]
+ },
+ "Tuvaluan": {
+  "sig": "islands|Tuvaluan",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Paulo speaking Tuvaluan.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Paulo_speaking_Tuvaluan.webm"
+   }
+  ]
+ },
+ "Nauruan": {
+  "sig": "islands|Nauruan",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Siro speaking Nauruan.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Siro_speaking_Nauruan.webm"
+   }
+  ]
+ },
+ "Miyako": {
+  "sig": "islands|Miyako",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Hiroyuki speaking Miyako.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Hiroyuki_speaking_Miyako.webm"
+   }
+  ]
+ },
+ "Niuafo'ou": {
+  "sig": "islands|Niuafo'ou",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nicholas speaking Niuafo’ou.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nicholas_speaking_Niuafo%E2%80%99ou.webm"
+   }
+  ]
+ },
+ "Ainu": {
+  "sig": "islands|Ainu",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Teruyo speaking Ainu.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Teruyo_speaking_Ainu.webm"
+   }
+  ]
+ }
+}
