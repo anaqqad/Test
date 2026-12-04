@@ -118,3 +118,7 @@ Read the Ink, The Claim Revises Itself, Footage With Its Own Air). QA: `python3 
 and pillarboxed vertical footage. Location beds per sequence (`EP.beds`) and Foley on every event. Techniques:
 `.claude/skills/lingodude-video-method/techniques/` (investigation-board, mediterranean-table, document-pullback,
 live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds a scene-cut check on the MP4.
+
+## Automated version
+To save usage, use the `lingodude-auto-video` skill: Claude writes one spec (`lingo/specs/<key>.json`) and
+`lingo/tools/run_story.py` does every mechanical step with checks and "STOP step N" resume.
