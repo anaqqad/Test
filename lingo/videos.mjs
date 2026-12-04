@@ -4166,4 +4166,86 @@ export const VIDEOS = {
       },
     ],
   },
+  islands4: {
+    title: "Island Languages be like…", // audio: build_islands4.py (Commons: Wikitongues; 25 s each); photos: cache/islands/photo_credits.json
+    part: "Part 4",
+    layout: "story",
+    fullClip: true,
+    counterLabel: "speakers",
+    accent: "#0077b6",
+    items: [
+      {
+        name: "Javanese", wojak: "isl_javanese", flag: "id", speakers: "~68 million", scene: "faroe", loc: null, photo: "isl_javanese", place: "Borobudur, Java, Indonesia", photoPos: "50% 50%",
+        cards: [
+          "Java is the world’s 'most populous island': over 150 million people live on it.",
+          "Javanese has 'speech levels': 'ngoko' for friends, 'krama' for elders and strangers.",
+          "He came to 'Wikimania', the Wikipedia conference, for the Javanese Wikipedia community.",
+        ],
+        audio: { file: "cache/audio/islands4/javanese.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Sundanese", wojak: "isl_sundanese", flag: "id", speakers: "~40 million", scene: "faroe", loc: null, photo: "isl_sundanese", place: "Tangkuban Perahu crater, West Java", photoPos: "50% 50%",
+        cards: [
+          "Sundanese is spoken in 'West Java': the same island as Javanese, but a different language.",
+          "It has its own old script, 'Aksara Sunda', which is being brought back today.",
+          "In this clip he explains where Sundanese is spoken and its 'dialects'.",
+        ],
+        audio: { file: "cache/audio/islands4/sundanese.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Batak Toba", wojak: "isl_batak", flag: "id", speakers: "~2 million", scene: "faroe", loc: null, photo: "isl_batak", place: "Lake Toba, Sumatra", photoPos: "50% 50%",
+        cards: [
+          "Batak Toba is spoken around 'Lake Toba' in Sumatra, the crater lake of a 'supervolcano'.",
+          "In the middle of the lake is 'Samosir': an island inside an island, almost as big as Singapore.",
+          "This speaker, 'Andi', studies in 'Taiwan' and compares its seasons with home.",
+        ],
+        audio: { file: "cache/audio/islands4/batak_toba.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Haitian Creole", wojak: "isl_haitian", flag: "ht", speakers: "~13 million", scene: "faroe", loc: null, photo: "isl_haitian", place: "Citadelle Laferrière, Haiti", photoPos: "50% 50%",
+        cards: [
+          "Haitian Creole grew from 'French' and West African languages on the island of 'Hispaniola'.",
+          "In 1804 Haiti became the first country born from a successful 'slave revolt'.",
+          "Creole only became an 'official language' of Haiti in 1987, next to French.",
+        ],
+        audio: { file: "cache/audio/islands4/haitian_creole.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Tok Pisin", wojak: "isl_tokpisin", flag: "pg", speakers: "~4 million", scene: "faroe", loc: null, photo: "isl_tokpisin", place: "Ela Beach, Port Moresby, Papua New Guinea", photoPos: "50% 50%",
+        cards: [
+          "Tok Pisin grew from English used for trade on 'New Guinea', the world’s second-largest island.",
+          "Its name means 'talk pidgin', and 'my house' is 'haus bilong mi'.",
+          "Papua New Guinea has over '800 languages', more than any other country.",
+        ],
+        audio: { file: "cache/audio/islands4/tok_pisin.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Bislama", wojak: "isl_bislama", flag: "vu", speakers: "~300,000", scene: "faroe", loc: null, photo: "isl_bislama", place: "Erakor Beach, Efate, Vanuatu", photoPos: "50% 50%",
+        cards: [
+          "Bislama is the national language of 'Vanuatu', and nearly everyone there speaks it.",
+          "Its name comes from 'bêche-de-mer', the sea cucumbers traders came for in the 1800s.",
+          "Vanuatu has over '100 languages' for about 300,000 people: the most per person on Earth.",
+        ],
+        audio: { file: "cache/audio/islands4/bislama.wav", start: 0, voice: "f" },
+      },
+      {
+        name: "Lemerig", wojak: "isl_lemerig", flag: "vu", speakers: "2", scene: "faroe", loc: null, photo: "isl_lemerig", place: "Vanua Lava, Vanuatu, seen from space", photoPos: "50% 50%",
+        cards: [
+          "Lemerig is spoken on 'Vanua Lava' in Vanuatu, and this man, 'Isso', is one of its 'last two speakers'.",
+          "Its people have switched to the neighbouring languages 'Mwotlap' and 'Vera’a'.",
+          "When its last speakers are gone, recordings like this one may be all that is left.",
+        ],
+        audio: { file: "cache/audio/islands4/lemerig.wav", start: 0, voice: "m" },
+      },
+      {
+        name: "Natügu", wojak: "isl_natqgu", flag: "sb", speakers: "<6,000", scene: "faroe", loc: null, photo: "isl_natqgu", place: "Nea, Temotu, Solomon Islands", photoPos: "50% 50%",
+        cards: [
+          "Natügu is spoken on 'Nendö', in the remote 'Santa Cruz Islands' of the Solomon Islands.",
+          "Linguists argued for decades whether it was 'Austronesian' or 'Papuan'. Most now say Austronesian.",
+          "She was recorded in 'Honiara', the capital, far from her home island.",
+        ],
+        audio: { file: "cache/audio/islands4/natügu.wav", start: 0, voice: "f" },
+      },
+    ],
+  },
 };
