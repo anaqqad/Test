@@ -55,3 +55,5 @@ island languages, island languages be like, Javanese language, Sundanese languag
 - Ad suitability: None of the above
 - Thumbnail: lingo/videos/island_languages_be_like_part4_thumb.png (PART 4 label)
 - Playlist: add to "Island Languages be like…"
+
+Uploaded to LingoDude 2026-12-04 as PRIVATE: https://youtu.be/PzlyaXDMDkg (monetisation On, ad rating Safe for ads, playlist Island Languages be like…, end screen 1 video + 1 subscribe).
