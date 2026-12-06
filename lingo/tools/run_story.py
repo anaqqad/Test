@@ -4,6 +4,7 @@
 # clip starts, cards, photos, Wojak prompts, hook); this script does every mechanical step with checks.
 # On a problem it prints "STOP step N: <reason>" (also in out/<key>_run.log): fix that, rerun with --from N.
 # Steps: 1 spec  2 fetch  3 langid  4 audio  5 photos  6 entry  7 voices  8 wojaks  9 stills  10 render  11 thumb  12 meta  13 deliver
+import html
 import argparse, glob, json, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
 
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # lingo/
@@ -59,7 +60,7 @@ def api(**p):
 
 
 def strip_html(s):
-    return re.sub(r"<[^>]+>", "", s or "").strip()
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
 def node_videos():
@@ -235,6 +236,8 @@ def s_photos(S, n):
     cp = S["photo_credits"]
     cr = json.load(open(cp, encoding="utf8")) if os.path.exists(cp) else {}
     want = [(it["photo_key"], it["photo_file"]) for it in S["items"]] + [(S["thumb"]["photo_key"], S["thumb"]["photo_file"])]
+    # optional "photo_artist": when Commons has no Artist field, the author named on the file page (wikitext)
+    override = {it["photo_key"]: it["photo_artist"] for it in S["items"] + [S["thumb"]] if it.get("photo_artist")}
     for k, f in want:
         dst = f"cache/photos/{k}.jpg"
         if os.path.exists(dst) and cr.get(k, {}).get("file") == f:
@@ -248,7 +251,7 @@ def s_photos(S, n):
             log(f"  WARN {k}: only {ii.get('width')} px wide (looks soft full-screen)")
         em = ii["extmetadata"]
         open(dst, "wb").write(get(ii.get("thumburl") or ii["url"], True))
-        cr[k] = {"file": f, "artist": strip_html(em.get("Artist", {}).get("value", "")), "license": em.get("LicenseShortName", {}).get("value", ""), "page": ii["descriptionurl"]}
+        cr[k] = {"file": f, "artist": override.get(k) or strip_html(em.get("Artist", {}).get("value", "")), "license": em.get("LicenseShortName", {}).get("value", ""), "page": ii["descriptionurl"]}
         json.dump(cr, open(cp, "w", encoding="utf8", newline="\n"), indent=1, ensure_ascii=False)
         log(f"  {k}: {cr[k]['artist']}, {cr[k]['license']}")
         time.sleep(3)

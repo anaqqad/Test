@@ -12,6 +12,7 @@ const url = (p) => pathToFileURL(path.join(HERE, p)).href;
 const css = ["montserrat/700.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${url("node_modules/@fontsource/" + f)}">`).join("");
 
 export const PHOTO_CREDITS = {
+  dy_thumb: "Wyandot Mission, Upper Sandusky, Ohio: photo by Nyttend, Public domain, via Wikimedia Commons",
   giza: "Pyramids of Giza: photo by Kallerna, CC BY-SA 3.0, via Wikimedia Commons",
   persepolis: "Persepolis: photo by Carole Raddato, CC BY-SA 2.0, via Wikimedia Commons",
   skellig: "Skellig Michael: photo by Jerzy Strzelecki, CC BY-SA 3.0, via Wikimedia Commons",
@@ -80,6 +81,7 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
+  dying1: { part: "PART 1", name: "Wyandot", photo: "dy_thumb", pos: "50% 50%", flag: "us", hook: ["Last", "Speakers?!"] },
   ancient: { part: "PART 1", name: "Ancient Egyptian", photo: "giza", pos: "50% 60%", flag: "eg", hook: ["Unheard for", "4,000 Years"],
     who: { skin: "brown", hair: "long", hairColor: "black", fem: true, hat: { type: "headband", color: "#d9b13b", color2: "#1f4e8c" }, outfit: { type: "dress", color: "#f4f1e8", color2: "#d9b13b", trim: "#1f4e8c" }, earrings: "#d9b13b", expression: "neutral" } },
   ancient2: { part: "PART 2", name: "Old Persian", photo: "persepolis", pos: "50% 45%", flag: "ir", hook: ["Lost for", "2,500 Years"],

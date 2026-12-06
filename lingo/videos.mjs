@@ -4249,3 +4249,183 @@ export const VIDEOS = {
     ],
   },
 };
+// AUTO dying1 start (tools/run_story.py, specs/dying1.json)
+VIDEOS["dying1"] = {
+ "title": "Dying Languages be like…",
+ "part": "Part 1",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#7a1f2b",
+ "items": [
+  {
+   "name": "Wyandot",
+   "wojak": "dy_wyandot",
+   "flag": "us",
+   "speakers": "revival",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_wyandot",
+   "place": "Wyandot Mission, Upper Sandusky, Ohio",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Wyandot lost its 'last native speaker' in 1972.",
+    "It is the only 'Iroquoian' language that tells d from t.",
+    "Today 'schools' in Oklahoma teach Wyandot again, grades K–4."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/wyandot.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Paipai",
+   "wojak": "dy_paipai",
+   "flag": "mx",
+   "speakers": "~231",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_paipai",
+   "place": "Near Ensenada, Baja California",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only about '231' people still speak Paipai, most over 50.",
+    "Some say Paipai and 'Yavapai' in Arizona can understand each other.",
+    "Today Paipai survives only around 'Ensenada', Baja California."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/paipai.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Chukchi",
+   "wojak": "dy_chukchi",
+   "flag": "ru",
+   "speakers": "~2,600",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_chukchi",
+   "place": "Wrangel Island, Chukotka",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only '2,607' of 16,200 Chukchi people speak Chukchi (2020 census).",
+    "A reindeer herder, 'Tenevil', invented his own Chukchi writing.",
+    "Chukchi and Koryaks call themselves 'the real people'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/chukchi.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Ishir",
+   "wojak": "dy_ishir",
+   "flag": "py",
+   "speakers": "~1,500–2,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_ishir",
+   "place": "Chaco Boreal, Paraguay",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Ishir has 'no tense': verbs only change with person prefixes.",
+    "'Ishir' means 'the words of the Chamacoco people'.",
+    "Its speakers also speak 'Spanish' and 'Guarani'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/ishir.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Jek",
+   "wojak": "dy_jek",
+   "flag": "az",
+   "speakers": "a few thousand",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_jek",
+   "place": "Kryz village, Azerbaijan",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Jek is a dialect of 'Kryts', spoken by about '6,000' people in 1975.",
+    "Kryts has 'five' dialects, only partly understandable to each other.",
+    "UNESCO lists Kryts as 'severely endangered'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/jek.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Lo-Toga",
+   "wojak": "dy_lotoga",
+   "flag": "vu",
+   "speakers": "~580",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_lotoga",
+   "place": "Torres Islands from space, Vanuatu",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only about '580' people speak Lo-Toga, in northern Vanuatu.",
+    "Lo-Toga has '18' verbs that change with how many people act.",
+    "Its pronouns count 'three' ways: one, two, or many."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/lo_toga.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Niuafo'ou",
+   "wojak": "dy_niuafoou",
+   "flag": "to",
+   "speakers": "~500",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_niuafoou",
+   "place": "Niuafoʻou from space, Tonga",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only about '500' native speakers were left in 2015.",
+    "In 1946 a volcano forced the 'whole island' to be evacuated.",
+    "Its nickname is 'Tin Can Island': mail came in tins thrown into the sea."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/niuafo_ou.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Transylvanian Saxon",
+   "wojak": "dy_saxon",
+   "flag": "ro",
+   "speakers": "~200,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_saxon",
+   "place": "Biertan, Transylvania",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only '11,400' Transylvanian Saxons still lived in Transylvania in 2011.",
+    "It is very close to 'Luxembourgish': many settlers came from there.",
+    "Ex-president 'Klaus Iohannis' grew up speaking it."
+   ],
+   "audio": {
+    "file": "cache/audio/dying1/transylvanian_saxon.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO dying1 end

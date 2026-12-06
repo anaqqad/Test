@@ -1,0 +1,50 @@
+{
+ "Wyandot": {
+  "end": 24.78,
+  "f0": 145,
+  "frames": 1296,
+  "voice": "m"
+ },
+ "Paipai": {
+  "end": 24.86,
+  "f0": 188,
+  "frames": 1466,
+  "voice": "f"
+ },
+ "Chukchi": {
+  "end": 24.42,
+  "f0": 121,
+  "frames": 1083,
+  "voice": "m"
+ },
+ "Ishir": {
+  "end": 24.84,
+  "f0": 154,
+  "frames": 1225,
+  "voice": "m"
+ },
+ "Jek": {
+  "end": 24.94,
+  "f0": 140,
+  "frames": 772,
+  "voice": "m"
+ },
+ "Lo-Toga": {
+  "end": 24.94,
+  "f0": 144,
+  "frames": 1312,
+  "voice": "m"
+ },
+ "Niuafo'ou": {
+  "end": 24.84,
+  "f0": 138,
+  "frames": 1470,
+  "voice": "m"
+ },
+ "Transylvanian Saxon": {
+  "end": 24.78,
+  "f0": 190,
+  "frames": 1117,
+  "voice": "m"
+ }
+}

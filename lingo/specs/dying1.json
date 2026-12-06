@@ -14,13 +14,13 @@
    "name": "Wyandot",
    "source": "WIKITONGUES- Richard speaking Waⁿdat.webm",
    "src_key": "wyandot",
-   "start": 30.0,
+   "start": 56.0,
    "voice": "m",
    "flag": "us",
    "speakers": "revival",
-   "photo_file": null,
+   "photo_file": "Wyandot Mission Church.jpg",
    "photo_key": "dy_wyandot",
-   "place": "Wyandotte, Oklahoma",
+   "place": "Wyandot Mission, Upper Sandusky, Ohio",
    "cards": [
     "Wyandot lost its 'last native speaker' in 1972.",
     "It is the only 'Iroquoian' language that tells d from t.",
@@ -28,7 +28,8 @@
    ],
    "wojak": "dy_wyandot",
    "wojak_prompt": "an older man with light skin and grey hair, plain casual shirt, friendly calm face, nothing in his hands",
-   "chapter_speakers": "last native speaker died 1972"
+   "chapter_speakers": "last native speaker died 1972",
+   "allow_en": true
   },
   {
    "name": "Paipai",
@@ -38,9 +39,9 @@
    "voice": "f",
    "flag": "mx",
    "speakers": "~231",
-   "photo_file": null,
+   "photo_file": "Valle de Guadalupe - Wine Country - Outside Ensenada, BC - Mexico - 02 (6778876060).jpg",
    "photo_key": "dy_paipai",
-   "place": "Baja California, Mexico",
+   "place": "Near Ensenada, Baja California",
    "cards": [
     "Only about '231' people still speak Paipai, most over 50.",
     "Some say Paipai and 'Yavapai' in Arizona can understand each other.",
@@ -57,9 +58,9 @@
    "voice": "m",
    "flag": "ru",
    "speakers": "~2,600",
-   "photo_file": null,
+   "photo_file": "Landscape of Wrangel Island Nature Reserve (Chukotka, Russia) 1.png",
    "photo_key": "dy_chukchi",
-   "place": "Chukotka, Siberia",
+   "place": "Wrangel Island, Chukotka",
    "cards": [
     "Only '2,607' of 16,200 Chukchi people speak Chukchi (2020 census).",
     "A reindeer herder, 'Tenevil', invented his own Chukchi writing.",
@@ -76,16 +77,17 @@
    "voice": "m",
    "flag": "py",
    "speakers": "~1,500–2,000",
-   "photo_file": null,
+   "photo_file": "Chaco Boreal Paraguay.jpg",
    "photo_key": "dy_ishir",
-   "place": "Chaco, northeastern Paraguay",
+   "place": "Chaco Boreal, Paraguay",
    "cards": [
     "Ishir has 'no tense': verbs only change with person prefixes.",
     "'Ishir' means 'the words of the Chamacoco people'.",
     "Its speakers also speak 'Spanish' and 'Guarani'."
    ],
    "wojak": "dy_ishir",
-   "wojak_prompt": "an adult man with brown skin and short black hair, simple t-shirt, calm face, nothing in his hands"
+   "wojak_prompt": "an adult man with brown skin and short black hair, simple t-shirt, calm face, nothing in his hands",
+   "photo_artist": "Ilosuna"
   },
   {
    "name": "Jek",
@@ -95,9 +97,9 @@
    "voice": "m",
    "flag": "az",
    "speakers": "a few thousand",
-   "photo_file": null,
+   "photo_file": "Qriz village.jpg",
    "photo_key": "dy_jek",
-   "place": "Quba District, Azerbaijan",
+   "place": "Kryz village, Azerbaijan",
    "cards": [
     "Jek is a dialect of 'Kryts', spoken by about '6,000' people in 1975.",
     "Kryts has 'five' dialects, only partly understandable to each other.",
@@ -115,9 +117,9 @@
    "voice": "m",
    "flag": "vu",
    "speakers": "~580",
-   "photo_file": null,
+   "photo_file": "ISS017-E-17935 - View of Earth.jpg",
    "photo_key": "dy_lotoga",
-   "place": "Torres Islands, Vanuatu",
+   "place": "Torres Islands from space, Vanuatu",
    "cards": [
     "Only about '580' people speak Lo-Toga, in northern Vanuatu.",
     "Lo-Toga has '18' verbs that change with how many people act.",
@@ -127,24 +129,24 @@
    "wojak_prompt": "an adult man with dark brown skin and short curly black hair, light tropical shirt, relaxed smile, nothing in his hands"
   },
   {
-   "name": "Crimean Tatar",
-   "source": "WIKITONGUES- Neceadin speaking Crimean Tatar.webm",
-   "src_key": "crimtatar",
-   "start": 25.0,
+   "name": "Niuafo'ou",
+   "source": "WIKITONGUES- Nicholas speaking Niuafo’ou.webm",
+   "src_key": "niuafoou",
+   "start": 20.0,
    "voice": "m",
-   "flag": "ua",
-   "speakers": "severely endangered",
-   "photo_file": "Baydar Valley, Crimea.jpg",
-   "photo_key": "dy_crimtatar",
-   "place": "Baydar Valley, Crimea",
+   "flag": "to",
+   "speakers": "~500",
+   "photo_file": "Satellite view of Niuafo'ou, 2005-03-19.jpg",
+   "photo_key": "dy_niuafoou",
+   "place": "Niuafoʻou from space, Tonga",
    "cards": [
-    "UNESCO ranks Crimean Tatar 'severely endangered'.",
-    "Crimean Tatars were deported in '1944'; mostly elders still speak it.",
-    "Its script went Arabic, Latin, then 'Cyrillic' in 1938."
+    "Only about '500' native speakers were left in 2015.",
+    "In 1946 a volcano forced the 'whole island' to be evacuated.",
+    "Its nickname is 'Tin Can Island': mail came in tins thrown into the sea."
    ],
-   "wojak": "dy_crimtatar",
-   "wojak_prompt": "an older man with light skin, short grey hair and moustache, knitted vest over a collared shirt, kind expression, nothing in his hands",
-   "chapter_speakers": "UNESCO: severely endangered"
+   "wojak": "dy_niuafoou",
+   "wojak_prompt": "a young Polynesian man with brown skin and short dark hair, plain t-shirt, calm friendly smile, nothing in his hands",
+   "chapter_speakers": "~500 native speakers"
   },
   {
    "name": "Transylvanian Saxon",
@@ -154,9 +156,9 @@
    "voice": "m",
    "flag": "ro",
    "speakers": "~200,000",
-   "photo_file": null,
+   "photo_file": "Biertan Biserica fortificata.JPG",
    "photo_key": "dy_saxon",
-   "place": "Transylvania, Romania",
+   "place": "Biertan, Transylvania",
    "cards": [
     "Only '11,400' Transylvanian Saxons still lived in Transylvania in 2011.",
     "It is very close to 'Luxembourgish': many settlers came from there.",
@@ -173,13 +175,13 @@
    "Last",
    "Speakers?!"
   ],
-  "photo_file": null,
+  "photo_file": "Wyandot Mission Church.jpg",
   "photo_key": "dy_thumb",
-  "credit_place": "Wyandotte, Oklahoma",
+  "credit_place": "Wyandot Mission, Upper Sandusky, Ohio",
   "wojak_from": "dy_wyandot"
  },
  "meta": {
-  "hook": "Eight languages on the edge: Wyandot, whose last native speaker died in 1972 and is now taught again in Oklahoma, Paipai with about 231 speakers in Baja California, Chukchi from Siberia, Ishir from the Paraguayan Chaco, Jek from one mountain area of Azerbaijan, Lo-Toga from the Torres Islands of Vanuatu, Crimean Tatar and Transylvanian Saxon. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
+  "hook": "Eight languages on the edge: Wyandot, whose last native speaker died in 1972 and is now taught again in Oklahoma, Paipai with about 231 speakers in Baja California, Chukchi from Siberia, Ishir from the Paraguayan Chaco, Jek from one mountain area of Azerbaijan, Lo-Toga from the Torres Islands of Vanuatu, Niuafo'ou from Tonga's Tin Can Island, and Transylvanian Saxon. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
   "question": "Which dying language should we hear next? Tell us in the comments 👇",
   "playlist_line": "",
   "playlist": "Dying Languages be like…",
@@ -197,7 +199,7 @@
    "Jek language",
    "Kryts",
    "Lo-Toga",
-   "Crimean Tatar",
+   "Niuafo'ou",
    "Transylvanian Saxon",
    "languages be like",
    "linguistics",
