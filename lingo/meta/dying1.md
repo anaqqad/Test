@@ -57,3 +57,6 @@ dying languages, endangered languages, last speakers, Wyandot language, Paipai l
 - Playlist: Dying Languages be like…
 - End screen: 1 video, 1 subscribe
 - Upload: Private first; Public only with the owner's OK
+
+## Upload
+- Uploaded Private on 2026-12-06: https://youtu.be/oXrKEGnRB4o (Studio channel LingoDude). Monetisation On, ad rating None of the above (Safe for ads), end screen "1 video, 1 subscribe". No playlist yet: create "Dying Languages be like…" when Part 2 exists or when going Public.
