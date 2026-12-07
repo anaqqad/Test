@@ -57,3 +57,6 @@ dying languages, endangered languages, last speakers, Tlingit language, Gwich'in
 - Playlist: Dying Languages be like…
 - End screen: 1 video, 1 subscribe
 - Upload: Private first; Public only with the owner's OK
+
+## Upload
+- 2026-12-07: uploaded Private to LingoDude, https://youtu.be/rdYhwuqcUjQ (monetisation On, ad rating None of the above, end screen 1 video + 1 subscribe, Education, not for kids, AI No, 16 tags, thumbnail set). No playlist yet.
