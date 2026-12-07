@@ -26,6 +26,16 @@ SAY = {  # what Kokoro reads instead (the on-screen text is unchanged)
     "Närpes": "Nair-pes", "Eckerö": "Ek-keh-rur", "Hufvudstadsbladet": "Hoo-vood-stads-blah-det", "Vårt land": "Vort land",
     "Svenska Yle": "Sven-ska Ew-leh", "Yle": "Ew-leh", "Tove Jansson": "Toh-veh Yahn-son", "Jenni": "Yenni", "Turku": "Toor-koo",
     "Nyland": "Nee-land", "Edvin": "Ed-veen", "Snappertuna": "Snap-per-too-na", "Nämpnäs": "Nemp-ness",
+    # haiti (Haitian Creole long-form)
+    "Je ne sais pas": "Zhuh nuh say pah", "Mwen pa konnen": "Mwen pah kon-nen", "Connaître": "Ko-netr", "Moi": "Mwah", "Pas": "Pah",
+    "Kreyòl": "Kray-ol", "Saint-Domingue": "San Doh-mang", "Cap-Français": "Kap Frahn-say", "Ryswick": "Rize-wick",
+    "Hispaniola": "His-pan-yo-la", "Code Noir": "Code Nwahr", "Kikongo": "Kee-kong-go", "Igbo": "Ig-bo", "Wolof": "Wo-lof", "Fon": "Fawn",
+    "Lefebvre": "Luh-fev-ruh", "DeGraff": "Duh-Graff", "de l'eau": "duh low", "Dlo": "Dlow", "L'école": "Lay-kol", "lekòl": "lay-kol",
+    "les amis": "lay-zah-mee", "zanmi": "zahn-mee", "les": "lay", "Mwen manje": "Mwen mahn-zhay", "Ou manje": "Oo mahn-zhay",
+    "Nou manje": "Noo mahn-zhay", "Mwen te manje": "Mwen tay mahn-zhay", "M ap manje": "Mahp mahn-zhay", "La maison": "Lah may-zon",
+    "kay la": "kai lah", "Les livres": "Lay leevr", "liv yo": "leev yo", "Toussaint Louverture": "Too-san Loo-ver-toor",
+    "Gonaïves": "Go-na-eev", "Jean-Jacques Dessalines": "Zhahn Zhahk Dess-ah-leen", "Castelline": "Kas-teh-leen", "Blan": "Blahn",
+    "Port-au-Prince": "Port-oh-Prince", "Seychelles": "Say-shells", "Boisrond-Tonnerre": "Bwah-ron Toh-nair", "moi": "mwah", "mwen": "mwen", "Guadeloupe": "Gwah-deh-loop", "Martinique": "Mar-tee-neek",
 }
 
 ap = argparse.ArgumentParser()
