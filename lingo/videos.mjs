@@ -4429,3 +4429,183 @@ VIDEOS["dying1"] = {
  ]
 };
 // AUTO dying1 end
+// AUTO dying2 start (tools/run_story.py, specs/dying2.json)
+VIDEOS["dying2"] = {
+ "title": "Dying Languages be like…",
+ "part": "Part 2",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#7a1f2b",
+ "items": [
+  {
+   "name": "Tlingit",
+   "wojak": "dy_tlingit",
+   "flag": "us",
+   "speakers": "~100–200",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_tlingit",
+   "place": "Juneau, Alaska",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Tlingit has 'ejective' sounds for almost every consonant.",
+    "Russian missionaries first wrote Tlingit in 'Cyrillic'.",
+    "Alaska made Tlingit an 'official' language in '2014'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/tlingit.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Gwich’in",
+   "wojak": "dy_gwichin",
+   "flag": "us",
+   "speakers": "~560",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_gwichin",
+   "place": "Richardson Mountains, Yukon",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Older books call it 'Kutchin' or 'Loucheux'.",
+    "A Gwich’in 'Bible' and hymn book date to '1898'.",
+    "Since '1988' it is official in the Northwest Territories."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/gwich_in.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Afro-Seminole Creole",
+   "wojak": "dy_afroseminole",
+   "flag": "us",
+   "speakers": "~200",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_afroseminole",
+   "place": "Fort Clark, Brackettville, Texas",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Outsiders didn’t know it existed until '1976'.",
+    "Black Seminoles in Mexico became known as 'Mascogos'.",
+    "It is a close relative of 'Gullah'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/afro_seminole_creole.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Lacandon",
+   "wojak": "dy_lacandon",
+   "flag": "mx",
+   "speakers": "~770",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_lacandon",
+   "place": "Nahá, Lacandon Jungle, Chiapas",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Their name for their language means 'Real Language'.",
+    "The Lacandon were 'almost extinct' in '1943'.",
+    "Their god of foreigners has a son named 'Hesuklistos'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/lacandon.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Chipileño",
+   "wojak": "dy_chipileno",
+   "flag": "mx",
+   "speakers": "~2,500",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_chipileno",
+   "place": "Chipilo, Puebla",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is the only 'Venetian' dialect spoken in Mexico.",
+    "Its Venetian has been 'barely altered' by Spanish.",
+    "'Chipilo' means 'place of the whiner' in Nahuatl."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/chipileño.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Khoibu",
+   "wojak": "dy_khoibu",
+   "flag": "in",
+   "speakers": "~2,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_khoibu",
+   "place": "Manipur hills, India",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Khoibu' is an outsider’s name: speakers say 'Uipo'.",
+    "Just under '2,000' speakers, around the village of 'Kangshim'.",
+    "In 2020 a Uipo activist won a US linguistics 'award'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/khoibu.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Syriac",
+   "wojak": "dy_syriac",
+   "flag": "jo",
+   "speakers": "Aramaic family",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_syriac",
+   "place": "Jerash, Jordan",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Syriac is an 'Aramaic' dialect from the city of Edessa.",
+    "Most scholars say 'Jesus' spoke 'Aramaic' every day.",
+    "Aramaic has been spoken for over '3,000' years."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/syriac.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "New England French",
+   "wojak": "dy_nefrench",
+   "flag": "us",
+   "speakers": "fading",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "dy_nefrench",
+   "place": "Berlin, New Hampshire",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Berlin, New Hampshire had its own French and 'Franglais'.",
+    "A '2009' Berlin Dictionary had over 'seventy' contributors.",
+    "School inspection days meant 'silent playgrounds' in Maine."
+   ],
+   "audio": {
+    "file": "cache/audio/dying2/new_england_french.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO dying2 end
