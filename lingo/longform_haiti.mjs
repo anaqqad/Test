@@ -51,8 +51,8 @@ fs.mkdirSync(VO16, { recursive: true });
 function VOLINE(id) {
   const src = path.join(VODIR, id + ".wav"), out = path.join(VO16, id + ".wav");
   if (!fs.existsSync(src)) throw new Error(`no narration for ${id}: python3.11 longform_tts.py ${key} --voice ${VOICE}`);
-  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs)
-    spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-2:LRA=11", out]);
+  // owner 2026-12-08 (voice quieter at 1:55): level every line by its active speech (vo_level.py), not per-line loudnorm
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(src).mtimeMs) spawnSync(PY, [path.join(HERE, "vo_level.py"), VODIR, VO16, "--target", "-16.7"], { stdio: "ignore" });
   return { wav: out, d: dur(out) };
 }
 
@@ -79,10 +79,15 @@ for (const B of EP.beats) {
   const row = { ...B, act, t0: t, d };
   if (B.say) { // narration drives the clock (blueprint 04 §2.1: ~178 wpm, a short breath between sentences, no reading holds)
     const v = VOLINE(B.id), lead = camMove ? 0.45 : 0.15;
-    const minD = { number: 3.2, grid: 4.5, chart: 6, versus: 3.0, chapter: 2.4, title: 4.5, end: 7, plate: 3.0, pin: 3.0 }[c.type] || 2.6; // owner 2026-12-08: no dead air
+    const minD = { table: 6, number: 3.2, grid: 4.5, chart: 6, versus: 3.0, chapter: 2.4, title: 4.5, end: 7, plate: 3.0, pin: 3.0 }[c.type] || 2.6; // owner 2026-12-08: no dead air
     const prev = T[T.length - 1], ok = prev && prev.hold > 0 && !prev.midroll && !["chapter", "title"].includes(c.type);
     const early = ok ? Math.min(1.5, prev.hold) : 0; row.jcut = early || undefined;
-    row.voT = t + lead - early; row.vo = v.wav; row.voD = v.d; const nat = lead + v.d + 0.45 - early; d = row.d = Math.max(minD, nat); row.pad = d - nat;
+    row.voT = t + lead - early; row.vo = v.wav; row.voD = v.d; const nat = lead + v.d + 0.45 - early;
+    // owner 2026-12-08: viewers must be able to read every card. Card on screen >= ~1.2 s + 3 words/s of its text, and a
+    // beat can ask for a reading hold after the voice (readHold, e.g. 2 s after the opening question).
+    const ctext = [c.text, c.caption, c.quote, c.title, c.name, c.role, ...(c.rows || []).flat().slice(0, 0)].filter(Boolean).join(" ");
+    const readT = ctext ? 1.2 + words(ctext) / 3.0 : 0, rh = B.readHold ? lead + v.d + B.readHold - early : 0;
+    d = row.d = Math.max(minD, nat, readT, rh); row.pad = rh ? 0 : d - nat;
   }
   // owner, 2026-11-30: "you switch too quickly, people can't read" -> only documents (~2 s longer, shown up to 6.6 s) and
   // full-screen images (+2 s) are held; end card +4 s music tail. Owner, same day: no extra stops between sentences, so the
@@ -101,13 +106,13 @@ for (const B of EP.beats) {
   T.push(row);
 }
 const TOTAL = t + 0.3;
-fs.writeFileSync(path.join(OUT, `longform_${key}_timeline.json`), JSON.stringify(T.map((r) => ({ id: r.id, t0: r.t0, t1: r.t1, type: r.hear ? "hear" : (r.card?.type || (r.card ? "text" : "map")), img: r.card?.img, voT: r.voT, voD: r.voD, vo: r.vo, clipT: r.clipT, clipD: r.hear ? CLIP[r.hear].d : undefined, midroll: r.midroll, say: r.say })), null, 1));
+fs.writeFileSync(path.join(OUT, `longform_${key}_timeline.json`), JSON.stringify(T.map((r) => ({ id: r.id, t0: r.t0, t1: r.t1, type: r.hear ? "hear" : (r.card?.type || (r.card ? "text" : "map")), img: r.card?.img, voT: r.voT, voD: r.voD, vo: r.vo, clipT: r.clipT, clipD: r.hear ? CLIP[r.hear].d : undefined, midroll: r.midroll, readHold: r.readHold, say: r.say })), null, 1));
 console.log(`  ${T.length} beats, total ${TOTAL.toFixed(1)} s (${Math.floor(TOTAL / 60)}:${String(Math.round(TOTAL % 60)).padStart(2, "0")})`);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const chapters = [{ t: 0, title: "Intro" }, ...T.filter((r) => r.card?.type === "chapter").map((r) => ({ t: r.t0, title: r.card.title }))];
 const midrolls = T.filter((r) => r.midroll).map((r) => r.t1 - 0.4);
-if (has("timeline")) process.exit(0);
 if (has("plan")) { const rows = T.map((r) => [r.id, r.t0.toFixed(1), r.t1.toFixed(1), (r.t1 - r.t0).toFixed(1), r.hear ? "RECORDING " + r.hear : (r.card?.type || (r.card ? "text" : "map")) + (r.card?.text ? ": " + r.card.text.replace(/\*/g, "") : r.card?.caption ? ": " + r.card.caption : r.card?.title ? ": " + r.card.title : r.card?.name ? ": " + r.card.name : ""), r.cam ? "cam" : "", r.say || ""].join("\t")); fs.writeFileSync(opt("plan"), "id\tt0\tt1\tdur\tvisual\tcamMove\tnarration\n" + rows.join("\n") + "\n"); console.log("plan " + opt("plan")); }
+if (has("timeline")) process.exit(0);
 fs.writeFileSync(path.join(OUT, `longform_${key}_chapters.txt`), chapters.map((c) => `${fmt(c.t)} ${c.title}`).join("\n") + "\n\nMid-roll points: " + midrolls.map(fmt).join(", ") + "\n");
 
 // ───────── map geometry ─────────
@@ -201,6 +206,18 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
     extra = { hw: (x1 - x0) * 100, hx: (x0 + x1) / 2, hy: (y0 + y1) / 2, pw, ph, full: c.type === "doc3d" };
   }
   else if (c.type === "pin") { cls = "pin"; html = `<div class="pimg" style="background-image:url('${IMG(c.img)}')"></div><div class="pcap">${esc(c.cap)}</div>`; extra = { p: P(c.at), rot: c.rot ?? -3 }; }
+  else if (c.type === "plate" && c.frame) { // owner 2026-12-08: archive picture in a frame on a blurred copy of itself (WWII-channel look, LingoDude colours)
+    cls = "plate framec"; html = `<div class="fbg" style="background-image:url('${IMG(c.img)}')"></div><div class="fgrid"></div><div class="fpic" id="${id}i"><img src="${IMG(c.img)}"></div>`
+      + `<div class="plcap ftag"><i></i>${esc(c.tag)}</div><div class="plcap fcred">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true, frame: true }; }
+  else if (c.type === "plate" && c.quote) { // quote over a darkened photo
+    cls = "plate quotec"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="qshade"></div>`
+      + `<div class="pqw"><div class="pq">“${hl(c.quote)}”</div><div class="pqb">${esc(c.by)}</div></div><div class="plcap sm">${esc(c.cap)}</div>`; extra = { full: true }; }
+  else if (c.type === "table") { // explainer table: English | French | Kreyòl, cells appear when the narration reaches them
+    cls = "card tbl"; const cell = (v, k) => `<div class="tc ${k}">${esc(v).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>`;
+    const sayW = String(r.say || "").replace(/\[\w+:([^\]]+)\]/g, (m, n) => (n + "            ").slice(0, 12)), cueT = (q) => { const k = q ? sayW.toLowerCase().indexOf(q.toLowerCase()) : 0; return (r.voT ?? r.t0) + Math.max(0, k) / sayW.length * (r.voD ?? 3); };
+    html = `<div class="kick">${esc(c.caption)}</div><div class="tg">${c.head.map((h, j) => `<div class="th h${j}">${esc(h)}</div>`).join("")}`
+      + c.rows.map((row, j) => row.slice(0, 3).map((v, k) => `<div id="${id}r${j}_${k}" style="opacity:0">${cell(v, ["en", "fr", "kr"][k])}</div>`).join("")).join("") + `</div>`;
+    extra = { cells: c.rows.map((row) => [cueT(row[3]), cueT(row[3]), cueT(row[4] ?? row[3])]) }; }
   else if (c.type === "plate") { cls = "plate"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap${c.text ? " sm" : ""}">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true }; }
   else if (c.type === "dochand" && fs.existsSync(path.join(CACHE, "hand", r.id, "f_0001.jpg"))) {
     // owner-approved hand-held-document skill (HandHeldDocSynth), pre-rendered by handdoc/render.mjs as a frame sequence
@@ -304,6 +321,16 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .pin{position:absolute;width:620px;background:#f6f1e6;padding:12px 12px 0;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform-origin:50% 100%}.pimg{width:596px;height:400px;background-size:cover;background-position:50% 50%}
 .pcap{white-space:nowrap;font:800 22px Inter;letter-spacing:.06em;color:#2b2118;padding:10px 4px 12px;text-transform:uppercase}
 .plate{position:absolute;inset:0;overflow:hidden;background:#111}.pl{position:absolute;inset:-2%;background-size:cover}.plcap{position:absolute;left:48px;bottom:48px;background:rgba(19,21,38,.92);border-radius:10px;padding:14px 26px;font:800 26px Inter;letter-spacing:.08em;color:#f3ede1;text-transform:uppercase}
+.framec{background:#0e1020}.fbg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(30px) brightness(.32) saturate(.5)}
+.fgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(243,237,225,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(243,237,225,.07) 1px,transparent 1px);background-size:54px 54px}
+.fpic{position:absolute;left:50%;top:48%;background:#f6f1e6;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.65);transform:translate(-50%,-50%)}.fpic img{display:block;max-width:1280px;max-height:790px}
+.plcap.ftag{left:auto;right:48px;top:40px;bottom:auto;display:flex;align-items:center;gap:14px;background:#131526;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:10px 22px;font:800 28px Inter;letter-spacing:.06em}.ftag i{display:block;width:14px;height:14px;background:#c8322b}
+.plcap.fcred{left:auto;right:50px;top:104px;bottom:auto;background:none;padding:0;font:600 15px "Courier New",monospace;letter-spacing:.14em;color:rgba(243,237,225,.55);white-space:nowrap}
+.quotec .pl{filter:grayscale(.7) brightness(.46)}.qshade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(10,12,24,.2) 0%,rgba(10,12,24,.75) 100%)}
+.pqw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1500px;text-align:center}.pq{font:600 66px/1.28 Fraunces;color:#f3ede1;text-shadow:0 4px 24px rgba(0,0,0,.6)}.pq .hl{color:#f2b84b}.pqb{margin-top:30px;font:700 26px Inter;letter-spacing:.08em;color:rgba(243,237,225,.6);text-transform:uppercase}
+.tbl{padding:26px 36px 30px}.tbl .kick{margin-bottom:16px}.tg{display:grid;grid-template-columns:auto auto auto;column-gap:56px;row-gap:10px;align-items:baseline}
+.th{font:800 22px Inter;letter-spacing:.14em;color:#8f93ad;padding-bottom:6px;border-bottom:2px solid rgba(255,255,255,.12)}.th.h1{color:#7fa2e0}.th.h2{color:#f2b84b}
+.tc{font:700 46px/1.25 Fraunces;color:#f3ede1;white-space:nowrap}.tc.en{font:700 28px Inter;color:#b9bdd3}.tc.fr b{color:#ff5b4f}.tc.kr b{color:#f2b84b}
 .plcap.sm{left:auto;right:48px;bottom:auto;top:40px;font-size:18px;padding:10px 18px;max-width:900px}.pltx{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1}
 .hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a3350 0%,#151a2c 70%,#0b0e18 100%)}.hstage{position:absolute;left:50%;top:54%}
 .hstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}.hand{position:absolute;width:300px}.hand.r{transform:scaleX(-1)}
@@ -410,7 +437,10 @@ window.setT = (t) => {
         S($(C.id + "s"), "transform", "translate(" + ((0.5 - C.hx) * C.pw * k * sc).toFixed(0) + "px," + ((0.5 - C.hy) * C.ph * k * sc - 20).toFixed(0) + "px) perspective(1800px) rotateX(" + (24 - 18 * e).toFixed(1) + "deg) rotateZ(" + (-3 + 2 * e).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")"); }
     }
     if (C.type === "plate") { const co = vis(t, C.tIn + 0.4, Math.min(C.tOut, C.capOut ?? C.tOut), 0.25, 0.2).toFixed(2); SIG.push(co); el.querySelectorAll(".plcap,.pltx").forEach((x) => { if (x.style.opacity !== co) x.style.opacity = co; });
-      const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn)); S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
+      const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn));
+      if (C.frame) S($(C.id + "i"), "transform", "translate(-50%,-50%) scale(" + (0.97 + 0.05 * ease(p2)).toFixed(4) + ")");
+      else S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
+    if (C.type === "table") C.cells.forEach((row, j) => row.forEach((at, k) => { const q = eout(cl((t - at + 0.15) / 0.35)); S($(C.id + "r" + j + "_" + k), "opacity", q.toFixed(2)); S($(C.id + "r" + j + "_" + k), "display", t - at + 0.15 > 0 ? "block" : "none"); S($(C.id + "r" + j + "_" + k), "transform", "translateY(" + (14 * (1 - q)).toFixed(1) + "px)"); }));
     if (C.type === "dochand" && C.hand) { const n = Math.min(C.nfr, Math.max(1, Math.floor((t - C.tIn) * 30) + 1)), el = $(C.id + "v");
       S(el, "@src", C.hand + String(n).padStart(4, "0") + ".jpg"); if (!el.complete) HD.push(el.decode().catch(() => {})); }
     else if (C.type === "dochand") { const hq = eout(cl((t - C.tIn - 1.0) / 0.9)); S($(C.id + "h"), "width", (C.hw * hq).toFixed(1) + "%"); const e = eout(cl((t - C.tIn) / 0.7)), tt = t - C.tIn;

@@ -177,3 +177,4 @@ Commons file URL pattern: https://commons.wikimedia.org/wiki/File:<title with un
 - c3b first country founded by a successful revolt of enslaved people (Wikipedia, Haitian Revolution).
 - d1b Frankétienne, Dézafi (1975), generally called the first novel in Haitian Creole (Wikipedia, Frankétienne; Dézafi).
 - e2b Ayiti, Taíno name usually glossed "land of high mountains" (Wikipedia, Haiti, Etymology); proverb "Dèyè mòn, gen mòn" (Wikipedia, Haitian Creole, proverbs).
+- v4: a6 ~28,000 free people of colour in 1789 (Wikipedia, Saint-Domingue, Demographics; Free people of color). d1 1979 Bernard reform (Wikipedia, Haitian Creole, Education). d4 ACS estimates of Haitian Creole spoken at home in the US (~900,000+, US Census Bureau, American Community Survey).

@@ -130,3 +130,9 @@ live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds
 - After every render: `python longform_gaps.py <key> --video out/longform_<key>.mp4` (needs `--timeline` output) and
   the `longform-pacing-reviewer` agent (`.claude/agents/longform-pacing-reviewer.md`) to check frames at every image
   boundary and crop.
+- (v3 feedback, 2026-12-08) Reading holds win over speed: `readHold` on a beat (2-2.5 s after the opening lines and the
+  title question); every card stays at least 1.2 s + 3 words/s. No sentence written twice (map bubble and card).
+  Narration levelled by active speech (`vo_level.py`), not per-line loudnorm. Card styles: `plate` with `frame: true, tag`
+  (archive frame), `plate` with `quote, by` (quote over a darkened photo), `table` (English | French | Kreyòl, cells
+  appear on narration cues). Independent review: `codex exec -s read-only -i sheet_*.jpg` with plan.tsv and an audio
+  audit (see `lingo/ideas/longform_haiti/qc/`).

@@ -68,9 +68,11 @@ for r in T:
         spans.append((r["clipT"], r["clipT"] + r["clipD"], r["id"]))
 spans.sort()
 chap_ids = {r["id"] for r in T if r["type"] in ("chapter", "title")}
+hold = {r["id"]: r.get("readHold") or 0 for r in T}
 for (s0, e0, i0), (s1, e1, i1) in zip(spans, spans[1:]):
     gap = s1 - e0
     lim = 2.0 if (i1 in chap_ids or i0 in chap_ids) else MAXGAP
+    lim = max(lim, hold.get(i0, 0) + 0.8)  # owner-requested reading hold after this line
     if gap > lim:
         issues.append((e0, "GAP", f"{gap:.1f} s with no voice between {i0} and {i1}"))
 

@@ -9,11 +9,11 @@ Haiti was a French colony for more than a century, and French was the language o
 Is Haitian Creole a kind of French, or its own language? Tell us in the comments 👇
 
 0:00 Intro
-0:52 The Sugar Colony
-1:54 A Language Is Born
-4:18 Free, but in French
-5:48 Kreyòl Takes Its Place
-7:14 So, Is It French?
+1:06 The Sugar Colony
+2:13 A Language Is Born
+4:37 Free, but in French
+6:09 Kreyòl Takes Its Place
+7:38 So, Is It French?
 
 Sources: Wikipedia articles Haitian Creole, Saint-Domingue, Treaty of Ryswick, Haitian Declaration of Independence, Diglossia, Akademi Kreyòl Ayisyen, Battle of Vertières, Frankétienne; Constitution of Haiti (1987), Article 5; D. Geggus (2023) on the share of African-born enslaved people in 1789; C. Lefebvre (1998) and M. DeGraff (2002) on the relexification debate; C. Ferguson, "Diglossia" (1959); Microsoft Translator blog (24 January 2010); Wiktionary etymologies (mwen, dlo, lekòl, zanmi, blan). Population figures for 1789 and the share of Haitians who speak French well are estimates and vary by source. The border on the 1697 map is approximate.
 
