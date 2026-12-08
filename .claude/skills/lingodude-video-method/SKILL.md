@@ -118,3 +118,15 @@ Read the Ink, The Claim Revises Itself, Footage With Its Own Air). QA: `python3 
 and pillarboxed vertical footage. Location beds per sequence (`EP.beds`) and Foley on every event. Techniques:
 `.claude/skills/lingodude-video-method/techniques/` (investigation-board, mediterranean-table, document-pullback,
 live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds a scene-cut check on the MP4.
+
+## Long-form pacing QA (owner, Haiti v2 feedback, 2026-12-08)
+- No dead air: silence over ~1.2 s between narration lines is a fault, also after chapter cards. Recording lead 0.35 s,
+  tail 0.5 s; short lines get only a short minimum card time; extra card/image time is covered by starting the next
+  line early (J-cut).
+- Never show the map between two full-screen images (the outgoing image stays until the next has faded in).
+- Pictures must not be cut off by the screen edge (pins near the top get clamped; prefer full-screen plates).
+- Ending: ~8 s end card with a short spoken sign-off, not 15 s of music.
+- Long-forms must run past 8:00 for mid-rolls: add sourced story beats, never padding or slower speech.
+- After every render: `python longform_gaps.py <key> --video out/longform_<key>.mp4` (needs `--timeline` output) and
+  the `longform-pacing-reviewer` agent (`.claude/agents/longform-pacing-reviewer.md`) to check frames at every image
+  boundary and crop.

@@ -1,0 +1,680 @@
+[
+ {
+  "id": "h1",
+  "t0": 0,
+  "t1": 2.6,
+  "type": "text",
+  "voT": 0.45,
+  "voD": 1.580667,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h1.wav",
+  "say": "Here's how you write I don't know, in French."
+ },
+ {
+  "id": "h2",
+  "t0": 2.6,
+  "t1": 7.099042000000001,
+  "type": "text",
+  "voT": 2.6306670000000003,
+  "voD": 4.018375,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h2.wav",
+  "say": "Now here's how about twelve million people say it in Haiti. Mwen pa konnen."
+ },
+ {
+  "id": "h3",
+  "t0": 7.099042000000001,
+  "t1": 17.609959,
+  "type": "text",
+  "voT": 7.549042000000001,
+  "voD": 9.610917,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h3.wav",
+  "say": "Same idea, and if you squint, the same French words. [fr:fr_moi] [fr:fr_pas] [fr:fr_connaitre] But put a French speaker in a conversation in Port-au-Prince, and they get lost fast."
+ },
+ {
+  "id": "h4",
+  "t0": 17.609959,
+  "t1": 25.212751,
+  "type": "number",
+  "voT": 17.759959,
+  "voD": 7.002792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h4.wav",
+  "say": "Haitian Creole, Kreyòl, has around twelve to thirteen million speakers. That makes it one of the biggest creole languages in the world."
+ },
+ {
+  "id": "h5",
+  "t0": 25.212751,
+  "t1": 34.338751,
+  "type": "text",
+  "voT": 25.362751,
+  "voD": 8.526,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h5.wav",
+  "say": "And yet for most of Haiti's history, the language of its laws and its schools was French. A language that, by most estimates, only a small minority of Haitians speak well."
+ },
+ {
+  "id": "h6",
+  "t0": 34.338751,
+  "t1": 43.489501000000004,
+  "type": "text",
+  "voT": 34.488751,
+  "voD": 8.55075,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h6.wav",
+  "say": "I used to think Haitian Creole was basically French with an accent. It isn't. Linguists generally agree the two aren't mutually intelligible. It's its own language."
+ },
+ {
+  "id": "h6m",
+  "t0": 43.489501000000004,
+  "t1": 48.30037600000001,
+  "type": "portrait",
+  "voT": 43.639501,
+  "voD": 4.210875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h6m.wav",
+  "say": "And the document that founded the country? It wasn't written in the language its people spoke."
+ },
+ {
+  "id": "h7",
+  "t0": 48.30037600000001,
+  "t1": 52.80037600000001,
+  "type": "title",
+  "voT": 48.450376000000006,
+  "voD": 3.888458,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\h7.wav",
+  "say": "So how did a French colony end up speaking a language French people can't follow?"
+ },
+ {
+  "id": "a0",
+  "t0": 52.80037600000001,
+  "t1": 55.200376000000006,
+  "type": "chapter",
+  "voT": 52.950376000000006,
+  "voD": 0.823708,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a0.wav",
+  "say": "It starts with sugar."
+ },
+ {
+  "id": "a1",
+  "t0": 55.200376000000006,
+  "t1": 64.492542,
+  "type": "text",
+  "voT": 54.67408400000001,
+  "voD": 9.368458,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a1.wav",
+  "say": "Columbus reached the island of Hispaniola in fourteen ninety-two, and Spain claimed it. But by the sixteen-hundreds, French settlers and buccaneers had taken hold of its western part."
+ },
+ {
+  "id": "a2",
+  "t0": 64.492542,
+  "t1": 74.088375,
+  "type": "text",
+  "voT": 64.942542,
+  "voD": 8.695833,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a2.wav",
+  "say": "In sixteen ninety-seven, the Treaty of Ryswick ended a European war, and Spain accepted French control of the west of the island. The French called it Saint-Domingue."
+ },
+ {
+  "id": "a2m",
+  "t0": 74.088375,
+  "t1": 78.658208,
+  "type": "plate",
+  "img": "map_delisle.jpg",
+  "voT": 74.238375,
+  "voD": 2.769833,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a2m.wav",
+  "say": "Within a century, it was one of the richest colonies on Earth."
+ },
+ {
+  "id": "a3",
+  "t0": 78.658208,
+  "t1": 82.05820800000001,
+  "type": "plate",
+  "img": "pl_cap.jpg",
+  "voT": 77.608208,
+  "voD": 3.565292,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a3.wav",
+  "say": "Its main port, Cap-Français, was nicknamed the Paris of the Antilles."
+ },
+ {
+  "id": "a4",
+  "t0": 82.05820800000001,
+  "t1": 89.11195800000002,
+  "type": "plate",
+  "img": "pl_sugar.jpg",
+  "voT": 81.77350000000001,
+  "voD": 6.488458,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a4.wav",
+  "say": "By the seventeen-eighties, by one estimate, it produced about forty percent of the sugar and sixty percent of the coffee consumed in Europe."
+ },
+ {
+  "id": "a5",
+  "t0": 89.11195800000002,
+  "t1": 91.71195800000001,
+  "type": "text",
+  "voT": 88.86195800000002,
+  "voD": 1.326292,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a5.wav",
+  "say": "That wealth was built on slavery."
+ },
+ {
+  "id": "a6",
+  "t0": 91.71195800000001,
+  "t1": 98.354167,
+  "type": "text",
+  "voT": 90.78825000000002,
+  "voD": 7.115917,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a6.wav",
+  "say": "In seventeen eighty-nine, roughly four hundred and fifty thousand people were enslaved in Saint-Domingue. About thirty thousand were white."
+ },
+ {
+  "id": "a7",
+  "t0": 98.354167,
+  "t1": 105.554167,
+  "type": "doc3d",
+  "img": "doc_codenoir.png",
+  "voT": 98.50416700000001,
+  "voD": 5.346875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a7.wav",
+  "say": "France's Code Noir, first issued in sixteen eighty-five, set the rules of slavery in its colonies."
+ },
+ {
+  "id": "a8",
+  "t0": 105.554167,
+  "t1": 114.84212500000001,
+  "type": "plate",
+  "img": "pl_brookes.jpg",
+  "voT": 104.75104200000001,
+  "voD": 9.241083,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\a8.wav",
+  "say": "And the plantations worked people to death, so the ships kept coming. By the most recent estimate, just over half of the enslaved in seventeen eighty-nine had been born in Africa."
+ },
+ {
+  "id": "b0",
+  "t0": 114.84212500000001,
+  "t1": 117.243125,
+  "type": "chapter",
+  "voT": 114.99212500000002,
+  "voD": 1.801,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b0.wav",
+  "say": "Now think about what that means for language."
+ },
+ {
+  "id": "b1",
+  "t0": 117.243125,
+  "t1": 126.9905,
+  "type": "text",
+  "voT": 117.69312500000001,
+  "voD": 8.847375,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b1.wav",
+  "say": "People arrived speaking Fon, Kikongo, Igbo, Wolof, and many other languages. Often they couldn't understand each other. And the people giving orders spoke French."
+ },
+ {
+  "id": "b2",
+  "t0": 126.9905,
+  "t1": 136.091042,
+  "type": "text",
+  "voT": 127.4405,
+  "voD": 8.200542,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b2.wav",
+  "say": "So a new shared language took shape. Most of its words came from French, the everyday French spoken in the colony. But the way those words fit together changed."
+ },
+ {
+  "id": "b2b",
+  "t0": 136.091042,
+  "t1": 143.75420899999997,
+  "type": "text",
+  "voT": 136.241042,
+  "voD": 7.063167,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b2b.wav",
+  "say": "Even the word creole tells the story. It comes from Spanish criollo and Portuguese crioulo: someone born and raised in the colonies."
+ },
+ {
+  "id": "b3",
+  "t0": 143.75420899999997,
+  "t1": 158.35600099999996,
+  "type": "text",
+  "voT": 143.90420899999998,
+  "voD": 14.001792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b3.wav",
+  "say": "Exactly how is still debated. The linguist Claire Lefebvre argued its grammar largely follows Fon, from today's Benin, with French words put in. Michel DeGraff and others reject that, and argue it developed the way other languages develop from their ancestors."
+ },
+ {
+  "id": "b4",
+  "t0": 158.35600099999996,
+  "t1": 162.87995899999996,
+  "type": "text",
+  "voT": 158.50600099999997,
+  "voD": 3.923958,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b4.wav",
+  "say": "What nobody disputes is the result. Listen to what happened to the French words."
+ },
+ {
+  "id": "b4b",
+  "t0": 162.87995899999996,
+  "t1": 166.61591699999997,
+  "type": "versus",
+  "voT": 163.02995899999996,
+  "voD": 3.135958,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b4b.wav",
+  "say": "Even the word for I. French [fr:fr_moi] became mwen."
+ },
+ {
+  "id": "b5",
+  "t0": 166.61591699999997,
+  "t1": 171.15495899999996,
+  "type": "versus",
+  "voT": 166.76591699999997,
+  "voD": 3.939042,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b5.wav",
+  "say": "Some water, in French: [fr:fr_deleau] Creole made it one word. Dlo."
+ },
+ {
+  "id": "b6",
+  "t0": 171.15495899999996,
+  "t1": 176.91120899999996,
+  "type": "versus",
+  "voT": 171.30495899999997,
+  "voD": 5.15625,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b6.wav",
+  "say": "School, in French: [fr:fr_ecole] With the word for the in front, that L got glued on. Lekòl."
+ },
+ {
+  "id": "b7",
+  "t0": 176.91120899999996,
+  "t1": 183.74308399999995,
+  "type": "versus",
+  "voT": 177.06120899999996,
+  "voD": 6.231875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b7.wav",
+  "say": "Friends: [fr:fr_amis] Put the word for the in front, and a z sound links the two. Creole kept that z. Zanmi."
+ },
+ {
+  "id": "b8",
+  "t0": 183.74308399999995,
+  "t1": 196.07733399999995,
+  "type": "text",
+  "voT": 183.89308399999996,
+  "voD": 11.73425,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b8.wav",
+  "say": "Then the grammar. In French, the verb changes for every person. In Creole it never changes. Mwen manje. Ou manje. Nou manje. Time is shown by little words in front. Mwen te manje. M ap manje."
+ },
+ {
+  "id": "b9",
+  "t0": 196.07733399999995,
+  "t1": 204.04712599999996,
+  "type": "text",
+  "voT": 196.22733399999996,
+  "voD": 7.369792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b9.wav",
+  "say": "And the word for the goes after the noun. House, [fr:fr_maison] The house: kay la. Books, [fr:fr_livres] The books: liv yo."
+ },
+ {
+  "id": "b10",
+  "t0": 204.04712599999996,
+  "t1": 212.24754299999995,
+  "type": "text",
+  "voT": 204.49712599999995,
+  "voD": 7.300417,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b10.wav",
+  "say": "So a French speaker hears familiar sounds, in an unfamiliar order. Here's French first. This is Clara, a French speaker from Switzerland."
+ },
+ {
+  "id": "b11",
+  "t0": 212.24754299999995,
+  "t1": 229.98191799999995,
+  "type": "hear",
+  "clipT": 212.59754299999994,
+  "clipD": 16.884375
+ },
+ {
+  "id": "b12",
+  "t0": 229.98191799999995,
+  "t1": 232.98566799999995,
+  "type": "text",
+  "voT": 230.43191799999994,
+  "voD": 2.10375,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\b12.wav",
+  "say": "And this is Castelline, born and raised in Haiti."
+ },
+ {
+  "id": "b13",
+  "t0": 232.98566799999995,
+  "t1": 258.03566799999993,
+  "type": "hear",
+  "clipT": 233.33566799999994,
+  "clipD": 23.4,
+  "midroll": true
+ },
+ {
+  "id": "c0",
+  "t0": 258.03566799999993,
+  "t1": 260.4356679999999,
+  "type": "chapter",
+  "voT": 258.1856679999999,
+  "voD": 1.025167,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c0.wav",
+  "say": "Then came the revolution."
+ },
+ {
+  "id": "c1",
+  "t0": 260.4356679999999,
+  "t1": 264.0367099999999,
+  "type": "plate",
+  "img": "pl_incendie.jpg",
+  "voT": 260.1108349999999,
+  "voD": 3.075875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c1.wav",
+  "say": "In seventeen ninety-one, the enslaved people of the north rose up."
+ },
+ {
+  "id": "c2",
+  "t0": 264.0367099999999,
+  "t1": 269.1077519999999,
+  "type": "portrait",
+  "img": "p_toussaint.jpg",
+  "voT": 263.7867099999999,
+  "voD": 4.871042,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c2.wav",
+  "say": "Toussaint Louverture, who had himself been enslaved, became the revolution's most famous leader."
+ },
+ {
+  "id": "c2b",
+  "t0": 269.1077519999999,
+  "t1": 280.49295999999987,
+  "type": "text",
+  "voT": 269.25775199999987,
+  "voD": 10.785208,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c2b.wav",
+  "say": "In seventeen ninety-four, France abolished slavery in its colonies. But in eighteen-oh-two, Napoleon sent an army to take back control. Toussaint was captured, and died in a prison in France the next year."
+ },
+ {
+  "id": "c3w",
+  "t0": 280.49295999999987,
+  "t1": 288.09329299999985,
+  "type": "plate",
+  "img": "pl_raffet.jpg",
+  "voT": 280.64295999999985,
+  "voD": 6.600333,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c3w.wav",
+  "say": "The last great battle came in November eighteen-oh-three, at Vertières, near Cap-Français. Napoleon's army was defeated."
+ },
+ {
+  "id": "c3",
+  "t0": 288.09329299999985,
+  "t1": 294.21500099999986,
+  "type": "portrait",
+  "img": "p_dessalines.jpg",
+  "voT": 288.14329299999986,
+  "voD": 5.621708,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c3.wav",
+  "say": "On the first of January, eighteen-oh-four, at Gonaïves, Jean-Jacques Dessalines declared Haiti independent."
+ },
+ {
+  "id": "c3b",
+  "t0": 294.21500099999986,
+  "t1": 298.84087599999987,
+  "type": "text",
+  "voT": 294.36500099999984,
+  "voD": 4.025875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c3b.wav",
+  "say": "Haiti became the first country born from a successful revolt of enslaved people."
+ },
+ {
+  "id": "c4",
+  "t0": 298.84087599999987,
+  "t1": 305.3906679999999,
+  "type": "doc3d",
+  "img": "doc_1804.jpg",
+  "voT": 298.99087599999984,
+  "voD": 3.949792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c4.wav",
+  "say": "Here's the twist I mentioned. Haiti's Act of Independence was written in French."
+ },
+ {
+  "id": "c4b",
+  "t0": 305.3906679999999,
+  "t1": 311.38329299999987,
+  "type": "text",
+  "voT": 304.04066799999987,
+  "voD": 6.892625,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c4b.wav",
+  "say": "It was drafted by Dessalines's secretary, Louis Boisrond-Tonnerre. But most of the people it freed spoke Creole, not French."
+ },
+ {
+  "id": "c5",
+  "t0": 311.38329299999987,
+  "t1": 316.3510009999999,
+  "type": "plate",
+  "img": "pl_citadelle.jpg",
+  "voT": 311.53329299999984,
+  "voD": 3.967708,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c5.wav",
+  "say": "The country was free. But the language of its state was still the language of the colony."
+ },
+ {
+  "id": "c6",
+  "t0": 316.3510009999999,
+  "t1": 325.05541799999986,
+  "type": "plate",
+  "img": "pl_papstreet.jpg",
+  "voT": 316.1010009999999,
+  "voD": 8.104417,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c6.wav",
+  "say": "For more than a century and a half, French ran the courts, the government, the schools and the newspapers. Creole was what nearly everyone spoke, at home and in the street."
+ },
+ {
+  "id": "c7",
+  "t0": 325.05541799999986,
+  "t1": 335.2396259999999,
+  "type": "plate",
+  "img": "pl_market_old.jpg",
+  "voT": 324.80541799999986,
+  "voD": 9.584208,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c7.wav",
+  "say": "In nineteen fifty-nine, the linguist Charles Ferguson picked Haiti as one of his four textbook cases of diglossia. One society, two languages. One for power, one for life."
+ },
+ {
+  "id": "c8",
+  "t0": 335.2396259999999,
+  "t1": 341.4935429999999,
+  "type": "plate",
+  "img": "pl_taptap.jpg",
+  "voT": 334.9896259999999,
+  "voD": 5.653917,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c8.wav",
+  "say": "Estimates of how many Haitians speak French well run from about five to fifteen percent, depending on who's counting."
+ },
+ {
+  "id": "c9",
+  "t0": 341.4935429999999,
+  "t1": 348.7403349999999,
+  "type": "plate",
+  "img": "pl_class.jpg",
+  "voT": 341.2435429999999,
+  "voD": 5.846792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\c9.wav",
+  "midroll": true,
+  "say": "So for generations, children who spoke only Creole learned to read in French, a language many of them didn't speak."
+ },
+ {
+  "id": "d0",
+  "t0": 348.7403349999999,
+  "t1": 351.1403349999999,
+  "type": "chapter",
+  "voT": 348.8903349999999,
+  "voD": 1.234792,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d0.wav",
+  "say": "Then the balance started to shift."
+ },
+ {
+  "id": "d1",
+  "t0": 351.1403349999999,
+  "t1": 357.0285439999999,
+  "type": "plate",
+  "img": "pl_school.jpg",
+  "voT": 351.0251269999999,
+  "voD": 5.153417,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d1.wav",
+  "say": "In nineteen seventy-nine, a school reform allowed Creole in the classroom, and its spelling was standardised."
+ },
+ {
+  "id": "d1b",
+  "t0": 357.0285439999999,
+  "t1": 364.8127109999999,
+  "type": "text",
+  "voT": 356.7785439999999,
+  "voD": 7.584167,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d1b.wav",
+  "say": "And Kreyòl was being written. In nineteen seventy-five, the writer Frankétienne published Dézafi, usually called the first novel in Haitian Creole."
+ },
+ {
+  "id": "d2",
+  "t0": 364.8127109999999,
+  "t1": 373.9959189999999,
+  "type": "quote",
+  "voT": 364.9627109999999,
+  "voD": 8.583208,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d2.wav",
+  "say": "In nineteen eighty-seven, a new constitution said it plainly. All Haitians are united by a common language: Creole. Creole and French are the official languages."
+ },
+ {
+  "id": "d3",
+  "t0": 373.9959189999999,
+  "t1": 380.30158599999993,
+  "type": "text",
+  "voT": 374.1459189999999,
+  "voD": 5.705667,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d3.wav",
+  "say": "The same constitution called for an academy for the Creole language. It was finally created in twenty fourteen."
+ },
+ {
+  "id": "d3b",
+  "t0": 380.30158599999993,
+  "t1": 390.30271099999993,
+  "type": "plate",
+  "img": "pl_palace.jpg",
+  "voT": 380.4515859999999,
+  "voD": 9.001125,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d3b.wav",
+  "say": "And when the earthquake struck in January twenty-ten, rescue teams needed Creole fast. Within days, Microsoft released an experimental Haitian Creole translator."
+ },
+ {
+  "id": "d4",
+  "t0": 390.30271099999993,
+  "t1": 396.79416899999995,
+  "type": "plate",
+  "img": "pl_littlehaiti.jpg",
+  "voT": 390.05271099999993,
+  "voD": 5.891458,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d4.wav",
+  "say": "And Creole travelled. Close to a million people speak it at home in the United States, many of them in Florida and New York."
+ },
+ {
+  "id": "d5",
+  "t0": 396.79416899999995,
+  "t1": 403.0272939999999,
+  "type": "text",
+  "voT": 396.84416899999997,
+  "voD": 5.733125,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d5.wav",
+  "say": "Castelline moved to California as a child. Listen to what happened when she went back to Haiti at seventeen."
+ },
+ {
+  "id": "d6",
+  "t0": 403.0272939999999,
+  "t1": 427.2772939999999,
+  "type": "hear",
+  "clipT": 403.37729399999995,
+  "clipD": 23.4
+ },
+ {
+  "id": "d7",
+  "t0": 427.2772939999999,
+  "t1": 434.5400019999999,
+  "type": "text",
+  "voT": 427.7272939999999,
+  "voD": 6.362708,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\d7.wav",
+  "say": "Blan comes from the French word for white, [fr:fr_blanc] But in Haitian Creole it also simply means foreigner, whatever your colour."
+ },
+ {
+  "id": "e0",
+  "t0": 434.5400019999999,
+  "t1": 436.9400019999999,
+  "type": "chapter",
+  "voT": 434.6900019999999,
+  "voD": 0.741375,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e0.wav",
+  "say": "So, is it French?"
+ },
+ {
+  "id": "e1",
+  "t0": 436.9400019999999,
+  "t1": 442.5465849999999,
+  "type": "text",
+  "voT": 436.33137699999986,
+  "voD": 5.765208,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e1.wav",
+  "say": "Most of its words came from French. But its grammar works its own way, and a French speaker can't simply follow along."
+ },
+ {
+  "id": "e2",
+  "t0": 442.5465849999999,
+  "t1": 453.0415429999999,
+  "type": "text",
+  "voT": 442.99658499999987,
+  "voD": 9.594958,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e2.wav",
+  "say": "Linguists treat it as a language of its own. And it has relatives: French-based creoles in Louisiana, in Guadeloupe and Martinique, and as far away as Mauritius and the Seychelles."
+ },
+ {
+  "id": "e2b",
+  "t0": 453.0415429999999,
+  "t1": 464.82491799999985,
+  "type": "plate",
+  "img": "pl_citadelle.jpg",
+  "voT": 453.19154299999985,
+  "voD": 10.783375,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e2b.wav",
+  "say": "Even the name Haiti is said to come from the island's first people, the Taíno. Ayiti: land of high mountains. And a famous Kreyòl proverb says: Dèyè mòn, gen mòn. Behind the mountains, more mountains."
+ },
+ {
+  "id": "e3",
+  "t0": 464.82491799999985,
+  "t1": 472.11833499999983,
+  "type": "plate",
+  "img": "pl_caphaitien.jpg",
+  "voT": 464.87491799999987,
+  "voD": 6.393417,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e3.wav",
+  "say": "French gave most of the words. The people of Saint-Domingue, speaking dozens of African languages, made them into something new."
+ },
+ {
+  "id": "e4",
+  "t0": 472.11833499999983,
+  "t1": 480.18920999999983,
+  "type": "plate",
+  "img": "pl_jacmel.jpg",
+  "voT": 471.86833499999983,
+  "voD": 7.470875,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e4.wav",
+  "say": "The colony ran on French. The people built Kreyòl. And two centuries after independence, it's the one language almost every Haitian shares."
+ },
+ {
+  "id": "e5",
+  "t0": 480.18920999999983,
+  "t1": 485.58495999999985,
+  "type": "plate",
+  "img": "pl_pap.jpg",
+  "voT": 479.93920999999983,
+  "voD": 3.99575,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e5.wav",
+  "say": "So, is Haitian Creole a kind of French, or its own language? Tell me in the comments."
+ },
+ {
+  "id": "e6",
+  "t0": 485.58495999999985,
+  "t1": 493.58495999999985,
+  "type": "end",
+  "voT": 484.53495999999984,
+  "voD": 4.134917,
+  "vo": "C:\\Users\\anass\\Desktop\\LingoDude\\LingoDude-finland\\lingo\\cache\\longform\\haiti\\vo16_am_fenrir\\e6.wav",
+  "say": "Thanks for watching. And if you want another language story, there's one waiting for you right here."
+ }
+]

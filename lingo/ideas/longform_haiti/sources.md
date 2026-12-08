@@ -168,3 +168,12 @@ Commons file URL pattern: https://commons.wikimedia.org/wiki/File:<title with un
 - Ferguson's original paper text (secondary confirmation only).
 - "Pa" etymology on a dictionary; any controlled mutual-intelligibility test.
 - Exact quotes: re-copy from the page before showing on screen.
+
+## Added in v3 (2026-12-08)
+- a3 "Paris of the Antilles": common nickname of Cap-Français (Wikipedia, Cap-Haïtien, History).
+- b2b creole < Spanish criollo / Portuguese crioulo, "born and raised locally" (Wiktionary, creole; Wikipedia, Creole peoples).
+- c2b slavery abolished by the National Convention, 4 February 1794; Leclerc expedition sent by Napoleon, 1802; Toussaint arrested June 1802, died at Fort de Joux, April 1803 (Wikipedia, Toussaint Louverture; Saint-Domingue expedition).
+- c3w Battle of Vertières, 18 November 1803, near Cap-Français (Wikipedia, Battle of Vertières).
+- c3b first country founded by a successful revolt of enslaved people (Wikipedia, Haitian Revolution).
+- d1b Frankétienne, Dézafi (1975), generally called the first novel in Haitian Creole (Wikipedia, Frankétienne; Dézafi).
+- e2b Ayiti, Taíno name usually glossed "land of high mountains" (Wikipedia, Haiti, Etymology); proverb "Dèyè mòn, gen mòn" (Wikipedia, Haitian Creole, proverbs).

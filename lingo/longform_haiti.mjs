@@ -58,7 +58,7 @@ function VOLINE(id) {
 
 // ───────── timeline ─────────
 const words = (s) => String(s || "").replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
-const LEAD = 0.6, TAIL = 0.8; // the narration introduces each recording, so only a short lead-in
+const LEAD = 0.35, TAIL = 0.5; // the narration introduces each recording, so only a short lead-in
 let t = 0; const T = []; let lastCam = null, act = 0;
 for (const B of EP.beats) {
   const c = B.card || {}; let d;
@@ -79,10 +79,10 @@ for (const B of EP.beats) {
   const row = { ...B, act, t0: t, d };
   if (B.say) { // narration drives the clock (blueprint 04 §2.1: ~178 wpm, a short breath between sentences, no reading holds)
     const v = VOLINE(B.id), lead = camMove ? 0.45 : 0.15;
-    const minD = { number: 3.6, grid: 4.5, chart: 6, versus: 3.8, chapter: 3.6, title: 4.5, end: 7, plate: 4, pin: 4 }[c.type] || 3.2;
-    const prev = T[T.length - 1], ok = prev && prev.hold > 0 && !prev.midroll && !["chapter", "title", "end"].includes(c.type);
+    const minD = { number: 3.2, grid: 4.5, chart: 6, versus: 3.0, chapter: 2.4, title: 4.5, end: 7, plate: 3.0, pin: 3.0 }[c.type] || 2.6; // owner 2026-12-08: no dead air
+    const prev = T[T.length - 1], ok = prev && prev.hold > 0 && !prev.midroll && !["chapter", "title"].includes(c.type);
     const early = ok ? Math.min(1.5, prev.hold) : 0; row.jcut = early || undefined;
-    row.voT = t + lead - early; row.vo = v.wav; row.voD = v.d; d = row.d = Math.max(minD, lead + v.d + 0.5 - early);
+    row.voT = t + lead - early; row.vo = v.wav; row.voD = v.d; const nat = lead + v.d + 0.45 - early; d = row.d = Math.max(minD, nat); row.pad = d - nat;
   }
   // owner, 2026-11-30: "you switch too quickly, people can't read" -> only documents (~2 s longer, shown up to 6.6 s) and
   // full-screen images (+2 s) are held; end card +4 s music tail. Owner, same day: no extra stops between sentences, so the
@@ -90,9 +90,9 @@ for (const B of EP.beats) {
   if (!B.hear) {
     const ty = c.type || (B.card ? "text" : ""), d0 = d;
     if (["dochand", "doc3d"].includes(ty)) d = Math.max(d, Math.min(d, 4.6) + 2.0, Math.min(d + 2.0, 7.2));
-    else if (["plate", "photo", "docflat"].includes(ty)) d += B.card.text ? 0.6 : 2.0;
-    else if (ty === "end") d += 4.0;
-    row.d = d; row.hold = ty === "end" ? 0 : d - d0;
+    else if (["plate", "photo", "docflat"].includes(ty)) d += B.card.text ? 0.4 : 1.2;
+    else if (ty === "end") d += 1.0;
+    row.d = d; row.hold = ty === "end" ? 0 : d - d0 + (row.pad || 0);
   }
   if (B.hear) row.clipT = t + LEAD;
   t += d;
@@ -101,10 +101,12 @@ for (const B of EP.beats) {
   T.push(row);
 }
 const TOTAL = t + 0.3;
+fs.writeFileSync(path.join(OUT, `longform_${key}_timeline.json`), JSON.stringify(T.map((r) => ({ id: r.id, t0: r.t0, t1: r.t1, type: r.hear ? "hear" : (r.card?.type || (r.card ? "text" : "map")), img: r.card?.img, voT: r.voT, voD: r.voD, vo: r.vo, clipT: r.clipT, clipD: r.hear ? CLIP[r.hear].d : undefined, midroll: r.midroll, say: r.say })), null, 1));
 console.log(`  ${T.length} beats, total ${TOTAL.toFixed(1)} s (${Math.floor(TOTAL / 60)}:${String(Math.round(TOTAL % 60)).padStart(2, "0")})`);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const chapters = [{ t: 0, title: "Intro" }, ...T.filter((r) => r.card?.type === "chapter").map((r) => ({ t: r.t0, title: r.card.title }))];
 const midrolls = T.filter((r) => r.midroll).map((r) => r.t1 - 0.4);
+if (has("timeline")) process.exit(0);
 if (has("plan")) { const rows = T.map((r) => [r.id, r.t0.toFixed(1), r.t1.toFixed(1), (r.t1 - r.t0).toFixed(1), r.hear ? "RECORDING " + r.hear : (r.card?.type || (r.card ? "text" : "map")) + (r.card?.text ? ": " + r.card.text.replace(/\*/g, "") : r.card?.caption ? ": " + r.card.caption : r.card?.title ? ": " + r.card.title : r.card?.name ? ": " + r.card.name : ""), r.cam ? "cam" : "", r.say || ""].join("\t")); fs.writeFileSync(opt("plan"), "id\tt0\tt1\tdur\tvisual\tcamMove\tnarration\n" + rows.join("\n") + "\n"); console.log("plan " + opt("plan")); }
 fs.writeFileSync(path.join(OUT, `longform_${key}_chapters.txt`), chapters.map((c) => `${fmt(c.t)} ${c.title}`).join("\n") + "\n\nMid-roll points: " + midrolls.map(fmt).join(", ") + "\n");
 
@@ -228,6 +230,12 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   return { id, type: r.hear ? "hear" : c.type || "text", cls, html, tIn, tOut, voT: r.voT ?? r.t0, voD: r.voD ?? r.d, dim: ["chapter", "title", "end"].includes(c.type), ...extra };
 });
 
+// owner 2026-12-08: no map between two images. A plate stays up until the next image (or a chapter/end card over the
+// next image) has fully faded in.
+const FULLS = ["plate", "doc3d", "dochand", "docflat"];
+CARDS.forEach((C, i) => { if (!FULLS.includes(C.type)) return; const n1 = CARDS[i + 1], n2 = CARDS[i + 2]; C.capOut = C.tOut;
+  if (n1 && (n1.type === "plate" || (C.type === "plate" && n1.type === "end"))) C.tOut = Math.max(C.tOut, n1.tIn + 0.45);
+  else if (n1 && n1.type === "chapter" && n2?.type === "plate") C.tOut = Math.max(C.tOut, n2.tIn + 0.45); });
 // ───────── page ─────────
 const fontCss = ["fraunces/700.css", "fraunces/800.css", "fraunces/900.css", "fraunces/700-italic.css", "inter/700.css", "inter/800.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${furl(nm("@fontsource/" + f))}">`).join("");
 const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, movers, bubbles, wipes, ribK, RIB, CARDS: CARDS.map(({ html, cls, ...x }) => x), CAP: Object.fromEntries(T.filter((r) => r.card || r.hear).map((r, i) => ["c" + i, r.card?.caption || ""])) };
@@ -294,7 +302,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .qt2{font:700 42px/1.22 Inter;color:#fff;margin-top:8px;min-height:104px}.qs{font:italic 700 24px Fraunces;color:#c9c1b2;margin-top:6px}
 .hear .bar{height:6px;margin-top:16px;background:rgba(255,255,255,.15)}.hear .barf{background:#f2b84b}
 .pin{position:absolute;width:620px;background:#f6f1e6;padding:12px 12px 0;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform-origin:50% 100%}.pimg{width:596px;height:400px;background-size:cover;background-position:50% 50%}
-.pcap{font:800 22px Inter;letter-spacing:.06em;color:#2b2118;padding:10px 4px 12px;text-transform:uppercase}
+.pcap{white-space:nowrap;font:800 22px Inter;letter-spacing:.06em;color:#2b2118;padding:10px 4px 12px;text-transform:uppercase}
 .plate{position:absolute;inset:0;overflow:hidden;background:#111}.pl{position:absolute;inset:-2%;background-size:cover}.plcap{position:absolute;left:48px;bottom:48px;background:rgba(19,21,38,.92);border-radius:10px;padding:14px 26px;font:800 26px Inter;letter-spacing:.08em;color:#f3ede1;text-transform:uppercase}
 .plcap.sm{left:auto;right:48px;bottom:auto;top:40px;font-size:18px;padding:10px 18px;max-width:900px}.pltx{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1}
 .hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a3350 0%,#151a2c 70%,#0b0e18 100%)}.hstage{position:absolute;left:50%;top:54%}
@@ -392,7 +400,7 @@ window.setT = (t) => {
     if (C.dim) dim = Math.max(dim, o);
     if (C.dim || C.full || C.type === "hear" || C.type === "pin" || C.type === "docflat") cover = Math.max(cover, o);
     if (o <= 0) continue;
-    if (C.type === "pin") { const [px, py] = sp(C.p); const q = eout(cl((t - C.tIn) / 0.5)); S(el, "left", (px - 310).toFixed(0) + "px"); S(el, "top", (py - 530 + 40 * (1 - q)).toFixed(0) + "px"); S(el, "transform", "rotate(" + C.rot + "deg) scale(" + (0.9 + 0.1 * q).toFixed(3) + ")"); }
+    if (C.type === "pin") { const [px, py] = sp(C.p); const q = eout(cl((t - C.tIn) / 0.5)); S(el, "left", (px - 310).toFixed(0) + "px"); S(el, "top", Math.max(30, py - 530 + 40 * (1 - q)).toFixed(0) + "px"); S(el, "transform", "rotate(" + C.rot + "deg) scale(" + (0.9 + 0.1 * q).toFixed(3) + ")"); }
     else if (C.full) S(el, "transform", "none");
     else if (C.type === "docflat") S(el, "transform", "translateY(-50%) translateX(" + (-140 * (1 - eout(cl((t - C.tIn) / 0.5)))).toFixed(0) + "px) rotate(-2deg)");
     else S(el, "transform", base + " scale(" + (0.94 + 0.06 * eout(cl((t - C.tIn) / 0.35))).toFixed(3) + ")");
@@ -401,7 +409,8 @@ window.setT = (t) => {
       if (C.full) { const p = cl((t - C.tIn) / Math.max(2, C.tOut - C.tIn)), e = ease(p), k = 0.3 * e, sc = 0.82 + 0.26 * e;
         S($(C.id + "s"), "transform", "translate(" + ((0.5 - C.hx) * C.pw * k * sc).toFixed(0) + "px," + ((0.5 - C.hy) * C.ph * k * sc - 20).toFixed(0) + "px) perspective(1800px) rotateX(" + (24 - 18 * e).toFixed(1) + "deg) rotateZ(" + (-3 + 2 * e).toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")"); }
     }
-    if (C.type === "plate") { const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn)); S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
+    if (C.type === "plate") { const co = vis(t, C.tIn + 0.4, Math.min(C.tOut, C.capOut ?? C.tOut), 0.25, 0.2).toFixed(2); SIG.push(co); el.querySelectorAll(".plcap,.pltx").forEach((x) => { if (x.style.opacity !== co) x.style.opacity = co; });
+      const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn)); S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
     if (C.type === "dochand" && C.hand) { const n = Math.min(C.nfr, Math.max(1, Math.floor((t - C.tIn) * 30) + 1)), el = $(C.id + "v");
       S(el, "@src", C.hand + String(n).padStart(4, "0") + ".jpg"); if (!el.complete) HD.push(el.decode().catch(() => {})); }
     else if (C.type === "dochand") { const hq = eout(cl((t - C.tIn - 1.0) / 0.9)); S($(C.id + "h"), "width", (C.hw * hq).toFixed(1) + "%"); const e = eout(cl((t - C.tIn) / 0.7)), tt = t - C.tIn;
