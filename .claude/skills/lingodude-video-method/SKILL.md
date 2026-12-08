@@ -69,6 +69,13 @@ Code lives in `lingo/` (repo anaqqad/Test). Commit and push every finished step 
   - hook of 2 short lines in **red text with a white outline**, never another hook colour.
 - Hook examples: "This Isn't / Japanese?!", "No Relatives / At All?!", "Too / Polite?!".
 - Send the thumbnail to the owner for approval before publishing.
+- **Exception, long-form 8-min map explainers (owner, 2026-12-08): TheLanguageMap-style map thumbnail**, not the
+  Wojak/photo look. Set `thumbMap` in the episode (`style: "map"`, `tag`, `hook`, `bubble`, `tagColor`, `cam`, `fx`,
+  `bubbleAt`, `fills`, `labels`) and run `node longform_<key>.mjs --thumbmap` (Haiti: `thumbL_haiti_map.png`). Look:
+  teal sea, parchment land, the country raised in dark red with a drop shadow, its **name written on the map** in white
+  with a dark outline, a cream speech bubble with a native phrase, a coloured tag pill and a big white 2-line hook
+  bottom-left.
+- Long-form videos go in the playlist "Language Stories Around the World" (public, newest first).
 
 ## 7. Check, render, deliver
 1. Render stills first: `node render.mjs <key> --still 2,8`. Check the text fits, the facts, the flags, the Wojak gender and the in-video branding (big LingoDude logo plus part label).

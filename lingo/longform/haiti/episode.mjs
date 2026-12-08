@@ -112,6 +112,8 @@ export default {
     ticks: [1492, 1697, 1804, 1900, 1987, 2024] },
   thumb: { name: "Haitian Creole", flag: "ht", wojak: "wojaks/isl_haitian.png", tag: "", hook: ["Not", "French?!"], bubble: "Mwen pa konnen!",
     cam: { c: [-71.2, 19.0], h: 4.6 }, bubbleAt: [-73.1, 19.9], fills: { haiti: C.ht, dr: C.grey } },
+  thumbMap: { style: "map", tag: "107 YEARS OF FRANCE", hook: ["Still not", "French"], bubble: "Sak pase?", tagColor: C.ht,
+    cam: { c: [-71.4, 19.3], h: 5.2 }, fx: 0.62, bubbleAt: [-73.6, 20.35], fills: { haiti: C.ht }, labels: [["HAITI", [-72.25, 19.05]]] },
   thumbAlt: {
     a: { hook: ["Not", "French?!"] },
     b: { hook: ["French", "Can’t Follow?!"] },

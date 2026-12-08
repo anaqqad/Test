@@ -59,5 +59,5 @@ Haitian Creole, Kreyòl, Kreyol ayisyen, Haiti, French, French creole, creole la
 - Made for kids: No
 - Altered or synthetic content (AI use): Yes (AI narration voice; all French and Creole speech is real), same as the Finland video
 - Ad suitability: None of the above
-- Thumbnail: out/brand/thumbL_haiti_a.png ("Not / French?!")
-- Visibility: Private (owner decides when to publish)
+- Thumbnail: out/brand/thumbL_haiti_map.png (TheLanguageMap style: "Still not / French", bubble "Sak pase?", tag "107 YEARS OF FRANCE", HAITI label; render with `node longform_haiti.mjs --thumbmap`)
+- Visibility: Public (published 2026-12-08, https://youtu.be/cleMDdGmOKE). Playlist: "Language Stories Around the World" (with Malta and Finland). End screen "1 video, 1 subscribe"; credits comment pinned.

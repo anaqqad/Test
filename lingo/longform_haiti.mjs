@@ -540,7 +540,34 @@ cred.push(...(EP.creditsExtra || []));
 fs.writeFileSync(path.join(OUT, `longform_${key}_credits.txt`), cred.join("\n") + "\n");
 
 // ───────── thumbnail ─────────
+// owner 2026-12-08: long-form (8+ min) thumbnails in TheLanguageMap style: textured parchment map, the country raised in
+// colour, a small coloured tag, a big white serif hook bottom-left, and a cream speech bubble with a real word. No Wojak, no name strip.
+async function thumbMap(b, th, suffix) {
+  const tw = 1280, thh = 720, c = th.cam, fx = th.fx ?? 0.66;
+  const [cx, cy] = proj(c.c), z = thh / (c.h * pxPerDeg), tr = `translate(${tw * fx} ${thh / 2}) scale(${z}) translate(${-cx} ${-cy})`;
+  const sp = (ll) => { const [x, y] = proj(ll); return [(x - cx) * z + tw * fx, (y - cy) * z + thh / 2]; };
+  const [bx, by] = sp(th.bubbleAt), tc = th.tagColor || "#c8322b";
+  const ext = (d, col) => [10, 8, 6, 4, 2].map((k) => `<path d="${d}" transform="translate(0 ${k / z})" fill="${col}"/>`).join("");
+  const html = `<!doctype html><meta charset="utf-8">${fontCss}<style>*{margin:0;padding:0}body{width:${tw}px;height:${thh}px;overflow:hidden;background:#0d2f3e}.a{position:absolute}
+  #sea{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 45%,#2a6a80 0%,#1b4e62 45%,#0c2a38 100%)}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}</style><div id="sea"></div>
+  <svg class="a" style="inset:0" viewBox="0 0 ${tw} ${thh}"><defs>
+  <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0.22 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".45"/></filter></defs>
+  <g filter="url(#paper)"><g transform="${tr}"><path d="${landD}" fill="#e6d8b6" stroke="#b9a27a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  ${Object.entries(REG).filter(([k]) => !(th.fills || {})[k]).map(([, d]) => `<path d="${d}" fill="#e6d8b6" stroke="#b9a27a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join("")}</g></g>
+  <g transform="${tr}" filter="url(#sh)">${Object.entries(th.fills || {}).map(([k, col]) => ext(REG[k], "#7d1a16") + `<path d="${REG[k]}" fill="${col}" stroke="rgba(255,255,255,.35)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}</g></svg>
+  <div id="vig"></div>
+  ${(th.labels || []).map(([t, ll]) => { const [lx, ly] = sp(ll); return `<div class="a" style="left:${lx}px;top:${ly}px;transform:translate(-50%,-50%);font:900 44px Inter;letter-spacing:.12em;color:#fff;text-shadow:0 0 3px #3a0d0a,0 0 3px #3a0d0a,0 3px 0 #3a0d0a,0 6px 14px rgba(0,0,0,.6)">${t}</div>`; }).join("")}
+  <div class="a" style="left:${bx}px;top:${by}px;transform:translate(-50%,-100%) rotate(-3deg);background:#f7f0df;border:3px solid #6b1d17;border-radius:10px;padding:4px 20px 8px;font:italic 800 50px Fraunces;color:#1c1712;box-shadow:0 10px 22px rgba(0,0,0,.5)">${th.bubble}</div>
+  <div class="a" style="left:44px;bottom:${44 + th.hook.length * 104}px;background:${tc};border-radius:4px;padding:6px 14px 5px;font:800 26px Inter;letter-spacing:.09em;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.35)">${th.tag}</div>
+  <div class="a" style="left:40px;bottom:36px;font:900 100px/1.04 Fraunces;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.6)">${th.hook.join("<br>")}</div>`;
+  const f = path.join(CACHE, "thumb.html"); fs.writeFileSync(f, html);
+  const p = await b.newPage({ viewport: { width: tw, height: thh } }); await p.goto(furl(f)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  const out = path.join(OUT, "brand", "thumbL_" + key + suffix + ".png"); await p.screenshot({ path: out }); await p.close(); console.log(out);
+}
 async function thumb(b, th = EP.thumb, suffix = "") {
+  if (th.style === "map") return thumbMap(b, th, suffix);
   const tw = 1280, thh = 720, c = th.cam || { c: [23.6, 62.6], h: 9.2 };
   const [cx, cy] = proj(c.c), z = thh / (c.h * pxPerDeg), tr = `translate(${tw * 0.6} ${thh / 2 + 30}) scale(${z}) translate(${-cx} ${-cy})`;
   const sp = (ll) => { const [x, y] = proj(ll); return [(x - cx) * z + tw * 0.6, (y - cy) * z + thh / 2 + 30]; };
@@ -601,6 +628,7 @@ const winChromium = () => { const own = chromium.executablePath(); if (fs.exists
   return d ? path.join(root, d, "chrome-win64", "chrome.exe") : own; };
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM || (process.platform === "win32" ? winChromium() : "/opt/pw-browsers/chromium"), args: ["--font-render-hinting=none", "--disable-lcd-text"] });
 async function openPage() { const p = await b.newPage({ viewport: { width: W, height: H } }); await p.goto(furl(pageFile)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); return p; }
+if (has("thumbmap")) { await thumb(b, EP.thumbMap, "_map"); await b.close(); process.exit(0); }
 if (has("thumb")) { if (EP.thumbAlt && has("alts")) for (const [k, v] of Object.entries(EP.thumbAlt)) await thumb(b, { ...EP.thumb, ...v }, "_" + k); else await thumb(b); if (!opt("still") && !has("full")) { await b.close(); process.exit(0); } }
 if (has("audio-only")) { console.log(mix()); await b.close(); process.exit(0); }
 const stills = opt("still");
