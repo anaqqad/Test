@@ -23,3 +23,7 @@
 63 no free native recording of "blan" in Haitian Creole found. 69 end-screen video picks are set in YouTube Studio, not in the video.
 70-72 typography/colour key: kept the channel style (owner-approved); 73 maps already drift slowly between camera moves.
 Title alternative "Why Can't French Speakers Understand Haitian Creole?": offered to the owner.
+
+# v5: triage of the second Codex review (v4 scored 8.4/10)
+Applied: h3b asks the title question at 0:26 ("Why can't French speakers follow Kreyòl?"); b3 softened (Lefebvre: grammar reflects African languages, especially Fon; DeGraff disputes); bigger b8/b9 tables (56 px); c3b "first independent state created by a successful revolt of enslaved people"; d1 splits the 1979 reform and the official spelling that followed; e3 synthesis card (French words + African languages + generations = Kreyòl); Clara's recording now zooms to France/Switzerland with separated labels (they overlapped).
+Rejected: "recordings have no portrait/label/subtitles" (they do: frame check at 3:56); recording loudness (measured: Clara -19.1, Castelline -19.7/-18.9 LUFS, narration ~-18, within 2 dB); c8 already says estimates vary; d3b wording already "added Haitian Creole to its translation tools".

@@ -178,3 +178,13 @@ Commons file URL pattern: https://commons.wikimedia.org/wiki/File:<title with un
 - d1b Frankétienne, Dézafi (1975), generally called the first novel in Haitian Creole (Wikipedia, Frankétienne; Dézafi).
 - e2b Ayiti, Taíno name usually glossed "land of high mountains" (Wikipedia, Haiti, Etymology); proverb "Dèyè mòn, gen mòn" (Wikipedia, Haitian Creole, proverbs).
 - v4: a6 ~28,000 free people of colour in 1789 (Wikipedia, Saint-Domingue, Demographics; Free people of color). d1 1979 Bernard reform (Wikipedia, Haitian Creole, Education). d4 ACS estimates of Haitian Creole spoken at home in the US (~900,000+, US Census Bureau, American Community Survey).
+
+## Added in v6 (2026-12-08)
+- a6 "roughly fifteen enslaved people for every white colonist": arithmetic from the a6 figures already sourced (~450,000 enslaved / ~30,000 white = 15).
+- a8 "They had grown up speaking African languages, not French": follows from the Geggus share of African-born enslaved people (most of the enslaved born in Africa arrived as teenagers or adults).
+- b1 shot: Ouidah (Benin), a major Atlantic slave-trade port in Fon country (Wikipedia, Ouidah; Atlantic slave trade).
+- c9 DeGraff: children "parrot French sounds" they don't understand (MIT News, "3 Questions: Michel DeGraff on the role of language in Haiti's education system", 2015; see section 6 item 3). Said with attribution.
+- d2 Akademi Kreyòl Ayisyen created in 2014, as called for by the 1987 constitution (Wikipedia, Akademi Kreyòl Ayisyen).
+- e2 shot: Mauritian Creole is a French-based creole (Wikipedia, Mauritian Creole).
+- d3b shot: Haitian-born US Navy sailor speaking Creole aboard USNS Comfort, January 2010 (Commons file caption, U.S. Navy photo 100129-N-6410J-013).
+- Image captions checked against the Commons file pages (Iron Market = Marché en Fer, Krasowski 2012; Griot = Haitian dish; Brunias = Dominica, c. 1780, no colony claim).

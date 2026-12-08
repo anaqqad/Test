@@ -136,3 +136,15 @@ live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds
   (archive frame), `plate` with `quote, by` (quote over a darkened photo), `table` (English | French | Kreyòl, cells
   appear on narration cues). Independent review: `codex exec -s read-only -i sheet_*.jpg` with plan.tsv and an audio
   audit (see `lingo/ideas/longform_haiti/qc/`).
+
+## Long-form v6 rules (owner, Haiti v5 feedback, 2026-12-08)
+- **No still over 6-8 s, no map over 16 s in a row.** `longform_gaps.py` flags SHOT (> 7.5 s on one picture) and MAPRUN.
+  Fix with in-beat `shots` (`{at: cue, img, cap, tag, frame, until}` or `{at, cam}`), a `punch` zoom on a plate, or
+  `bg: {img, cap}` (a dimmed, blurred photo behind word cards, tables and chapter cards so they don't sit on the map).
+- **Hook = cold open on the real voices** (2-4 s of each native recording with its footage and a one-line subtitle),
+  then the title question with a 1.5 s reading hold, then one proof (a word table with native-speaker words).
+- Re-hook every chapter with a question; mid-rolls right after those questions.
+- **Review with frames, not samples:** Codex on 4-s contact sheets misses shot changes; always pair it with the
+  frame-accurate pacing reviewer (`.claude/agents/longform-pacing-reviewer.md`; from a parent folder, run it as a
+  general-purpose Sonnet agent that reads that file).
+- Check every image caption against its Commons page (a "griot" photo was the dish; a "market" was the Iron Market).

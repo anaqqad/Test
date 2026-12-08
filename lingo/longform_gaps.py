@@ -82,6 +82,21 @@ for a, b, c in zip(T, T[1:], T[2:]):
         issues.append((b["t0"], "FLASH", f"{b['id']} ({b['type']}, {b['t1'] - b['t0']:.1f} s) between images {a['id']} and {c['id']}"))
     if a["type"] in IMG and b["type"] in IMG:
         pass
+# SHOT: owner 2026-12-08, no still/unchanged frame over 6-8 s; MAPRUN: no more than ~16 s of map in a row
+MAXSHOT = opt("max-shot", 7.5)
+MAPT = ("text", "map", "number", "versus", "table", "quote", "chart", "portrait", "pin")
+run0 = None
+for r in T:
+    cuts = [r["t0"]] + sorted(r.get("shotT") or []) + [r["t1"]]
+    for a_, b_ in zip(cuts, cuts[1:]):
+        if b_ - a_ > MAXSHOT and r["type"] not in ("chapter", "title", "end", "table") and not r.get("vid"):
+            issues.append((a_, "SHOT", f"{r['id']} ({r['type']}) holds one shot for {b_ - a_:.1f} s"))
+    if r["type"] in MAPT + ("chapter",) and not r.get("bg") and not any(True for _ in (r.get("shotT") or [])):
+        run0 = r["t0"] if run0 is None else run0
+        if r["t1"] - run0 > 16:
+            issues.append((run0, "MAPRUN", f"{r['t1'] - run0:.0f} s of map in a row up to {r['id']}")); run0 = r["t1"]
+    else:
+        run0 = None
 total = T[-1]["t1"] + 0.3
 last = max(e for _, e, _ in spans)
 if total - last > 6:

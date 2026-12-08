@@ -43,6 +43,11 @@ for (const [k, c] of Object.entries(EP.clips)) {
   if (!fs.existsSync(out)) spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", String(c.a), "-t", String(d), "-i", path.join(INC, c.file), "-vn", "-ac", "1", "-ar", "48000",
     "-af", `highpass=f=70,afade=t=in:d=0.12,afade=t=out:st=${(d - 0.35).toFixed(2)}:d=0.35,loudnorm=I=-16:TP=-2:LRA=11`, out]);
   CLIP[k] = { ...c, wav: out, d: dur(out) };
+  // owner 2026-12-08 (no static map during recordings): the speaker's real video, 30 fps JPG frames
+  const fd = path.join(CACHE, "vid", `${k}_${c.a}_${c.b}`);
+  if (!fs.existsSync(path.join(fd, "f_0001.jpg"))) { fs.mkdirSync(fd, { recursive: true });
+    spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", String(c.a), "-t", String(d), "-i", path.join(INC, c.file), "-an", "-vf", "fps=30,scale=-2:720", "-q:v", "4", path.join(fd, "f_%04d.jpg")]); }
+  CLIP[k].frames = { dir: fd, n: fs.readdirSync(fd).filter((n) => /^f_\d+\.jpg$/.test(n)).length };
 }
 
 // ───────── narration: Kokoro lines from longform_tts.py, levelled to -16 LUFS like the recordings ─────────
@@ -96,17 +101,27 @@ for (const B of EP.beats) {
     const ty = c.type || (B.card ? "text" : ""), d0 = d;
     if (["dochand", "doc3d"].includes(ty)) d = Math.max(d, Math.min(d, 4.6) + 2.0, Math.min(d + 2.0, 7.2));
     else if (["plate", "photo", "docflat"].includes(ty)) d += B.card.text ? 0.4 : 1.2;
-    else if (ty === "end") d += 1.0;
+    else if (ty === "end") d += 0;
     row.d = d; row.hold = ty === "end" ? 0 : d - d0 + (row.pad || 0);
   }
   if (B.hear) row.clipT = t + LEAD;
   t += d;
-  if (B.midroll) t += 0.8; // a breath at the act break (mid-roll point)
   row.t1 = t;
   T.push(row);
 }
 const TOTAL = t + 0.3;
-fs.writeFileSync(path.join(OUT, `longform_${key}_timeline.json`), JSON.stringify(T.map((r) => ({ id: r.id, t0: r.t0, t1: r.t1, type: r.hear ? "hear" : (r.card?.type || (r.card ? "text" : "map")), img: r.card?.img, voT: r.voT, voD: r.voD, vo: r.vo, clipT: r.clipT, clipD: r.hear ? CLIP[r.hear].d : undefined, midroll: r.midroll, readHold: r.readHold, say: r.say })), null, 1));
+// owner 2026-12-08: no still or unchanged frame over 6-8 s. A beat can list shots: { at: seconds into the beat or a narration cue,
+// img/cap/tag/frame/pos (image insert, keeps the beat's keyword card) | cam: { c, h } (map re-frame) }.
+const shotAt = (r, a) => { if (typeof a === "number") return r.t0 + a; const say = String(r.say || "").replace(/\[\w+:([^\]]+)\]/g, (m, n) => (n + "            ").slice(0, 12)); const k = say.toLowerCase().indexOf(a.toLowerCase()); if (k < 0) throw new Error(`shot cue "${a}" not in ${r.id}`); return (r.voT ?? r.t0) + k / say.length * (r.voD ?? 3) - 0.2; };
+for (const r of T) r.shotT = (r.shots || []).map((sh) => shotAt(r, sh.at));
+for (const r of T) r.shotU = (r.shots || []).map((sh) => sh.until !== undefined ? shotAt(r, sh.until) : r.t1);
+const vidRow = (r) => { const k = CLIP[r.hear]; return k.frames?.n ? [{ id: r.id + "_v", t0: r.t0, t1: r.t1, act: r.act, clipT: r.t0 + LEAD,
+  card: { type: "plate", frame: true, video: k.frames, img: null, tag: "REAL RECORDING · WIKITONGUES", cap: `${k.place.split(" · ")[0]} · ${k.credit}` } }] : []; };
+// owner 2026-12-08: word cards/tables/chapter cards that would sit on the map for too long get a dimmed photo behind them (beat.bg)
+const bgRow = (r) => r.bg ? [{ id: r.id + "_bg", t0: r.t0, t1: r.t1, act: r.act, card: { type: "plate", img: r.bg.img, pos: r.bg.pos, cap: r.bg.cap, bgdim: true } }] : [];
+const SHOTROWS = T.flatMap((r) => [...bgRow(r), ...(r.hear ? vidRow(r) : []), r, ...(r.shots || []).map((sh, j) => sh.img ? { id: r.id + "_s" + j, t0: r.shotT[j], t1: r.shotU[j], say: r.say, voT: r.voT, voD: r.voD, act: r.act,
+  card: { type: "plate", img: sh.img, cap: sh.cap, tag: sh.tag, frame: !!sh.frame, pos: sh.pos, punch: sh.punch, text: sh.text !== undefined ? sh.text : (["plate", undefined].includes(r.card?.type) ? r.card?.text : undefined) } } : null).filter(Boolean)]);
+fs.writeFileSync(path.join(OUT, `longform_${key}_timeline.json`), JSON.stringify(T.map((r) => ({ id: r.id, t0: r.t0, t1: r.t1, type: r.hear ? "hear" : (r.card?.type || (r.card ? "text" : "map")), img: r.card?.img, voT: r.voT, voD: r.voD, vo: r.vo, clipT: r.clipT, clipD: r.hear ? CLIP[r.hear].d : undefined, midroll: r.midroll, readHold: r.readHold, shotT: [...(r.shotT || []), ...(r.shotU || []).filter((u) => u < r.t1 - 0.01), ...[r.card?.punch, ...(r.shots || []).map((sh) => sh.punch)].filter(Boolean).map((pu) => shotAt(r, pu.at))], vid: !!(r.hear && CLIP[r.hear].frames?.n), bg: !!r.bg, say: r.say })), null, 1));
 console.log(`  ${T.length} beats, total ${TOTAL.toFixed(1)} s (${Math.floor(TOTAL / 60)}:${String(Math.round(TOTAL % 60)).padStart(2, "0")})`);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const chapters = [{ t: 0, title: "Intro" }, ...T.filter((r) => r.card?.type === "chapter").map((r) => ({ t: r.t0, title: r.card.title }))];
@@ -131,7 +146,8 @@ const finD = REG[EP.clipRegion || "finland"];
 
 // camera keyframes
 const camK = [];
-for (const r of T) if (r.cam) { const [x, y] = proj(r.cam.c); const z = H / (r.cam.h * pxPerDeg); const last = camK[camK.length - 1]; if (!last || last.x !== x || last.y !== y || last.z !== z) camK.push({ t: r.t0, x, y, z }); }
+for (const r of T) { const cams = []; if (r.cam) cams.push([r.t0, r.cam]); (r.shots || []).forEach((sh, j) => { if (sh.cam) cams.push([r.shotT[j], sh.cam]); });
+  for (const [ct, cm] of cams) { const [x, y] = proj(cm.c); const z = H / (cm.h * pxPerDeg); const last = camK[camK.length - 1]; if (!last || last.x !== x || last.y !== y || last.z !== z) camK.push({ t: ct, x, y, z }); } }
 // fills (regions + areas)
 const fillK = {}; for (const k of [...Object.keys(REG), ...Object.keys(AREA)]) fillK[k] = [];
 for (const r of T) {
@@ -179,7 +195,7 @@ const person = (c, s = 1, badge = false) => `<svg viewBox="${badge ? "-6 -5 32 3
 const walker = (id, c, s = 1.9) => `<svg viewBox="0 0 24 46" style="width:${24 * s}px;height:${46 * s}px;overflow:visible"><ellipse cx="12" cy="44" rx="8" ry="2.2" fill="rgba(0,0,0,.28)"/><g id="${id}f"><g id="${id}a"><line x1="10" y1="29" x2="10" y2="42" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"/></g><g id="${id}b"><line x1="14" y1="29" x2="14" y2="42" stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"/></g><rect id="${id}c" x="5.5" y="13" width="13" height="18" rx="4.5" fill="${c}" stroke="#2b2118" stroke-width="1.6"/><circle cx="12" cy="7" r="5.6" fill="#f3c9a0" stroke="#2b2118" stroke-width="1.6"/><circle cx="14" cy="6.4" r=".9" fill="#2b2118"/></g></svg>`;
 const boat = `<svg viewBox="0 0 120 40" style="position:absolute;left:50%;top:100%;width:130px;transform:translate(-50%,-62%)"><path d="M4 14 H116 L100 36 H20 Z" fill="#7a4b2a" stroke="#2b2118" stroke-width="2.4"/><path d="M10 14 H110" stroke="#c99a62" stroke-width="3"/></svg>`;
 const flagUrl = (c) => furl(nm(`flag-icons/flags/4x3/${c}.svg`));
-const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
+const CARDS = SHOTROWS.filter((r) => r.card || r.hear).map((r, i) => {
   const c = r.card || {}; const id = "c" + i; let html = "", cls = "card", extra = {};
   if (r.hear) {
     const k = CLIP[r.hear]; cls = "hear";
@@ -207,18 +223,20 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   }
   else if (c.type === "pin") { cls = "pin"; html = `<div class="pimg" style="background-image:url('${IMG(c.img)}')"></div><div class="pcap">${esc(c.cap)}</div>`; extra = { p: P(c.at), rot: c.rot ?? -3 }; }
   else if (c.type === "plate" && c.frame) { // owner 2026-12-08: archive picture in a frame on a blurred copy of itself (WWII-channel look, LingoDude colours)
-    cls = "plate framec"; html = `<div class="fbg" style="background-image:url('${IMG(c.img)}')"></div><div class="fgrid"></div><div class="fpic" id="${id}i"><img src="${IMG(c.img)}"></div>`
-      + `<div class="plcap ftag"><i></i>${esc(c.tag)}</div><div class="plcap fcred">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true, frame: true }; }
+    cls = "plate framec" + (c.video ? " vidc" : ""); const src0 = c.video ? furl(path.join(c.video.dir, "f_0001.jpg")) : IMG(c.img);
+    html = `<div class="fbg" style="background-image:url('${src0}')"></div><div class="fgrid"></div><div class="fpic" id="${id}i"><img id="${id}v" src="${src0}"></div>`
+      + `<div class="plcap ftag"><i></i>${esc(c.tag)}</div><div class="plcap fcred">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true, frame: true, vid: c.video ? furl(c.video.dir) + "/f_" : null, nfr: c.video?.n, clipT: r.clipT, punch: c.punch ? { t: shotAt(r, c.punch.at), x: c.punch.x, y: c.punch.y, s: c.punch.s } : null }; }
   else if (c.type === "plate" && c.quote) { // quote over a darkened photo
     cls = "plate quotec"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="qshade"></div>`
-      + `<div class="pqw"><div class="pq">“${hl(c.quote)}”</div><div class="pqb">${esc(c.by)}</div></div><div class="plcap sm">${esc(c.cap)}</div>`; extra = { full: true }; }
+      + `<div class="pqw"><div class="pq">“${hl(c.quote)}”</div><div class="pqb">${esc(c.by)}</div></div><div class="plcap sm">${esc(c.cap)}</div>`; extra = { full: true, punch: c.punch ? { t: shotAt(r, c.punch.at), x: c.punch.x, y: c.punch.y, s: c.punch.s } : null }; }
   else if (c.type === "table") { // explainer table: English | French | Kreyòl, cells appear when the narration reaches them
     cls = "card tbl"; const cell = (v, k) => `<div class="tc ${k}">${esc(v).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</div>`;
     const sayW = String(r.say || "").replace(/\[\w+:([^\]]+)\]/g, (m, n) => (n + "            ").slice(0, 12)), cueT = (q) => { const k = q ? sayW.toLowerCase().indexOf(q.toLowerCase()) : 0; return (r.voT ?? r.t0) + Math.max(0, k) / sayW.length * (r.voD ?? 3); };
     html = `<div class="kick">${esc(c.caption)}</div><div class="tg">${c.head.map((h, j) => `<div class="th h${j}">${esc(h)}</div>`).join("")}`
-      + c.rows.map((row, j) => row.slice(0, 3).map((v, k) => `<div id="${id}r${j}_${k}" style="opacity:0">${cell(v, ["en", "fr", "kr"][k])}</div>`).join("")).join("") + `</div>`;
+      + c.rows.map((row, j) => row.slice(0, 3).map((v, k) => `<div id="${id}r${j}_${k}" style="opacity:0;grid-row:${j + 2};grid-column:${k + 1}">${cell(v, ["en", "fr", "kr"][k])}</div>`).join("")).join("") + `</div>`;
     extra = { cells: c.rows.map((row) => [cueT(row[3]), cueT(row[3]), cueT(row[4] ?? row[3])]) }; }
-  else if (c.type === "plate") { cls = "plate"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap${c.text ? " sm" : ""}">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true }; }
+  else if (c.type === "plate" && c.bgdim) { cls = "plate bgc"; extra = { full: true }; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap sm">${esc(c.cap)}</div>`; }
+  else if (c.type === "plate") { cls = "plate"; extra = { punch: c.punch ? { t: shotAt(r, c.punch.at), x: c.punch.x, y: c.punch.y, s: c.punch.s } : null }; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap${c.text ? " sm" : ""}">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { ...extra, full: true }; }
   else if (c.type === "dochand" && fs.existsSync(path.join(CACHE, "hand", r.id, "f_0001.jpg"))) {
     // owner-approved hand-held-document skill (HandHeldDocSynth), pre-rendered by handdoc/render.mjs as a frame sequence
     const hd = path.join(CACHE, "hand", r.id); cls = "docz";
@@ -243,19 +261,19 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
   }
   else { html = `<div class="tx">${hl(c.text)}</div>`; }
   const tIn = r.t0 + (r.card?.type === "chapter" ? 0.15 : r.cam && !r.hear && !["plate", "dochand", "doc3d"].includes(c.type) ? 0.9 : 0.25);
-  let tOut = r.t1 - (r.midroll ? 1.1 : 0.3); if (["doc3d", "dochand"].includes(c.type)) tOut = Math.min(tOut, tIn + 6.6); // 3D documents: ~6.6 s max (owner: 2 s longer than before)
+  let tOut = r.t1 - 0.3; if (["doc3d", "dochand"].includes(c.type)) tOut = Math.min(tOut, tIn + 6.6); // 3D documents: ~6.6 s max (owner: 2 s longer than before)
   return { id, type: r.hear ? "hear" : c.type || "text", cls, html, tIn, tOut, voT: r.voT ?? r.t0, voD: r.voD ?? r.d, dim: ["chapter", "title", "end"].includes(c.type), ...extra };
 });
 
 // owner 2026-12-08: no map between two images. A plate stays up until the next image (or a chapter/end card over the
 // next image) has fully faded in.
 const FULLS = ["plate", "doc3d", "dochand", "docflat"];
-CARDS.forEach((C, i) => { if (!FULLS.includes(C.type)) return; const n1 = CARDS[i + 1], n2 = CARDS[i + 2]; C.capOut = C.tOut;
-  if (n1 && (n1.type === "plate" || (C.type === "plate" && n1.type === "end"))) C.tOut = Math.max(C.tOut, n1.tIn + 0.45);
+CARDS.forEach((C, i) => { if (!FULLS.includes(C.type)) return; const nx = CARDS.slice(i + 1).filter((N) => N.tIn > C.tIn + 0.5 && N.tIn > C.tOut - 1.5).sort((a, b) => a.tIn - b.tIn); const n1 = nx[0], n2 = nx[1]; C.capOut = C.tOut;
+  if (n1 && (FULLS.includes(n1.type) || (C.type === "plate" && n1.type === "end"))) C.tOut = Math.max(C.tOut, n1.tIn + 0.45);
   else if (n1 && n1.type === "chapter" && n2?.type === "plate") C.tOut = Math.max(C.tOut, n2.tIn + 0.45); });
 // ───────── page ─────────
 const fontCss = ["fraunces/700.css", "fraunces/800.css", "fraunces/900.css", "fraunces/700-italic.css", "inter/700.css", "inter/800.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${furl(nm("@fontsource/" + f))}">`).join("");
-const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, movers, bubbles, wipes, ribK, RIB, CARDS: CARDS.map(({ html, cls, ...x }) => x), CAP: Object.fromEntries(T.filter((r) => r.card || r.hear).map((r, i) => ["c" + i, r.card?.caption || ""])) };
+const DATA = { W, H, OX, camK, fillK, yearK, kickK, lineK, routeK, labelSets, iconSets, movers, bubbles, wipes, ribK, RIB, CARDS: CARDS.map(({ html, cls, ...x }) => x), CAP: Object.fromEntries(SHOTROWS.filter((r) => r.card || r.hear).map((r, i) => ["c" + i, r.card?.caption || ""])) };
 const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 *{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;background:#174a63;font-family:Inter}
 .a{position:absolute}#sea{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 48%,#2c7090 0%,#21607e 50%,#143a4f 100%)}
@@ -324,14 +342,15 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .framec{background:#0e1020}.fbg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(30px) brightness(.32) saturate(.5)}
 .fgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(243,237,225,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(243,237,225,.07) 1px,transparent 1px);background-size:54px 54px}
 .fpic{position:absolute;left:50%;top:48%;background:#f6f1e6;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.65);transform:translate(-50%,-50%)}.fpic img{display:block;max-width:1280px;max-height:790px}
+.vidc .fpic{top:41%}.vidc .fpic img{max-height:640px;max-width:1180px}
 .plcap.ftag{left:auto;right:48px;top:40px;bottom:auto;display:flex;align-items:center;gap:14px;background:#131526;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:10px 22px;font:800 28px Inter;letter-spacing:.06em}.ftag i{display:block;width:14px;height:14px;background:#c8322b}
 .plcap.fcred{left:auto;right:50px;top:104px;bottom:auto;background:none;padding:0;font:600 15px "Courier New",monospace;letter-spacing:.14em;color:rgba(243,237,225,.55);white-space:nowrap}
 .quotec .pl{filter:grayscale(.7) brightness(.46)}.qshade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(10,12,24,.2) 0%,rgba(10,12,24,.75) 100%)}
 .pqw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1500px;text-align:center}.pq{font:600 66px/1.28 Fraunces;color:#f3ede1;text-shadow:0 4px 24px rgba(0,0,0,.6)}.pq .hl{color:#f2b84b}.pqb{margin-top:30px;font:700 26px Inter;letter-spacing:.08em;color:rgba(243,237,225,.6);text-transform:uppercase}
 .tbl{padding:26px 36px 30px}.tbl .kick{margin-bottom:16px}.tg{display:grid;grid-template-columns:auto auto auto;column-gap:56px;row-gap:10px;align-items:baseline}
 .th{font:800 22px Inter;letter-spacing:.14em;color:#8f93ad;padding-bottom:6px;border-bottom:2px solid rgba(255,255,255,.12)}.th.h1{color:#7fa2e0}.th.h2{color:#f2b84b}
-.tc{font:700 46px/1.25 Fraunces;color:#f3ede1;white-space:nowrap}.tc.en{font:700 28px Inter;color:#b9bdd3}.tc.fr b{color:#ff5b4f}.tc.kr b{color:#f2b84b}
-.plcap.sm{left:auto;right:48px;bottom:auto;top:40px;font-size:18px;padding:10px 18px;max-width:900px}.pltx{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1}
+.tc{font:700 56px/1.22 Fraunces;color:#f3ede1;white-space:nowrap}.tc.en{font:700 32px Inter;color:#b9bdd3}.tc.fr b{color:#ff5b4f}.tc.kr b{color:#f2b84b}
+.bgc .pl{filter:blur(7px) brightness(.42) saturate(.8)}.plcap.sm{left:auto;right:48px;bottom:auto;top:40px;font-size:18px;padding:10px 18px;max-width:900px}.pltx{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1}
 .hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a3350 0%,#151a2c 70%,#0b0e18 100%)}.hstage{position:absolute;left:50%;top:54%}
 .hstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}.hand{position:absolute;width:300px}.hand.r{transform:scaleX(-1)}
 .thumb{position:absolute;width:120px}.thumb.r{transform:scaleX(-1)}
@@ -438,7 +457,9 @@ window.setT = (t) => {
     }
     if (C.type === "plate") { const co = vis(t, C.tIn + 0.4, Math.min(C.tOut, C.capOut ?? C.tOut), 0.25, 0.2).toFixed(2); SIG.push(co); el.querySelectorAll(".plcap,.pltx").forEach((x) => { if (x.style.opacity !== co) x.style.opacity = co; });
       const p2 = cl((t - C.tIn) / Math.max(3, C.tOut - C.tIn));
+      if (C.vid) { const n = Math.min(C.nfr, Math.max(1, Math.floor((t - C.clipT) * 30) + 1)), v = $(C.id + "v"); S(v, "@src", C.vid + String(n).padStart(4, "0") + ".jpg"); if (!v.complete) HD.push(v.decode().catch(() => {})); }
       if (C.frame) S($(C.id + "i"), "transform", "translate(-50%,-50%) scale(" + (0.97 + 0.05 * ease(p2)).toFixed(4) + ")");
+      else if (C.punch) { const q = ease(cl((t - C.punch.t) / 0.7)), sc = 1.0 + 0.05 * p2 + (C.punch.s - 1) * q; S($(C.id + "i"), "transform-origin", C.punch.x + "% " + C.punch.y + "%"); S($(C.id + "i"), "transform", "scale(" + sc.toFixed(4) + ")"); }
       else S($(C.id + "i"), "transform", "scale(" + (1.0 + 0.09 * p2).toFixed(4) + ") translate(" + (-1.2 * p2).toFixed(2) + "%,0)"); }
     if (C.type === "table") C.cells.forEach((row, j) => row.forEach((at, k) => { const q = eout(cl((t - at + 0.15) / 0.35)); S($(C.id + "r" + j + "_" + k), "opacity", q.toFixed(2)); S($(C.id + "r" + j + "_" + k), "display", t - at + 0.15 > 0 ? "block" : "none"); S($(C.id + "r" + j + "_" + k), "transform", "translateY(" + (14 * (1 - q)).toFixed(1) + "px)"); }));
     if (C.type === "dochand" && C.hand) { const n = Math.min(C.nfr, Math.max(1, Math.floor((t - C.tIn) * 30) + 1)), el = $(C.id + "v");
@@ -484,7 +505,7 @@ for (const [k, c] of Object.entries(EP.clips)) {
   cred.push(`${c.label}: "${c.file.replace(/\.[a-z0-9]+$/i, "")}" by ${c.by || m.artist}, ${m.license}, ${page_(c.file)}`);
 }
 for (const f of [...new Set(Object.values(EP.music.acts))]) cred.push(`Music: "${f.replace(/ \(ISRC.*\)\.mp3$/, "")}" by Kevin MacLeod (incompetech.com), ${scoreMeta[f].license}`);
-{ const im = JSON.parse(fs.readFileSync(path.join(imgDir, "meta.json"))); const used = new Set(EP.beats.map((b) => b.card?.img).filter(Boolean));
+{ const im = JSON.parse(fs.readFileSync(path.join(imgDir, "meta.json"))); const used = new Set(EP.beats.flatMap((b) => [b.card?.img, ...(b.shots || []).map((x) => x.img)]).filter(Boolean));
   cred.push("Maps, documents, portraits and photos (all via Wikimedia Commons):");
   for (const [f, m] of Object.entries(im)) if (used.has(f)) cred.push(`${m.what}: ${m.artist}, ${m.license}, ${page_(m.file.replace(/^File:/, ""))}`); }
 { const wm = path.join(INC, "words", "meta.json"); // native-speaker words played inside the narration
