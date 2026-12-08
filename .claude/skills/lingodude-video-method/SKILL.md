@@ -153,3 +153,14 @@ live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds
 - **Dated sequences → upward timeline:** card `{ type: "tl" }` with `tl: [{ at, year, label, img, focus: [x%, y%, scale] }]`
   on consecutive beats. One climbing spine; the camera moves up to each event, then pushes into `focus`.
 - No small grey source line under the archive tag boxes; credits go in the description and the pinned comment.
+
+## Long-form v7 lessons (Haiti, 2026-12-08)
+Full list of errors and fixes: `lingo/ideas/longform_haiti/qc/lessons_haiti.md`. Key rules:
+- **Carousel timeline for several events or photos (owner):** whenever a sequence has several dated events or several photos,
+  use the timeline card (`type: "tl"`, vertical climbing; build a horizontal variant when the layout suits it) instead of
+  separate plates: the camera moves to each item, then pushes into its key detail.
+- Kokoro TTS: run with `C:\Users\anass\Desktop\kokoro\venv\Scripts\python.exe longform_tts.py <key> --voice am_fenrir --speed 1.2`.
+- After adding a card type, diff `out/<key>_credits.txt` (new `tl`/`bg` images must stay credited).
+- Full-screen cards: the outgoing card stays opaque until the incoming one is fully in (no map ghost).
+- Mid-rolls: automatic slots off; manual slots right after chapter questions (Studio time format m:ss:ff).
+- Preview for Remote Control: 480p (under 30 MB).
