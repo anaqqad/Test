@@ -64,8 +64,31 @@ for line in ep:
     f = os.path.join(out, line["id"] + ".wav")
     if (only and line["id"] not in only) or (os.path.exists(f) and not a.force and not only):
         continue
-    chunks = [aud.numpy() if hasattr(aud, "numpy") else np.asarray(aud) for _, _, aud in pipe(fix(line["say"]), voice=voice, speed=a.speed)]
-    wav = np.concatenate(chunks).astype(np.float32)
+    # [fr:name] in a line = a real recording (incoming/longform_<key>/words/<name>.wav, e.g. a Lingua Libre native speaker)
+    # played inside the narration instead of Kokoro reading a foreign word.
+    parts = re.split(r"\[(\w+):([^\]]+)\]", line["say"])
+    seq = []
+    for j, part in enumerate(parts):
+        if j % 3 == 0:
+            if re.search(r"\w", part):
+                seq.append(("tts", np.concatenate([aud.numpy() if hasattr(aud, "numpy") else np.asarray(aud) for _, _, aud in pipe(fix(part.strip()), voice=voice, speed=a.speed)]).astype(np.float32)))
+        elif j % 3 == 2:
+            src = os.path.join(HERE, "incoming", "longform_" + a.key, "words", part + ".wav")
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-ar", "24000", "-af",
+                                  "highpass=f=70,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                                  "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            seq.append(("rec", np.frombuffer(raw, dtype=np.float32).copy()))
+    tts = [x for k, x in seq if k == "tts"]
+    ref = np.sqrt(np.mean(np.concatenate(tts) ** 2)) if tts else 0.08
+    gap = np.zeros(int(0.22 * 24000), np.float32)
+    out_parts = []
+    for k, x in seq:
+        if k == "rec":
+            x = x * (ref / max(np.sqrt(np.mean(x ** 2)), 1e-6)); x = np.clip(x, -0.98, 0.98)
+            out_parts += [gap, x, gap]
+        else:
+            out_parts.append(x)
+    wav = np.concatenate(out_parts).astype(np.float32)
     tmp = f + ".f32"; wav.tofile(tmp)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", "24000", "-ac", "1", "-i", tmp, "-af",
                     "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",

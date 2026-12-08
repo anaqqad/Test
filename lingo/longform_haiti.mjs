@@ -90,7 +90,7 @@ for (const B of EP.beats) {
   if (!B.hear) {
     const ty = c.type || (B.card ? "text" : ""), d0 = d;
     if (["dochand", "doc3d"].includes(ty)) d = Math.max(d, Math.min(d, 4.6) + 2.0, Math.min(d + 2.0, 7.2));
-    else if (["plate", "photo", "docflat"].includes(ty)) d += 2.0;
+    else if (["plate", "photo", "docflat"].includes(ty)) d += B.card.text ? 0.6 : 2.0;
     else if (ty === "end") d += 4.0;
     row.d = d; row.hold = ty === "end" ? 0 : d - d0;
   }
@@ -199,7 +199,7 @@ const CARDS = T.filter((r) => r.card || r.hear).map((r, i) => {
     extra = { hw: (x1 - x0) * 100, hx: (x0 + x1) / 2, hy: (y0 + y1) / 2, pw, ph, full: c.type === "doc3d" };
   }
   else if (c.type === "pin") { cls = "pin"; html = `<div class="pimg" style="background-image:url('${IMG(c.img)}')"></div><div class="pcap">${esc(c.cap)}</div>`; extra = { p: P(c.at), rot: c.rot ?? -3 }; }
-  else if (c.type === "plate") { cls = "plate"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap">${esc(c.cap)}</div>`; extra = { full: true }; }
+  else if (c.type === "plate") { cls = "plate"; html = `<div class="pl" id="${id}i" style="background-image:url('${IMG(c.img)}');background-position:${c.pos || "50% 50%"}"></div><div class="plcap${c.text ? " sm" : ""}">${esc(c.cap)}</div>${c.text ? `<div class="pltx"><div class="tx">${hl(c.text)}</div></div>` : ""}`; extra = { full: true }; }
   else if (c.type === "dochand" && fs.existsSync(path.join(CACHE, "hand", r.id, "f_0001.jpg"))) {
     // owner-approved hand-held-document skill (HandHeldDocSynth), pre-rendered by handdoc/render.mjs as a frame sequence
     const hd = path.join(CACHE, "hand", r.id); cls = "docz";
@@ -240,16 +240,16 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:800 30px Inter;letter-spacing:.1em;color:#2b2118;text-shadow:0 0 6px #fff,0 0 3px #fff,0 0 12px rgba(255,255,255,.8)}
 .lab.s{font:italic 700 34px Fraunces;letter-spacing:0}
 .ic{position:absolute;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.card,.hear{position:absolute;left:48px;bottom:48px;width:max-content;max-width:900px;background:rgba(19,21,38,.97);border:1px solid rgba(255,255,255,.09);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1;transform-origin:0 100%}
-.tx{font:700 48px/1.2 Fraunces;max-width:830px}.hl{color:#ff5b4f;font-weight:800;white-space:nowrap}
-.num .big{font:900 170px/1 Fraunces;color:#ff5b4f}.cap{font:800 34px/1.3 Inter;letter-spacing:.06em;color:#d9d2c4;margin-top:14px;text-transform:uppercase}
+.card,.hear{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border:1px solid rgba(255,255,255,.09);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1;transform-origin:0 100%}
+.tx{font:700 48px/1.2 Fraunces;white-space:nowrap}.hl{color:#ff5b4f;font-weight:800;white-space:nowrap}
+.num .big{font:900 170px/1 Fraunces;color:#ff5b4f}.cap{font:800 34px/1.3 Inter;letter-spacing:.06em;color:#d9d2c4;margin-top:14px;text-transform:uppercase;white-space:nowrap}
 .kick{font:800 24px Inter;letter-spacing:.14em;color:#f2b84b;margin-bottom:14px}
 .qt{font:italic 700 62px/1.2 Fraunces}.dt{font:900 66px/1.1 Fraunces;margin-bottom:16px}
 .doc{background:#fbf5e4;border:3px solid #cbb98f}
 .gw{display:grid;grid-template-columns:repeat(10,1fr);gap:6px 10px;justify-items:center}.gi{display:block;position:relative}.gb{position:absolute;left:0;top:0}
 .bars{display:flex;align-items:flex-end;justify-content:space-between;height:430px;padding-top:10px}.bc{display:flex;flex-direction:column;align-items:center;width:104px}
 .bb{width:78px;background:#2f6fd0;border-radius:6px 6px 0 0;transform-origin:bottom}.bv{font:900 34px Fraunces;color:#ff5b4f;margin-bottom:8px}.bl{font:800 30px Inter;margin-top:10px;color:#d9d2c4}.chart{width:860px}
-.vs{width:900px}.vsr{display:flex;align-items:center;justify-content:space-around;text-align:center}.vy{font:800 40px Inter;color:#d9d2c4}.vn{font:900 84px/1.1 Fraunces;color:#ff5b4f}.va{font:900 90px Fraunces;color:#f3ede1}
+.vs{width:max-content}.vsr{display:flex;align-items:center;gap:60px;text-align:center}.vy{font:800 40px Inter;color:#d9d2c4}.vn{font:900 84px/1.1 Fraunces;color:#ff5b4f}.va{font:900 90px Fraunces;color:#f3ede1}
 .chap,.titlec,.endc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(19,21,38,.94);border:1px solid rgba(255,255,255,.1);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;padding:56px 80px;color:#f3ede1}
 .chn{font:800 34px Inter;letter-spacing:.2em;color:#f2b84b;margin-bottom:12px}.cht{font:900 96px/1.1 Fraunces;white-space:nowrap}
 .tk{font:800 30px Inter;letter-spacing:.24em;color:#f2b84b;margin-bottom:20px}.tt{font:900 80px/1.14 Fraunces;white-space:nowrap}
@@ -296,6 +296,7 @@ const page = `<!doctype html><meta charset="utf-8">${fontCss}<style>
 .pin{position:absolute;width:620px;background:#f6f1e6;padding:12px 12px 0;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform-origin:50% 100%}.pimg{width:596px;height:400px;background-size:cover;background-position:50% 50%}
 .pcap{font:800 22px Inter;letter-spacing:.06em;color:#2b2118;padding:10px 4px 12px;text-transform:uppercase}
 .plate{position:absolute;inset:0;overflow:hidden;background:#111}.pl{position:absolute;inset:-2%;background-size:cover}.plcap{position:absolute;left:48px;bottom:48px;background:rgba(19,21,38,.92);border-radius:10px;padding:14px 26px;font:800 26px Inter;letter-spacing:.08em;color:#f3ede1;text-transform:uppercase}
+.plcap.sm{left:auto;right:48px;bottom:auto;top:40px;font-size:18px;padding:10px 18px;max-width:900px}.pltx{position:absolute;left:48px;bottom:48px;width:max-content;max-width:1640px;background:rgba(19,21,38,.97);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:24px 32px;color:#f3ede1}
 .hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a3350 0%,#151a2c 70%,#0b0e18 100%)}.hstage{position:absolute;left:50%;top:54%}
 .hstage .paper{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}.hand{position:absolute;width:300px}.hand.r{transform:scaleX(-1)}
 .thumb{position:absolute;width:120px}.thumb.r{transform:scaleX(-1)}
@@ -447,6 +448,12 @@ for (const f of [...new Set(Object.values(EP.music.acts))]) cred.push(`Music: "$
 { const im = JSON.parse(fs.readFileSync(path.join(imgDir, "meta.json"))); const used = new Set(EP.beats.map((b) => b.card?.img).filter(Boolean));
   cred.push("Maps, documents, portraits and photos (all via Wikimedia Commons):");
   for (const [f, m] of Object.entries(im)) if (used.has(f)) cred.push(`${m.what}: ${m.artist}, ${m.license}, ${page_(m.file.replace(/^File:/, ""))}`); }
+{ const wm = path.join(INC, "words", "meta.json"); // native-speaker words played inside the narration
+  if (fs.existsSync(wm)) { const W = JSON.parse(fs.readFileSync(wm)); const said = EP.beats.map((b) => b.say || "").join(" ");
+    const used = Object.entries(W).filter(([k]) => said.includes(":" + k + "]"));
+    if (used.length) { cred.push("French words in the narration, read by native speakers (Lingua Libre, via Wikimedia Commons):");
+      for (const [k, m] of used) { const spk = m.artist.split(/\r?\n/)[0].replace(/^Speaker:\s*/, ""); const word = m.file.slice(`File:LL-Q150 (fra)-${spk}-`.length).replace(/\.wav$/, "");
+        cred.push(`"${word}" by ${spk}, ${m.license}, ${page_(m.file.replace(/^File:/, ""))}`); } } } }
 cred.push(...(EP.creditsExtra || []));
 fs.writeFileSync(path.join(OUT, `longform_${key}_credits.txt`), cred.join("\n") + "\n");
 
