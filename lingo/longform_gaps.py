@@ -62,7 +62,8 @@ for r in T:
     if r.get("vo"):
         a, b = edges(r["vo"])
         spans.append((r["voT"] + a, r["voT"] + b, r["id"]))
-        for s, d in speech_holes(r["vo"]):
+        # owner 2026-12-08: lines with [p:x] pauses wait on purpose after a native-speaker word (up to ~1.4 s)
+        for s, d in speech_holes(r["vo"], min_hole=1.45 if "[p:" in (r.get("say") or "") else 1.0):
             issues.append((r["voT"] + s, "HOLE", f"{d:.1f} s silence inside narration line {r['id']}"))
     if r.get("clipT") is not None:
         spans.append((r["clipT"], r["clipT"] + r["clipD"], r["id"]))

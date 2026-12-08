@@ -148,3 +148,8 @@ live-action-match-cuts, typography-follows-the-voice, five-second-rule). QA adds
   frame-accurate pacing reviewer (`.claude/agents/longform-pacing-reviewer.md`; from a parent folder, run it as a
   general-purpose Sonnet agent that reads that file).
 - Check every image caption against its Commons page (a "griot" photo was the dish; a "market" was the Iron Market).
+- **Word pairs (owner, Haiti v7):** narration "In French, X is: [fr:word] [p:0.6] In Creole: Y." plus `readHold: 1.2`;
+  versus cards take `bAt: "<cue>"` so the Kreyòl side appears only when it is said. `longform_tts.py` reads `[p:secs]` as a pause.
+- **Dated sequences → upward timeline:** card `{ type: "tl" }` with `tl: [{ at, year, label, img, focus: [x%, y%, scale] }]`
+  on consecutive beats. One climbing spine; the camera moves up to each event, then pushes into `focus`.
+- No small grey source line under the archive tag boxes; credits go in the description and the pinned comment.

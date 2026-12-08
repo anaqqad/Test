@@ -72,6 +72,8 @@ for line in ep:
         if j % 3 == 0:
             if re.search(r"\w", part):
                 seq.append(("tts", np.concatenate([aud.numpy() if hasattr(aud, "numpy") else np.asarray(aud) for _, _, aud in pipe(fix(part.strip()), voice=voice, speed=a.speed)]).astype(np.float32)))
+        elif j % 3 == 2 and parts[j - 1] == "p":  # [p:0.6] = a pause (owner 2026-12-08: wait after each word so viewers can follow)
+            seq.append(("sil", np.zeros(int(float(part) * 24000), np.float32)))
         elif j % 3 == 2:
             src = os.path.join(HERE, "incoming", "longform_" + a.key, "words", part + ".wav")
             raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-ar", "24000", "-af",
