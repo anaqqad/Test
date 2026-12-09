@@ -1,0 +1,93 @@
+{
+ "Wyandot": {
+  "sig": "revived2|Wyandot",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Richard speaking Waⁿdat.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Richard_speaking_Wa%E2%81%BFdat.webm"
+   }
+  ]
+ },
+ "Tlingit": {
+  "sig": "revived2|Tlingit",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Lgeik%27i_and_Naakil.aan_speaking_Ling%C3%ADt.webm"
+   }
+  ]
+ },
+ "Ainu": {
+  "sig": "revived2|Ainu",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Teruyo speaking Ainu.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Teruyo_speaking_Ainu.webm"
+   }
+  ]
+ },
+ "Breton": {
+  "sig": "revived2|Breton",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Iain William speaking Breton.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Iain_William_speaking_Breton.webm"
+   }
+  ]
+ },
+ "Basque": {
+  "sig": "revived2|Basque",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Txeli speaking Basque.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Txeli_speaking_Basque.webm"
+   }
+  ]
+ },
+ "Northern Sami": {
+  "sig": "revived2|Northern Sami",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Lene and Børre speaking Northern Sami.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Lene_and_B%C3%B8rre_speaking_Northern_Sami.webm"
+   }
+  ]
+ },
+ "Scottish Gaelic": {
+  "sig": "revived2|Scottish Gaelic",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Iain speaking Scottish Gaelic.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Iain_speaking_Scottish_Gaelic.webm"
+   }
+  ]
+ }
+}

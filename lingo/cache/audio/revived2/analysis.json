@@ -1,0 +1,44 @@
+{
+ "Wyandot": {
+  "end": 22.72,
+  "f0": 150,
+  "frames": 1191,
+  "voice": "m"
+ },
+ "Tlingit": {
+  "end": 24.88,
+  "f0": 356,
+  "frames": 1516,
+  "voice": "f"
+ },
+ "Ainu": {
+  "end": 24.82,
+  "f0": 161,
+  "frames": 716,
+  "voice": "f"
+ },
+ "Breton": {
+  "end": 24.48,
+  "f0": 116,
+  "frames": 789,
+  "voice": "m"
+ },
+ "Basque": {
+  "end": 24.54,
+  "f0": 133,
+  "frames": 1774,
+  "voice": "m"
+ },
+ "Northern Sami": {
+  "end": 24.94,
+  "f0": 184,
+  "frames": 1352,
+  "voice": "f"
+ },
+ "Scottish Gaelic": {
+  "end": 24.78,
+  "f0": 154,
+  "frames": 1409,
+  "voice": "m"
+ }
+}

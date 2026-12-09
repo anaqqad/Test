@@ -1,5 +1,5 @@
 // Renders the videos: HTML/SVG frames in headless Chromium -> x264, then audio mix -> out/<video>.mp4
-//   node render.mjs <video> [--preview] [--still i,j] [--items 0-3] [--fps 30] [--workers 3]
+//   node render.mjs <video> [--preview] [--still i,j] [--items 0-3] [--fps 30] [--workers 3] [--gpu]
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
@@ -17,6 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf("--" + k); return i < 0 ? d : args[i + 1] ?? true; };
 const FPS = +opt("fps", 30), PREVIEW = args.includes("--preview");
+const GPU = args.includes("--gpu");
 const fileUrl = (p) => pathToFileURL(p).href;
 const nm = (p) => path.join(HERE, "node_modules", p);
 
@@ -72,12 +73,14 @@ b{font-weight:800;color:var(--accent)}
 `;
 
 // ---------------- page templates ----------------
-function storyPage(video, item, idx, dur, audio) {
+function storyPage(video, item, idx, dur, audio, nr) {
   const accent = video.accent || "#d1495b";
-  const n = item.cards.length, step = n > 1 ? Math.min(video.fullClip ? 7.5 : 5.0, (dur - 1.1 - 2.2) / (n - 1)) : 0; // fullClip: spread the cards over the longer clip
-  const times = item.cards.map((_, i) => 1.1 + i * step);
-  if (video.reveal && n > 1) times[n - 1] = Math.max(times[n - 1], +(dur - 6.5).toFixed(2)); // reveal videos: the translation card waits until the clip has finished
-  const caps = item.noCaptions ? [] : audio?.captions || [];
+  const { P, Q } = narrPad(nr), cdur = +(dur - P - Q).toFixed(2); // cdur = the recording part; narration before (P) and after (Q)
+  const n = item.cards.length, step = n > 1 ? Math.min(video.fullClip ? 7.5 : 5.0, (cdur - 1.1 - 2.2) / (n - 1)) : 0; // fullClip: spread the cards over the longer clip
+  const times = item.cards.map((_, i) => +(P + 1.1 + i * step - (nr && i === 0 ? 1.1 : 0)).toFixed(2)); // narrated: card 1 is already up when the clip starts
+  if (video.reveal && n > 1) times[n - 1] = Math.max(times[n - 1], +(P + cdur - 6.5).toFixed(2)); // reveal videos: the translation card waits until the clip has finished
+  const caps = (item.noCaptions ? [] : audio?.captions || []).map((c) => ({ ...c, t: c.t + P }));
+  const NARR = nr ? [[0.25, P - 0.2, nr.preText], [P + cdur + 0.15, dur - 0.3, nr.postText]] : [];
   const listen = caps.length ? "" : `<div id="listen" class="abs pill"><span class="eq"><i></i><i></i><i></i><i></i></span>Listen</div>`;
   return `<!doctype html><html><head><meta charset="utf-8">${FONT_CSS}${item.script ? SCRIPT_CSS : ""}<style>${BASE_CSS}
   :root{--accent:${accent}}
@@ -108,6 +111,7 @@ function storyPage(video, item, idx, dur, audio) {
   .eq{display:flex;gap:4px;align-items:flex-end;height:26px}.eq i{display:block;width:6px;background:${accent};border-radius:3px;height:10px}
   #cap{left:1135px;font-size:40px;padding:14px 34px;opacity:0}
   #cap .w{font-weight:800}
+  #nar{left:1135px;bottom:96px;transform:translateX(-50%);max-width:1100px;white-space:normal;text-align:center;background:rgba(255,255,255,.95);color:#1d1d22;font-weight:700;font-size:34px;line-height:1.3;padding:14px 30px;border-radius:22px;border-bottom:6px solid var(--accent);box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0}
   #fade{left:0;top:0;width:1920px;height:1080px;background:#000;pointer-events:none}
   #likerow{display:flex;align-items:center;gap:30px}
   #like{background:#ffe14d;border:5px solid #1b1b1b;border-radius:18px;padding:10px 30px 14px;font-weight:800;font-size:46px;line-height:1.1;color:#1b1b1b;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform-origin:20% 50%}
@@ -126,14 +130,15 @@ function storyPage(video, item, idx, dur, audio) {
   ${listen}
   ${item.place ? `<div id="place" class="abs">📍 ${esc(item.place)}</div>` : ""}
   <div id="cap" class="abs pill"><span>🔊</span><span class="w"></span></div>
+  ${nr ? `<div id="nar" class="abs"></div>` : ""}
   ${video.pitchLine && audio?.pitch ? `<div id="pitch" class="abs"><small>🎵 PITCH OF THE VOICE (THE TONES)</small><svg viewBox="0 0 1180 230"><text x="1160" y="70" text-anchor="end" fill="#8b93a7" font-size="20" font-weight="700">HIGH</text><text x="1160" y="205" text-anchor="end" fill="#8b93a7" font-size="20" font-weight="700">LOW</text><path id="pl" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle id="pd" r="11" fill="#fff"/></svg></div>` : ""}
   <div id="bar" class="abs">${flagHtml(item.flag, 66)}<h1>${esc(item.name)}</h1></div>
   <div id="brand" class="abs">${logoSvg(62, true)}${video.part ? `<small>${esc(video.part)}</small>` : ""}</div>
   <div id="count" class="abs"><div class="n">${esc(item.speakers)}</div><div class="l">${video.counterLabel}</div></div>
   <div id="fade" class="abs"></div>
   <script>
-  const D=${dur}, T=${JSON.stringify(times)}, CAPS=${JSON.stringify(caps)};
-  const PITCH=${JSON.stringify(video.pitchLine && audio?.pitch ? audio.pitch : null)}, AOFF=0.25, WIN=4.0;
+  const D=${dur}, T=${JSON.stringify(times)}, CAPS=${JSON.stringify(caps)}, NARR=${JSON.stringify(NARR)}, CP=${P}, CE=${+(P + cdur).toFixed(2)};
+  const PITCH=${JSON.stringify(video.pitchLine && audio?.pitch ? audio.pitch : null)}, AOFF=0.25+CP, WIN=4.0;
   const $=(s)=>document.querySelector(s), cards=[...document.querySelectorAll('.card')], eq=[...document.querySelectorAll('.eq i')];
   const ease=(x)=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3), back=(x)=>{x=Math.min(1,Math.max(0,x));const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
   window.setT=(t)=>{
@@ -144,7 +149,8 @@ function storyPage(video, item, idx, dur, audio) {
     const sc=$('#script'); if(sc){const k=(t-0.4)/0.45; sc.style.opacity=Math.min(1,Math.max(0,k*2)); sc.style.transform='scale('+(0.85+0.15*back(k))+')';}
     const lk=$('#like'); if(lk){const k=(t-0.5)/0.45; lk.style.opacity=Math.min(1,Math.max(0,k*2)); lk.style.transform='rotate(-2deg) scale('+(0.6+0.4*back(k))+')';
       const v=$('#verdict'); if(v){const q=(t-T[0]-1.6)/0.3; v.style.opacity=Math.min(1,Math.max(0,q*3)); v.style.transform='rotate(-8deg) scale('+(q<0?2.2:Math.max(1,2.2-1.2*ease(q)))+')';}}
-    const l=$('#listen'); if(l){l.style.opacity=ease((t-0.8)/0.4);}
+    const l=$('#listen'); if(l){l.style.opacity=NARR.length?Math.min(ease((t-CP-0.1)/0.4),1-ease((t-CE+0.3)/0.3)):ease((t-0.8)/0.4);}
+    const nv=$('#nar'); if(nv){const s=NARR.find(s=>t>=s[0]&&t<=s[1]); if(s){nv.textContent=s[2]; nv.style.opacity=Math.min(ease((t-s[0])/0.3),1-ease((t-s[1]+0.25)/0.25)); nv.style.transform='translateX(-50%) translateY('+(1-ease((t-s[0])/0.35))*20+'px)';} else nv.style.opacity=0;}
     eq.forEach((e,i)=>e.style.height=(8+Math.abs(Math.sin(t*(5+i*1.7)+i))*18)+'px');
     const cap=CAPS.find(c=>t>=c.t-0.15&&t<=c.t+Math.max(c.d,0.9)+0.35); const ce=$('#cap');
     if(cap){ce.style.opacity=1; ce.querySelector('.w').textContent=cap.text;} else ce.style.opacity=0;
@@ -277,7 +283,16 @@ export function logoSvg(h = 120, dark = false) {
 // ---------------- rendering ----------------
 // Segment length: the usual reading time, but cut short when the recording ends early, so the
 // screen never sits on silence ("switch as soon as the voice stops").
-export function segDuration(video, item, an) {
+// narrated story videos (monetisation audit 2026-12-07): a narrator line before (pre) and after (post) each recording.
+// nr = { pre: secs, post: secs, preText, postText } from cache/audio/<key>/narr/narr.json (tools/story_tts.py)
+export const narrPad = (nr) => (nr ? { P: +(nr.pre + 0.7).toFixed(2), Q: +(nr.post + 0.9).toFixed(2) } : { P: 0, Q: 0 });
+
+export function segDuration(video, item, an, nr) {
+  const { P, Q } = narrPad(nr);
+  return +(P + segDurationClip(video, item, an) + Q).toFixed(2);
+}
+
+function segDurationClip(video, item, an) {
   const full = video.layout === "ranking" ? 11.0 : +(1.4 + 5.0 * item.cards.length + 1.2).toFixed(2);
   if (video.reveal) return +Math.max(full, (an && an.end ? an.end : 0) + 7.0).toFixed(2); // reveal: listen first, then 6.5 s to read the translation
   if (video.fullClip && an && an.end) return +Math.max(full, an.end + 0.8).toFixed(2); // fullClip: play the whole 20-25 s recording (owner, 2026-11-22)
@@ -303,7 +318,10 @@ export async function renderClip(browser, html, dur, outFile, stills) {
     return;
   }
   const n = Math.round(dur * FPS);
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-c:v", "libx264", "-preset", PREVIEW ? "veryfast" : "medium", "-crf", PREVIEW ? "26" : "17", "-pix_fmt", "yuv420p", "-r", String(FPS), outFile], { stdio: ["pipe", "inherit", "inherit"] });
+  const encoder = GPU
+    ? ["-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", PREVIEW ? "26" : "17", "-b:v", "0"]
+    : ["-c:v", "libx264", "-preset", PREVIEW ? "veryfast" : "medium", "-crf", PREVIEW ? "26" : "17"];
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", ...encoder, "-pix_fmt", "yuv420p", "-r", String(FPS), outFile], { stdio: ["pipe", "inherit", "inherit"] });
   for (let f = 0; f < n; f++) {
     await page.evaluate((t) => window.setT(t), f / FPS);
     const buf = await page.screenshot({ type: "jpeg", quality: PREVIEW ? 80 : 95 });
@@ -331,19 +349,29 @@ async function main() {
   const itemsArg = opt("items", null);
   let sel = video.items.map((_, i) => i);
   if (itemsArg) { const [a, b] = String(itemsArg).split("-").map(Number); sel = sel.filter((i) => i >= a && i <= (b ?? a)); }
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium", args: ["--font-render-hinting=none", "--disable-lcd-text"] });
-  const dir = path.join(CACHE, "clips", vkey);
+  const chromiumArgs = ["--font-render-hinting=none", "--disable-lcd-text"];
+  if (GPU) chromiumArgs.push("--enable-gpu", "--use-gl=angle");
+  const launchBrowser = () => chromium.launch({
+    executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium",
+    args: chromiumArgs,
+  });
+  const dir = path.join(CACHE, "clips", GPU ? vkey + "-gpu" : vkey);
   fs.mkdirSync(dir, { recursive: true });
   const jobs = [];
-  const INTRO = video.introDur || 3.2, OUTRO = 4.0; // introNote: optional line under the title (e.g. "The answer is at the end!")
+  const narrPath = path.join(CACHE, "audio", vkey, "narr", "narr.json");
+  const NR = video.narrated && fs.existsSync(narrPath) ? JSON.parse(fs.readFileSync(narrPath)) : null;
+  if (video.narrated && !NR) throw new Error(`${vkey} is narrated but ${narrPath} is missing: run tools/story_tts.py ${vkey}`);
+  const nrOf = (name) => NR && NR.items[name];
+  const INTRO = Math.max(video.introDur || 3.2, NR?.intro ? NR.intro.dur + 1.0 : 0), OUTRO = Math.max(4.0, NR?.outro ? NR.outro.dur + 1.2 : 0); // introNote: optional line under the title (e.g. "The answer is at the end!")
   if (!itemsArg) {
     jobs.push({ name: "intro", dur: INTRO, html: titlePage(video, INTRO) });
   }
   for (const i of sel) {
-    const item = video.items[i], an = analysis[item.name], dur = segDuration(video, item, an);
+    const item = video.items[i], an = analysis[item.name], nr = nrOf(item.name), dur = segDuration(video, item, an, nr);
+    if (video.narrated && !nr) throw new Error(`${item.name}: no narration in narr.json`);
     const audio = manifest[item.name] && { ...manifest[item.name], voice: an && ["m", "f"].includes(an.voice) ? an.voice : null };
     if (!audio && !stills) { console.log(`  skipping ${item.name}: no recording`); continue; }
-    const html = video.layout === "ranking" ? rankingPage(video, video.items, i, dur, audio) : storyPage(video, item, i, dur, audio);
+    const html = video.layout === "ranking" ? rankingPage(video, video.items, i, dur, audio) : storyPage(video, item, i, dur, audio, nr);
     jobs.push({ name: String(i).padStart(2, "0"), dur, html, i });
   }
   if (!itemsArg) jobs.push({ name: "outro", dur: OUTRO, html: titlePage(video, OUTRO, true) });
@@ -355,30 +383,42 @@ async function main() {
 
   if (stills) {
     const ts = String(stills).split(",").map(Number);
-    for (const j of jobs) await renderClip(browser, j.html, j.dur, path.join(OUT, `${vkey}_${j.name}.mp4`), ts);
-    await browser.close();
+    const browser = await launchBrowser();
+    try {
+      for (const j of jobs) await renderClip(browser, j.html, j.dur, path.join(OUT, `${vkey}_${j.name}.mp4`), ts);
+    } finally {
+      await browser.close();
+    }
     console.log("stills ->", OUT);
     return;
   }
   const workers = +opt("workers", 3);
+  if (!Number.isInteger(workers) || workers < 1) throw new Error("--workers must be a positive integer");
+  const browsers = [];
   let next = 0;
   const t0 = Date.now();
-  await Promise.all(Array.from({ length: workers }, async () => {
-    while (next < jobs.length) {
-      const j = jobs[next++];
-      j.file = path.join(dir, `${j.name}.mp4`);
-      const sig = path.join(dir, `${j.name}.sig`);
-      // the key also covers the modification time of every local file the page loads: a regenerated Wojak under the same
-      // name changed nothing in the HTML, so the old clip was reused (Chinese dialects video, 2026-11-23)
-      const files = [...new Set(j.html.match(/file:\/\/[^"')\s]+/g) || [])].map((u) => { try { return fs.statSync(fileURLToPath(u)).mtimeMs; } catch { return 0; } }).join(",");
-      const hash = String(j.html.length) + ":" + [...j.html].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381) + ":" + FPS + PREVIEW + ":" + [...files].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
-      if (fs.existsSync(j.file) && fs.existsSync(sig) && fs.readFileSync(sig, "utf8") === hash) continue;
-      await renderClip(browser, j.html, j.dur, j.file);
-      fs.writeFileSync(sig, hash);
-      console.log(`  clip ${j.name} (${j.dur}s) done, ${((Date.now() - t0) / 1000).toFixed(0)}s elapsed`);
-    }
-  }));
-  await browser.close();
+  try {
+    browsers.push(await launchBrowser());
+    if (GPU && workers > 1 && jobs.length > 1) browsers.push(await launchBrowser());
+    await Promise.all(Array.from({ length: workers }, async (_, worker) => {
+      const browser = browsers[worker % browsers.length];
+      while (next < jobs.length) {
+        const j = jobs[next++];
+        j.file = path.join(dir, `${j.name}.mp4`);
+        const sig = path.join(dir, `${j.name}.sig`);
+        // the key also covers the modification time of every local file the page loads: a regenerated Wojak under the same
+        // name changed nothing in the HTML, so the old clip was reused (Chinese dialects video, 2026-11-23)
+        const files = [...new Set(j.html.match(/file:\/\/[^"')\s]+/g) || [])].map((u) => { try { return fs.statSync(fileURLToPath(u)).mtimeMs; } catch { return 0; } }).join(",");
+        const hash = String(j.html.length) + ":" + [...j.html].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381) + ":" + FPS + PREVIEW + ":" + [...files].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
+        if (fs.existsSync(j.file) && fs.existsSync(sig) && fs.readFileSync(sig, "utf8") === hash) continue;
+        await renderClip(browser, j.html, j.dur, j.file);
+        fs.writeFileSync(sig, hash);
+        console.log(`  clip ${j.name} (${j.dur}s) done, ${((Date.now() - t0) / 1000).toFixed(0)}s elapsed`);
+      }
+    }));
+  } finally {
+    await Promise.all(browsers.map((browser) => browser.close()));
+  }
 
   // ---- assemble video
   const list = path.join(dir, "list.txt");
@@ -396,14 +436,24 @@ async function main() {
   inputs.push("-f", "lavfi", "-t", total.toFixed(3), "-i", "anullsrc=r=48000:cl=stereo");
   mixes.push("[0]");
   let nIn = 1;
+  const addNarr = (file, at) => { // narrator line (tools/story_tts.py) at <at> seconds
+    inputs.push("-i", file);
+    const n = nIn++, ms = Math.round(at * 1000);
+    filters.push(`[${n}]aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[a${n}]`);
+    mixes.push(`[a${n}]`);
+  };
   jobs.forEach((j, k) => {
+    if (NR && j.name === "intro" && NR.intro) addNarr(NR.intro.file, offsets[k] + 0.5);
+    if (NR && j.name === "outro" && NR.outro) addNarr(NR.outro.file, offsets[k] + 0.4);
     if (j.i === undefined || !manifest[video.items[j.i].name]) return;
     const wav = path.join(CACHE, "audio", vkey, video.items[j.i].name.replace(/[^\p{L}\p{N}_]+/gu, "_").replace(/^_+|_+$/g, "").toLowerCase() + ".wav");
     if (!fs.existsSync(wav)) return;
+    const nr = nrOf(video.items[j.i].name), { P, Q } = narrPad(nr), cdur = j.dur - P - Q;
     inputs.push("-i", wav);
-    const n = nIn++, ms = Math.round((offsets[k] + 0.25) * 1000);
-    filters.push(`[${n}]atrim=0:${(j.dur - 0.4).toFixed(3)},afade=t=out:st=${(j.dur - 1.0).toFixed(3)}:d=0.6,adelay=${ms}|${ms}[a${n}]`);
+    const n = nIn++, ms = Math.round((offsets[k] + P + 0.25) * 1000);
+    filters.push(`[${n}]atrim=0:${(cdur - 0.4).toFixed(3)},afade=t=out:st=${(cdur - 1.0).toFixed(3)}:d=0.6,adelay=${ms}|${ms}[a${n}]`);
     mixes.push(`[a${n}]`);
+    if (nr) { addNarr(nr.preFile, offsets[k] + 0.25); addNarr(nr.postFile, offsets[k] + P + cdur + 0.15); }
   });
   filters.push(`${mixes.join("")}amix=inputs=${mixes.length}:normalize=0,alimiter=limit=0.95[out]`);
   const mixed = path.join(dir, "audio.wav");

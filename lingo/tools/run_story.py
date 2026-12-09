@@ -166,8 +166,8 @@ def s_fetch(S, n):
         time.sleep(3)
     for it in S["items"]:
         m = meta[it["src_key"]]
-        if m.get("dur") and it["start"] + S["clip_len"] > float(m["dur"]) + 0.5:
-            stop(n, f"{it['name']}: start {it['start']} + {S['clip_len']} s is past the end ({m['dur']} s)")
+        if m.get("dur") and it["start"] + it.get("clip_len", S["clip_len"]) > float(m["dur"]) + 0.5:
+            stop(n, f"{it['name']}: start {it['start']} + {it.get('clip_len', S['clip_len'])} s is past the end ({m['dur']} s)")
     # one frame per speaker, to confirm gender/person by eye (pitch alone fails between ~160 and 210 Hz)
     frames = []
     for it in S["items"]:
@@ -187,7 +187,7 @@ def s_langid(S, n):
     m = WhisperModel("small", device="cpu", compute_type="int8")
     rep, bad = [], []
     for it in S["items"]:
-        a = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(it["start"]), "-t", str(S["clip_len"]), "-i", os.path.join(S["src_dir"], it["src_key"] + ".webm"),
+        a = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(it["start"]), "-t", str(it.get("clip_len", S["clip_len"])), "-i", os.path.join(S["src_dir"], it["src_key"] + ".webm"),
                             "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
         x = np.frombuffer(a, np.float32)
         w = len(x) // 3
@@ -200,7 +200,7 @@ def s_langid(S, n):
             if info.language == "en" and info.language_probability > 0.6 and not it.get("allow_en"):
                 bad.append(f"{it['name']} part {i + 1} sounds English ({txt.strip()})")
             rep.append(f"  {it['name']:16s} {i + 1}/3 {info.language} {info.language_probability:.2f} | {txt}")
-        sil = [s_ for s_ in ff_silences(os.path.join(S["src_dir"], it["src_key"] + ".webm").replace("\\", "/"), -40, 2.0) if s_[1] > it["start"] and s_[0] < it["start"] + S["clip_len"]]
+        sil = [s_ for s_ in ff_silences(os.path.join(S["src_dir"], it["src_key"] + ".webm").replace("\\", "/"), -40, 2.0) if s_[1] > it["start"] and s_[0] < it["start"] + it.get("clip_len", S["clip_len"])]
         if sil:
             bad.append(f"{it['name']}: silence of 2+ s inside the clip at {[round(a_, 1) for a_, _ in sil]}")
     for r in rep:
@@ -217,6 +217,7 @@ def s_audio(S, n):
     LEN = S["clip_len"]
     manifest, lines = {}, [f"Audio credits ({S['title']}, {S['part']})", ""]
     for it in S["items"]:
+        LEN = it.get("clip_len", S["clip_len"])  # per-item clip length (a speaker with long pauses)
         dst = os.path.join(out, fa.slug(it["name"]) + ".wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(it["start"]), "-t", str(LEN + 1), "-i", os.path.join(S["src_dir"], it["src_key"] + ".webm"), "-vn", "-af",
                         f"aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-17:TP=-2,apad,atrim=0:{LEN},afade=t=in:d=0.15,afade=t=out:st={LEN - 0.6}:d=0.6",
@@ -271,7 +272,9 @@ def entry_obj(S):
                       "photo": it["photo_key"], "place": it["place"], "photoPos": it.get("photoPos", "50% 50%"), "cards": it["cards"],
                       "audio": {"file": f"cache/audio/{S['key']}/{fa.slug(it['name'])}.wav", "start": 0, "voice": it["voice"]}})
     return {"title": S["title"], "part": S["part"], "layout": "story", "fullClip": True, "counterLabel": S.get("counterLabel", "speakers"),
-            "accent": S.get("accent", "#0077b6"), "items": items}
+            "accent": S.get("accent", "#0077b6"), "items": items,
+            # narrated (spec items have "narr"): run tools/story_tts.py <key> before step 9 (render.mjs needs narr.json)
+            **({"narrated": True} if any(it.get("narr") for it in S["items"]) else {})}
 
 
 def s_entry(S, n):
@@ -316,7 +319,7 @@ def s_voices(S, n):
         log(f"  {it['name']:16s} f0 {x['f0']:4d} Hz  speech ends {x['end']:5.1f}s  spec voice {it['voice']}{tag}")
         if tag == "  MISMATCH":
             bad.append(f"{it['name']} pitch {x['f0']} Hz vs voice '{it['voice']}'")
-        if x["end"] < S["clip_len"] - 4:
+        if x["end"] < it.get("clip_len", S["clip_len"]) - 4:
             bad.append(f"{it['name']} speech stops at {x['end']} s")
     if bad:
         stop(n, "; ".join(bad) + f". Look at out/{S['key']}_speakers.jpg; fix voice/start in the spec, --from 4")
@@ -469,6 +472,7 @@ def s_thumb(S, n):
 
 
 def s_meta(S, n):
+    SYN = "Yes (AI narration voice; every language you hear is a real recording)" if any(it.get("narr") for it in S["items"]) else "No (all real recordings)"
     k, M = S["key"], S["meta"]
     tl = json.load(open(f"out/{k}_timeline.json", encoding="utf8"))
     sp = {it["name"]: it.get("chapter_speakers", it["speakers"]) for it in S["items"]}
@@ -488,7 +492,7 @@ def s_meta(S, n):
     if "<" in desc or ">" in desc or len(desc) > 5000 or len(title) > 100 or len(tags) > 500:
         stop(n, f"metadata limits: title {len(title)}/100, description {len(desc)}/5000, tags {len(tags)}/500, no < or >")
     md = (f"# YouTube metadata: {title}\n\n## Title\n{title}\n\n## Description\n{desc}\n\n## Tags\n{tags}\n\n## Settings\n- Category: Education\n- Made for kids: No\n"
-          f"- Altered or synthetic content: No (all real recordings)\n- Ad suitability: None of the above\n- Monetisation: On\n"
+          f"- Altered or synthetic content: {SYN}\n- Ad suitability: None of the above\n- Monetisation: On\n"
           f"- Thumbnail: lingo/videos/{S['file_stem']}_thumb.png\n" + (f"- Playlist: {M['playlist']}\n" if M.get("playlist") else "") +
           "- End screen: 1 video, 1 subscribe\n- Upload: Private first; Public only with the owner's OK\n")
     os.makedirs("meta", exist_ok=True)

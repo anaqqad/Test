@@ -1,0 +1,274 @@
+{
+ "key": "revived2",
+ "series": "revived",
+ "title": "Revived Languages be like…",
+ "part": "Part 2",
+ "accent": "#2a9d8f",
+ "counterLabel": "speakers",
+ "src_dir": "cache/revived2/src",
+ "photo_credits": "cache/revived2/photo_credits.json",
+ "file_stem": "revived_languages_be_like_part2",
+ "clip_len": 25.0,
+ "narr_intro": "Some languages lost their last native speakers, yet schools, laws and communities pulled them back.",
+ "narr_outro": "Which revived language should we cover next? Tell us in the comments.",
+ "items": [
+  {
+   "name": "Wyandot",
+   "source": "WIKITONGUES- Richard speaking Waⁿdat.webm",
+   "src_key": "wendat",
+   "start": 165.3,
+   "duration_s": 287.7,
+   "start_note": "56.0 = start already used for this same file in dying1 (known good); recheck, may begin with English intro",
+   "voice": "m",
+   "flag": "us",
+   "speakers": "0 native",
+   "photo_file": "Rivière Akiawenrahk (Rivière à la truite).jpg",
+   "photo_key": "rv2_wendat",
+   "place": "Akiawenrahk river, Wendake, Quebec",
+   "photo_credit": "Eric Fortin, CC BY-SA 3.0",
+   "cards": [
+    "Wyandot lost its 'last native speaker' in 1972, but schools in Oklahoma teach it again.",
+    "In Quebec, the closely related 'Wendat' is taught again in 'Wendake' to adults and children.",
+    "This is 'Richard Zane-Smith', recorded in Kansas, where he lives and works."
+   ],
+   "wojak": "rv2_wendat",
+   "wojak_prompt": "an American man in his sixties, white hair, clean-shaven, wearing a red and brown plaid flannel shirt over a white t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Listen to Richard speak Wyandot, a language with no native speakers since 1972.",
+    "post": "That was Wyandot, now taught again in Oklahoma schools and in Quebec."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wyandot_language",
+    "https://en.wikipedia.org/wiki/Huron-Wendat_Nation",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Richard_speaking_Wa%E2%81%BFdat.webm"
+   ],
+   "clip_len": 22.8
+  },
+  {
+   "name": "Tlingit",
+   "source": "WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
+   "src_key": "tlingit",
+   "start": 120.0,
+   "duration_s": 375.6,
+   "start_note": "30 = start already used in videos.mjs for this file; two speakers, voice m taken from that entry (verify)",
+   "voice": "f",
+   "flag": "us",
+   "speakers": "~500",
+   "photo_file": "Johns Hopkins Glacier Bay Mount Orville Mount Wilbur Alaska 2014.jpg",
+   "photo_key": "rv2_tlingit",
+   "place": "Johns Hopkins Glacier, Glacier Bay, Alaska",
+   "photo_credit": "MusikAnimal, CC BY-SA 4.0",
+   "cards": [
+    "Only about '100 to 200' people speak Tlingit as a first language, and all are over sixty.",
+    "In '2014' Alaska recognised Tlingit as an 'official language' of the state.",
+    "Two speakers were filmed at a 'language conservation' conference in Hawaii."
+   ],
+   "wojak": "rv2_tlingit",
+   "wojak_prompt": "a Tlingit woman in her thirties from Alaska, light brown skin, black hair tied up in a bun, dark-rimmed glasses, black top, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Two Tlingit speakers from Alaska talk here, in a language only a few hundred still know.",
+    "post": "Alaska made Tlingit an official state language in 2014 to support revival."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tlingit_language",
+    "https://en.wikipedia.org/wiki/Alaska_Native_languages",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Lgeik%27i_and_Naakil.aan_speaking_Ling%C3%ADt.webm"
+   ]
+  },
+  {
+   "name": "Ainu",
+   "source": "WIKITONGUES- Teruyo speaking Ainu.webm",
+   "src_key": "ainu",
+   "start": 45.0,
+   "voice": "f",
+   "flag": "jp",
+   "speakers": "a handful",
+   "photo_file": "Hokkaido, Japan, Lake Mashū, 2008.jpg",
+   "photo_key": "rv2_ainu",
+   "place": "Lake Mashū, Hokkaido, Japan",
+   "cards": [
+    "Ainu is the language of Hokkaido’s 'Indigenous people', and almost no one speaks it from birth.",
+    "A '2019' law finally recognised the Ainu as an 'Indigenous people' of Japan.",
+    "Here 'Teruyo' teaches Ainu words, like 'rekutunpe', a necklace, and explains them in Japanese."
+   ],
+   "wojak": "rv2_ainu",
+   "wojak_prompt": "a young Ainu woman in her thirties from Hokkaido, Japan, light skin, long straight black hair, wearing a dark green embroidered Ainu headband with curling patterns and a black robe with white Ainu curling patterns, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Teruyo names everyday things in Ainu, the language of Hokkaido, and explains them in Japanese.",
+    "post": "In 2019 Japan recognised the Ainu as an Indigenous people, and classes are growing."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ainu_language",
+    "https://en.wikipedia.org/wiki/Upopoy"
+   ]
+  },
+  {
+   "name": "Breton",
+   "source": "WIKITONGUES- Iain William speaking Breton.webm",
+   "src_key": "breton",
+   "start": 180.0,
+   "duration_s": 406.8,
+   "start_note": "guess; Iain William Schofield, recorded in Ontario, Canada. Alt: Wayne (440.8 s, Colorado Springs, unused). Jean Luc already used in french_part2",
+   "voice": "m",
+   "flag": "fr",
+   "speakers": "~107,000",
+   "photo_file": ".00 0975 Côte de granit rose - Frankreich.jpg",
+   "photo_key": "rv2_breton",
+   "place": "Côte de Granit Rose, Ploumanac’h, Brittany",
+   "photo_credit": "W. Bulach, CC BY-SA 4.0",
+   "cards": [
+    "Breton fell from over 'one million' speakers around 1950 to about '107,000' in 2024.",
+    "'Diwan' immersion schools began in 1977; by 2018 about '18,000' pupils were in Breton classes.",
+    "'Iain William Schofield' recorded this clip in Ontario, Canada, far from Brittany."
+   ],
+   "wojak": "rv2_breton",
+   "wojak_prompt": "a man in his fifties, light skin, brown hair, grey-brown beard, wearing a blue and white checked shirt, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Iain speaks Breton, the Celtic language of Brittany, which lost most of its speakers.",
+    "post": "Diwan immersion schools opened in 1977, and more children now learn Breton again."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Breton_language",
+    "https://en.wikipedia.org/wiki/Diwan_schools",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Iain_William_speaking_Breton.webm"
+   ]
+  },
+  {
+   "name": "Basque",
+   "source": "WIKITONGUES- Txeli speaking Basque.webm",
+   "src_key": "basque",
+   "start": 30.0,
+   "duration_s": 549.4,
+   "start_note": "guess; long video (9 min), check by Whisper. Alt: Iñaki file is a song (excerpt of 'Mendian larrartean'), not speech",
+   "voice": "m",
+   "voice_note": "UNVERIFIED: Txeli assumed female (common feminine nickname); listen/check before TTS",
+   "flag": "es-pv",
+   "speakers": "~800,000",
+   "photo_file": "Flysch coast between Deba and Zumaia.jpg",
+   "photo_key": "rv2_basque",
+   "place": "Flysch coast between Deba and Zumaia, Basque Country",
+   "photo_credit": "Jörg Braukmann, CC BY-SA 4.0",
+   "cards": [
+    "Basque is Europe’s only known 'language isolate': it has no known relatives.",
+    "Speakers rose from '539,000' in 1991 to '806,000' in 2021, helped by 'ikastola' schools.",
+    "'Richard Benton' recorded Txeli in 'Getxo' in the Basque Country, while visiting."
+   ],
+   "wojak": "rv2_basque",
+   "wojak_prompt": "a Basque man in his fifties, light tanned skin, bald head, short grey goatee, wearing a green v-neck t-shirt and a cord necklace with a round pendant, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Txeli speaks Basque, a language with no known relatives anywhere in the world.",
+    "post": "Basque schools and co-official status brought speakers back to about 800,000."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Basque_language",
+    "https://en.wikipedia.org/wiki/Ikastola",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Txeli_speaking_Basque.webm"
+   ]
+  },
+  {
+   "name": "Northern Sami",
+   "source": "WIKITONGUES- Lene and Børre speaking Northern Sami.webm",
+   "src_key": "nsami",
+   "start": 0.0,
+   "duration_s": 234.5,
+   "start_note": "guess; file description has a Norwegian translation with timestamps starting at 0, so speech likely begins at the start. Irena file already used in extinct2 (learner, Berlin)",
+   "voice": "f",
+   "voice_note": "UNVERIFIED: two speakers (Lene f, Børre m); unknown who speaks most, check by listening",
+   "flag": "no",
+   "speakers": "~20,000",
+   "photo_file": "Low-pressure area arriving in Kåfjord, Troms og Finnmark, Norway, 2022 August.jpg",
+   "photo_key": "rv2_nsami2",
+   "place": "Kåfjord (Gáivuotna), Troms, Norway",
+   "cards": [
+    "Northern Sami has about '15,000 to 25,000' speakers across Norway, Sweden and Finland.",
+    "Norway’s 'Sámi Parliament' opened in 1989, and Sami is official in several municipalities.",
+    "'Wikimedia Norge' recorded this in Kåfjord, a municipality where Sami is official."
+   ],
+   "wojak": "rv2_nsami",
+   "wojak_prompt": "a Sami woman in her sixties from northern Norway, light skin, short brown hair, wearing a traditional blue Sami gakti dress with red and yellow trim and a large silver brooch, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Hear Northern Sami, a language once pushed out of Norway's schools for generations.",
+    "post": "Today Norway has a Sami Parliament, and Sami is official in several towns."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Northern_Sami",
+    "https://en.wikipedia.org/wiki/S%C3%A1mi_Parliament_of_Norway",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Lene_and_B%C3%B8rre_speaking_Northern_Sami.webm"
+   ]
+  },
+  {
+   "name": "Scottish Gaelic",
+   "source": "WIKITONGUES- Iain speaking Scottish Gaelic.webm",
+   "src_key": "gaelic",
+   "start": 30.0,
+   "duration_s": 175.6,
+   "start_note": "guess; file has no description beyond 'Uploaded in Glasgow, Scotland'. Rosemary file already used",
+   "voice": "m",
+   "flag": "gb-sct",
+   "speakers": "~57,000",
+   "photo_file": "Landschaft im Nordwesten von Lewis.jpg",
+   "photo_key": "rv2_gaelic",
+   "place": "North-west Lewis, Outer Hebrides, Scotland",
+   "photo_credit": "GerritR, CC BY-SA 4.0",
+   "cards": [
+    "Gaelic speakers fell to '57,375' in the 2011 census, about one percent of Scotland.",
+    "Pupils in 'Gaelic-medium' schools rose from '24' in 1985 to over '5,000' in 2021.",
+    "Iain’s clip was uploaded in 'Glasgow', the city with the most Gaelic speakers."
+   ],
+   "wojak": "rv2_gaelic",
+   "wojak_prompt": "a Scottish man in his fifties, light skin, dark brown hair, wearing a dark suit jacket and a white shirt, calm, friendly, gentle smile, nothing in the hands",
+   "narr": {
+    "pre": "Iain speaks Scottish Gaelic, which was pushed back for centuries by laws and schooling.",
+    "post": "Scotland passed a Gaelic law in 2005, and school numbers have grown."
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Scottish_Gaelic",
+    "https://en.wikipedia.org/wiki/Gaelic_medium_education",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Iain_speaking_Scottish_Gaelic.webm"
+   ]
+  }
+ ],
+ "thumb": {
+  "name": "Ainu",
+  "flag": "jp",
+  "hook": [
+   "Saved Just",
+   "In Time?!"
+  ],
+  "photo_file": "Hokkaido, Japan, Lake Mashū, 2008.jpg",
+  "photo_key": "rv2_ainu",
+  "credit_place": "Lake Mashū, Hokkaido, Japan",
+  "photo_credit": "Miya.m, CC BY-SA 3.0",
+  "wojak_from": "rv2_ainu"
+ },
+ "meta": {
+  "hook": "Seven more revived languages: Wyandot, which lost its last native speaker in 1972, Tlingit from Alaska, Ainu from Japan, Breton, Basque, Northern Sami and Scottish Gaelic. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
+  "question": "Which revived language should come next? Tell us in the comments 👇",
+  "playlist_line": "Part 1 is in the \"Revived Languages\" playlist.",
+  "playlist": "Revived Languages",
+  "note": "The narrator is an AI voice; every language you hear is a real speaker. Speaker numbers are estimates; sources vary. Recordings: Wikitongues (and Wikimedia Norge) on Wikimedia Commons.",
+  "hashtags": "#languages #linguistics #revival",
+  "tags": [
+   "revived languages",
+   "revived languages be like",
+   "language revival",
+   "Wyandot",
+   "Wendat language",
+   "Tlingit",
+   "Breton language",
+   "Basque language",
+   "Northern Sami",
+   "Scottish Gaelic",
+   "endangered languages",
+   "languages be like",
+   "linguistics",
+   "LingoDude",
+   "Ainu language"
+  ]
+ },
+ "narr_say": {
+  "Teruyo": "Teh-roo-yo",
+  "Txeli": "Cheli",
+  "Diwan": "Dee-wahn"
+ }
+}
