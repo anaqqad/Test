@@ -2,46 +2,46 @@
  {
   "name": "intro",
   "start": 0,
-  "dur": 6.58
+  "dur": 3.2
  },
  {
   "name": "Wyandot",
-  "start": 6.58,
-  "dur": 33.79
+  "start": 3.2,
+  "dur": 23.52
  },
  {
   "name": "Tlingit",
-  "start": 40.37,
-  "dur": 36.9
+  "start": 26.72,
+  "dur": 25.68
  },
  {
   "name": "Ainu",
-  "start": 77.27,
-  "dur": 38.27
+  "start": 52.4,
+  "dur": 25.62
  },
  {
   "name": "Breton",
-  "start": 115.54,
-  "dur": 36.74
+  "start": 78.02,
+  "dur": 25.28
  },
  {
   "name": "Basque",
-  "start": 152.28,
-  "dur": 35.52
+  "start": 103.3,
+  "dur": 25.34
  },
  {
   "name": "Northern Sami",
-  "start": 187.8,
-  "dur": 35.85
+  "start": 128.64,
+  "dur": 25.74
  },
  {
   "name": "Scottish Gaelic",
-  "start": 223.65,
-  "dur": 35.82
+  "start": 154.38,
+  "dur": 25.58
  },
  {
   "name": "outro",
-  "start": 259.47,
-  "dur": 4.55
+  "start": 179.96,
+  "dur": 4
  }
 ]

@@ -4765,7 +4765,6 @@ VIDEOS["revived2"] = {
     "voice": "m"
    }
   }
- ],
- "narrated": true
+ ]
 };
 // AUTO revived2 end

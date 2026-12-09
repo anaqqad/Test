@@ -9,8 +9,6 @@
  "photo_credits": "cache/revived2/photo_credits.json",
  "file_stem": "revived_languages_be_like_part2",
  "clip_len": 25.0,
- "narr_intro": "Some languages lost their last native speakers, yet schools, laws and communities pulled them back.",
- "narr_outro": "Which revived language should we cover next? Tell us in the comments.",
  "items": [
   {
    "name": "Wyandot",
@@ -33,10 +31,6 @@
    ],
    "wojak": "rv2_wendat",
    "wojak_prompt": "an American man in his sixties, white hair, clean-shaven, wearing a red and brown plaid flannel shirt over a white t-shirt, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Listen to Richard speak Wyandot, a language with no native speakers since 1972.",
-    "post": "That was Wyandot, now taught again in Oklahoma schools and in Quebec."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Wyandot_language",
     "https://en.wikipedia.org/wiki/Huron-Wendat_Nation",
@@ -65,10 +59,6 @@
    ],
    "wojak": "rv2_tlingit",
    "wojak_prompt": "a Tlingit woman in her thirties from Alaska, light brown skin, black hair tied up in a bun, dark-rimmed glasses, black top, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Two Tlingit speakers from Alaska talk here, in a language only a few hundred still know.",
-    "post": "Alaska made Tlingit an official state language in 2014 to support revival."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Tlingit_language",
     "https://en.wikipedia.org/wiki/Alaska_Native_languages",
@@ -93,10 +83,6 @@
    ],
    "wojak": "rv2_ainu",
    "wojak_prompt": "a young Ainu woman in her thirties from Hokkaido, Japan, light skin, long straight black hair, wearing a dark green embroidered Ainu headband with curling patterns and a black robe with white Ainu curling patterns, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Teruyo names everyday things in Ainu, the language of Hokkaido, and explains them in Japanese.",
-    "post": "In 2019 Japan recognised the Ainu as an Indigenous people, and classes are growing."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Ainu_language",
     "https://en.wikipedia.org/wiki/Upopoy"
@@ -123,10 +109,6 @@
    ],
    "wojak": "rv2_breton",
    "wojak_prompt": "a man in his fifties, light skin, brown hair, grey-brown beard, wearing a blue and white checked shirt, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Iain speaks Breton, the Celtic language of Brittany, which lost most of its speakers.",
-    "post": "Diwan immersion schools opened in 1977, and more children now learn Breton again."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Breton_language",
     "https://en.wikipedia.org/wiki/Diwan_schools",
@@ -155,10 +137,6 @@
    ],
    "wojak": "rv2_basque",
    "wojak_prompt": "a Basque man in his fifties, light tanned skin, bald head, short grey goatee, wearing a green v-neck t-shirt and a cord necklace with a round pendant, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Txeli speaks Basque, a language with no known relatives anywhere in the world.",
-    "post": "Basque schools and co-official status brought speakers back to about 800,000."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Basque_language",
     "https://en.wikipedia.org/wiki/Ikastola",
@@ -186,10 +164,6 @@
    ],
    "wojak": "rv2_nsami",
    "wojak_prompt": "a Sami woman in her sixties from northern Norway, light skin, short brown hair, wearing a traditional blue Sami gakti dress with red and yellow trim and a large silver brooch, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Hear Northern Sami, a language once pushed out of Norway's schools for generations.",
-    "post": "Today Norway has a Sami Parliament, and Sami is official in several towns."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Northern_Sami",
     "https://en.wikipedia.org/wiki/S%C3%A1mi_Parliament_of_Norway",
@@ -217,10 +191,6 @@
    ],
    "wojak": "rv2_gaelic",
    "wojak_prompt": "a Scottish man in his fifties, light skin, dark brown hair, wearing a dark suit jacket and a white shirt, calm, friendly, gentle smile, nothing in the hands",
-   "narr": {
-    "pre": "Iain speaks Scottish Gaelic, which was pushed back for centuries by laws and schooling.",
-    "post": "Scotland passed a Gaelic law in 2005, and school numbers have grown."
-   },
    "sources": [
     "https://en.wikipedia.org/wiki/Scottish_Gaelic",
     "https://en.wikipedia.org/wiki/Gaelic_medium_education",
@@ -246,7 +216,7 @@
   "question": "Which revived language should come next? Tell us in the comments 👇",
   "playlist_line": "Part 1 is in the \"Revived Languages\" playlist.",
   "playlist": "Revived Languages",
-  "note": "The narrator is an AI voice; every language you hear is a real speaker. Speaker numbers are estimates; sources vary. Recordings: Wikitongues (and Wikimedia Norge) on Wikimedia Commons.",
+  "note": "Speaker numbers are estimates; sources vary. Recordings: Wikitongues (and Wikimedia Norge) on Wikimedia Commons.",
   "hashtags": "#languages #linguistics #revival",
   "tags": [
    "revived languages",
@@ -265,10 +235,5 @@
    "LingoDude",
    "Ainu language"
   ]
- },
- "narr_say": {
-  "Teruyo": "Teh-roo-yo",
-  "Txeli": "Cheli",
-  "Diwan": "Dee-wahn"
  }
 }
