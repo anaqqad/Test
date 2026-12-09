@@ -11,229 +11,152 @@
  "clip_len": 25.0,
  "items": [
   {
-   "name": "Wyandot",
-   "source": "WIKITONGUES- Richard speaking Waⁿdat.webm",
-   "src_key": "wendat",
-   "start": 165.3,
-   "duration_s": 287.7,
-   "start_note": "56.0 = start already used for this same file in dying1 (known good); recheck, may begin with English intro",
+   "name": "Mohawk",
+   "aliases": [
+    "Kanien’kéha",
+    "Kanienkeha"
+   ],
+   "source": "Kwak'wala Language Group (Mohawk).webm",
+   "src_key": "mohawk",
+   "start": 40.0,
+   "clip_len": 25.0,
+   "start_note": "NCCIE story dubbed into Mohawk; Mohawk narration 30-200 s (Whisper: no English)",
+   "voice": "m",
+   "flag": "ca",
+   "speakers": "~3,500",
+   "photo_file": "Kahnawake vue de Montréal 1.jpg",
+   "photo_key": "rv3_mohawk",
+   "place": "Kahnawake across the St. Lawrence, Quebec",
+   "cards": [
+    "Mohawk, or 'Kanien’kéha', has about '3,500' speakers in Quebec, Ontario and New York.",
+    "In '1979' Mohawk parents founded the 'Akwesasne Freedom School'.",
+    "Since '1985' its children learn almost every subject 'in Mohawk'."
+   ],
+   "wojak": "rv3_mohawk",
+   "wojak_prompt": "a man in his thirties, light brown skin, short neat black hair cut evenly all over (an ordinary short haircut, not a mohawk hairstyle), clean shaven, wearing a plain black polo shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mohawk_language",
+    "https://en.wikipedia.org/wiki/Akwesasne_Freedom_School",
+    "https://commons.wikimedia.org/wiki/File:Kwak%27wala_Language_Group_(Mohawk).webm"
+   ],
+   "allow_en": true,
+   "allow_en_note": "Whisper has no model for this language: it guesses 'en' with nonsense text (medium model: avg logprob -0.8 to -1.2, no real English words); speech checked 2026-12-09"
+  },
+  {
+   "name": "Michif",
+   "source": "Inuktitut in Nunatsiavut Schools (Michif).webm",
+   "src_key": "michif",
+   "start": 77.0,
+   "clip_len": 25.0,
+   "start_note": "NCCIE story with a Michif voice-over 77-118 s; English interview after 119 s",
+   "voice": "f",
+   "flag": "ca",
+   "speakers": "~1,500",
+   "photo_file": "Batoche Church and Rectory Viewed from Cemetery.jpg",
+   "photo_key": "rv3_michif2",
+   "place": "Batoche, the Métis heartland, Saskatchewan",
+   "cards": [
+    "Michif mixes 'French' nouns with 'Cree' verbs in the same sentence.",
+    "It grew among the 'Métis', families of French fur traders and Cree and Ojibwe women.",
+    "In 2021, '1,485' Métis could hold a conversation in Michif, up '45%' since 2016."
+   ],
+   "wojak": "rv3_michif",
+   "wojak_prompt": "a Métis woman in her forties, light skin, light brown hair pulled back with sunglasses resting on her head, wearing a grey top with navy sleeves, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michif",
+    "https://www12.statcan.gc.ca/census-recensement/2021/as-sa/98-200-X/2021012/98-200-X2021012-eng.cfm",
+    "https://commons.wikimedia.org/wiki/File:Inuktitut_in_Nunatsiavut_Schools_(Michif).webm"
+   ]
+  },
+  {
+   "name": "Kashubian",
+   "source": "Ojcze nasz po kaszebsku.ogg",
+   "src_key": "kashubian",
+   "start": 0.0,
+   "clip_len": 24.0,
+   "start_note": "Lord's Prayer recited in Kashubian, 24.5 s",
+   "voice": "m",
+   "flag": "pl",
+   "speakers": "~88,000",
+   "photo_file": "Widok z wieżycy na jezioro ostrzyckie.jpg",
+   "photo_key": "rv3_kashubian",
+   "place": "Lake Ostrzyckie from Wieżyca, Kashubia",
+   "cards": [
+    "Kashubian is spoken near 'Gdańsk', on Poland’s Baltic coast; about '88,000' use it at home.",
+    "Under communist rule it was kept out of schools; since '2005' it is an official 'regional language'.",
+    "Today children learn it in school, and students can take exams 'in Kashubian'."
+   ],
+   "wojak": "rv3_kashubian",
+   "wojak_prompt": "a man in his thirties, light skin, short light brown hair, clean shaven, wearing a navy blue sweater, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kashubian_language",
+    "https://commons.wikimedia.org/wiki/File:Ojcze_nasz_po_kaszebsku.ogg"
+   ]
+  },
+  {
+   "name": "Lushootseed",
+   "source": "Lummi Elder Bill James speaks Lushootseed prayer!.webm",
+   "src_key": "lushootseed",
+   "start": 150.0,
+   "clip_len": 25.0,
+   "start_note": "Bill James, Salish speech 60-240 s; English intro by host 0-40 s",
    "voice": "m",
    "flag": "us",
    "speakers": "0 native",
-   "photo_file": "Rivière Akiawenrahk (Rivière à la truite).jpg",
-   "photo_key": "rv2_wendat",
-   "place": "Akiawenrahk river, Wendake, Quebec",
-   "photo_credit": "Eric Fortin, CC BY-SA 3.0",
+   "photo_file": "Puget Sound - Olympic Mountains - Grain Ship.jpg",
+   "photo_key": "rv3_lushootseed",
+   "place": "Puget Sound and the Olympic Mountains, Seattle",
    "cards": [
-    "Wyandot lost its 'last native speaker' in 1972, but schools in Oklahoma teach it again.",
-    "In Quebec, the closely related 'Wendat' is taught again in 'Wendake' to adults and children.",
-    "This is 'Richard Zane-Smith', recorded in Kansas, where he lives and works."
+    "Lushootseed is the language of 'Puget Sound', where Seattle stands today.",
+    "Its last fully fluent heritage speaker, 'Vi Hilbert', died in '2008'.",
+    "She spent four decades on its first 'dictionary'; about '470' people now speak it as a second language."
    ],
-   "wojak": "rv2_wendat",
-   "wojak_prompt": "an American man in his sixties, white hair, clean-shaven, wearing a red and brown plaid flannel shirt over a white t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "wojak": "rv3_lushootseed",
+   "wojak_prompt": "an elderly Coast Salish man in his seventies, light brown skin, grey moustache, glasses, wearing a woven cedar-bark hat and a blue shirt with a black and white woven shawl, calm, friendly, gentle smile, nothing in the hands",
    "sources": [
-    "https://en.wikipedia.org/wiki/Wyandot_language",
-    "https://en.wikipedia.org/wiki/Huron-Wendat_Nation",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Richard_speaking_Wa%E2%81%BFdat.webm"
+    "https://en.wikipedia.org/wiki/Lushootseed",
+    "https://en.wikipedia.org/wiki/Vi_Hilbert",
+    "https://commons.wikimedia.org/wiki/File:Lummi_Elder_Bill_James_speaks_Lushootseed_prayer!.webm"
    ],
-   "clip_len": 22.8
-  },
-  {
-   "name": "Tlingit",
-   "source": "WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
-   "src_key": "tlingit",
-   "start": 120.0,
-   "duration_s": 375.6,
-   "start_note": "30 = start already used in videos.mjs for this file; two speakers, voice m taken from that entry (verify)",
-   "voice": "f",
-   "flag": "us",
-   "speakers": "~500",
-   "photo_file": "Johns Hopkins Glacier Bay Mount Orville Mount Wilbur Alaska 2014.jpg",
-   "photo_key": "rv2_tlingit",
-   "place": "Johns Hopkins Glacier, Glacier Bay, Alaska",
-   "photo_credit": "MusikAnimal, CC BY-SA 4.0",
-   "cards": [
-    "Only about '100 to 200' people speak Tlingit as a first language, and all are over sixty.",
-    "In '2014' Alaska recognised Tlingit as an 'official language' of the state.",
-    "Two speakers were filmed at a 'language conservation' conference in Hawaii."
-   ],
-   "wojak": "rv2_tlingit",
-   "wojak_prompt": "a Tlingit woman in her thirties from Alaska, light brown skin, black hair tied up in a bun, dark-rimmed glasses, black top, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Tlingit_language",
-    "https://en.wikipedia.org/wiki/Alaska_Native_languages",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Lgeik%27i_and_Naakil.aan_speaking_Ling%C3%ADt.webm"
-   ]
-  },
-  {
-   "name": "Ainu",
-   "source": "WIKITONGUES- Teruyo speaking Ainu.webm",
-   "src_key": "ainu",
-   "start": 45.0,
-   "voice": "f",
-   "flag": "jp",
-   "speakers": "a handful",
-   "photo_file": "Hokkaido, Japan, Lake Mashū, 2008.jpg",
-   "photo_key": "rv2_ainu",
-   "place": "Lake Mashū, Hokkaido, Japan",
-   "cards": [
-    "Ainu is the language of Hokkaido’s 'Indigenous people', and almost no one speaks it from birth.",
-    "A '2019' law finally recognised the Ainu as an 'Indigenous people' of Japan.",
-    "Here 'Teruyo' teaches Ainu words, like 'rekutunpe', a necklace, and explains them in Japanese."
-   ],
-   "wojak": "rv2_ainu",
-   "wojak_prompt": "a young Ainu woman in her thirties from Hokkaido, Japan, light skin, long straight black hair, wearing a dark green embroidered Ainu headband with curling patterns and a black robe with white Ainu curling patterns, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Ainu_language",
-    "https://en.wikipedia.org/wiki/Upopoy"
-   ]
-  },
-  {
-   "name": "Breton",
-   "source": "WIKITONGUES- Iain William speaking Breton.webm",
-   "src_key": "breton",
-   "start": 180.0,
-   "duration_s": 406.8,
-   "start_note": "guess; Iain William Schofield, recorded in Ontario, Canada. Alt: Wayne (440.8 s, Colorado Springs, unused). Jean Luc already used in french_part2",
-   "voice": "m",
-   "flag": "fr",
-   "speakers": "~107,000",
-   "photo_file": ".00 0975 Côte de granit rose - Frankreich.jpg",
-   "photo_key": "rv2_breton",
-   "place": "Côte de Granit Rose, Ploumanac’h, Brittany",
-   "photo_credit": "W. Bulach, CC BY-SA 4.0",
-   "cards": [
-    "Breton fell from over 'one million' speakers around 1950 to about '107,000' in 2024.",
-    "'Diwan' immersion schools began in 1977; by 2018 about '18,000' pupils were in Breton classes.",
-    "'Iain William Schofield' recorded this clip in Ontario, Canada, far from Brittany."
-   ],
-   "wojak": "rv2_breton",
-   "wojak_prompt": "a man in his fifties, light skin, brown hair, grey-brown beard, wearing a blue and white checked shirt, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Breton_language",
-    "https://en.wikipedia.org/wiki/Diwan_schools",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Iain_William_speaking_Breton.webm"
-   ]
-  },
-  {
-   "name": "Basque",
-   "source": "WIKITONGUES- Txeli speaking Basque.webm",
-   "src_key": "basque",
-   "start": 30.0,
-   "duration_s": 549.4,
-   "start_note": "guess; long video (9 min), check by Whisper. Alt: Iñaki file is a song (excerpt of 'Mendian larrartean'), not speech",
-   "voice": "m",
-   "voice_note": "UNVERIFIED: Txeli assumed female (common feminine nickname); listen/check before TTS",
-   "flag": "es-pv",
-   "speakers": "~800,000",
-   "photo_file": "Flysch coast between Deba and Zumaia.jpg",
-   "photo_key": "rv2_basque",
-   "place": "Flysch coast between Deba and Zumaia, Basque Country",
-   "photo_credit": "Jörg Braukmann, CC BY-SA 4.0",
-   "cards": [
-    "Basque is Europe’s only known 'language isolate': it has no known relatives.",
-    "Speakers rose from '539,000' in 1991 to '806,000' in 2021, helped by 'ikastola' schools.",
-    "'Richard Benton' recorded Txeli in 'Getxo' in the Basque Country, while visiting."
-   ],
-   "wojak": "rv2_basque",
-   "wojak_prompt": "a Basque man in his fifties, light tanned skin, bald head, short grey goatee, wearing a green v-neck t-shirt and a cord necklace with a round pendant, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Basque_language",
-    "https://en.wikipedia.org/wiki/Ikastola",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Txeli_speaking_Basque.webm"
-   ]
-  },
-  {
-   "name": "Northern Sami",
-   "source": "WIKITONGUES- Lene and Børre speaking Northern Sami.webm",
-   "src_key": "nsami",
-   "start": 0.0,
-   "duration_s": 234.5,
-   "start_note": "guess; file description has a Norwegian translation with timestamps starting at 0, so speech likely begins at the start. Irena file already used in extinct2 (learner, Berlin)",
-   "voice": "f",
-   "voice_note": "UNVERIFIED: two speakers (Lene f, Børre m); unknown who speaks most, check by listening",
-   "flag": "no",
-   "speakers": "~20,000",
-   "photo_file": "Low-pressure area arriving in Kåfjord, Troms og Finnmark, Norway, 2022 August.jpg",
-   "photo_key": "rv2_nsami2",
-   "place": "Kåfjord (Gáivuotna), Troms, Norway",
-   "cards": [
-    "Northern Sami has about '15,000 to 25,000' speakers across Norway, Sweden and Finland.",
-    "Norway’s 'Sámi Parliament' opened in 1989, and Sami is official in several municipalities.",
-    "'Wikimedia Norge' recorded this in Kåfjord, a municipality where Sami is official."
-   ],
-   "wojak": "rv2_nsami",
-   "wojak_prompt": "a Sami woman in her sixties from northern Norway, light skin, short brown hair, wearing a traditional blue Sami gakti dress with red and yellow trim and a large silver brooch, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Northern_Sami",
-    "https://en.wikipedia.org/wiki/S%C3%A1mi_Parliament_of_Norway",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Lene_and_B%C3%B8rre_speaking_Northern_Sami.webm"
-   ]
-  },
-  {
-   "name": "Scottish Gaelic",
-   "source": "WIKITONGUES- Iain speaking Scottish Gaelic.webm",
-   "src_key": "gaelic",
-   "start": 30.0,
-   "duration_s": 175.6,
-   "start_note": "guess; file has no description beyond 'Uploaded in Glasgow, Scotland'. Rosemary file already used",
-   "voice": "m",
-   "flag": "gb-sct",
-   "speakers": "~57,000",
-   "photo_file": "Landschaft im Nordwesten von Lewis.jpg",
-   "photo_key": "rv2_gaelic",
-   "place": "North-west Lewis, Outer Hebrides, Scotland",
-   "photo_credit": "GerritR, CC BY-SA 4.0",
-   "cards": [
-    "Gaelic speakers fell to '57,375' in the 2011 census, about one percent of Scotland.",
-    "Pupils in 'Gaelic-medium' schools rose from '24' in 1985 to over '5,000' in 2021.",
-    "Iain’s clip was uploaded in 'Glasgow', the city with the most Gaelic speakers."
-   ],
-   "wojak": "rv2_gaelic",
-   "wojak_prompt": "a Scottish man in his fifties, light skin, dark brown hair, wearing a dark suit jacket and a white shirt, calm, friendly, gentle smile, nothing in the hands",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Scottish_Gaelic",
-    "https://en.wikipedia.org/wiki/Gaelic_medium_education",
-    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Iain_speaking_Scottish_Gaelic.webm"
-   ]
+   "allow_en": true,
+   "allow_en_note": "Whisper has no model for this language: it guesses 'en' with nonsense text (medium model: avg logprob -0.8 to -1.2, no real English words); speech checked 2026-12-09"
   }
  ],
  "thumb": {
-  "name": "Ainu",
-  "flag": "jp",
+  "name": "Michif",
+  "flag": "ca",
   "hook": [
-   "Saved Just",
-   "In Time?!"
+   "French Plus",
+   "Cree?!"
   ],
-  "photo_file": "Hokkaido, Japan, Lake Mashū, 2008.jpg",
-  "photo_key": "rv2_ainu",
-  "credit_place": "Lake Mashū, Hokkaido, Japan",
-  "photo_credit": "Miya.m, CC BY-SA 3.0",
-  "wojak_from": "rv2_ainu"
+  "photo_file": "Batoche Church and Rectory Viewed from Cemetery.jpg",
+  "photo_key": "rv3_michif2",
+  "credit_place": "Batoche, Saskatchewan",
+  "wojak_from": "rv3_michif"
  },
  "meta": {
-  "hook": "Seven more revived languages: Wyandot, which lost its last native speaker in 1972, Tlingit from Alaska, Ainu from Japan, Breton, Basque, Northern Sami and Scottish Gaelic. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
+  "hook": "Four more revived languages, none of them on this channel before: Mohawk, taught again in immersion schools, Michif, the French and Cree language of the Métis, Kashubian from Poland's Baltic coast, and Lushootseed from Puget Sound. Every voice is a real recording shared on Wikimedia Commons.",
   "question": "Which revived language should come next? Tell us in the comments 👇",
-  "playlist_line": "Part 1 is in the \"Revived Languages\" playlist.",
-  "playlist": "Revived Languages",
-  "note": "Speaker numbers are estimates; sources vary. Recordings: Wikitongues (and Wikimedia Norge) on Wikimedia Commons.",
+  "playlist_line": "More revived languages in the \"Revived Languages be like…\" playlist.",
+  "playlist": "Revived Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary. Recordings: National Centre for Collaboration in Indigenous Education, Descendants Committee of Seattle and Warszk, on Wikimedia Commons.",
   "hashtags": "#languages #linguistics #revival",
   "tags": [
    "revived languages",
    "revived languages be like",
    "language revival",
-   "Wyandot",
-   "Wendat language",
-   "Tlingit",
-   "Breton language",
-   "Basque language",
-   "Northern Sami",
-   "Scottish Gaelic",
+   "Mohawk language",
+   "Kanien'kéha",
+   "Michif",
+   "Métis",
+   "Kashubian",
+   "Lushootseed",
+   "Salish languages",
    "endangered languages",
    "languages be like",
    "linguistics",
    "LingoDude",
-   "Ainu language"
+   "indigenous languages"
   ]
  }
 }

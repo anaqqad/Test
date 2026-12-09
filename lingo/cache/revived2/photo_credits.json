@@ -52,5 +52,35 @@
   "artist": "Ximonic (Simo Räsänen)",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Low-pressure_area_arriving_in_K%C3%A5fjord,_Troms_og_Finnmark,_Norway,_2022_August.jpg"
+ },
+ "rv3_mohawk": {
+  "file": "Kahnawake vue de Montréal 1.jpg",
+  "artist": "Red Castle",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kahnawake_vue_de_Montr%C3%A9al_1.jpg"
+ },
+ "rv3_michif": {
+  "file": "Manitoba Highway 2 Between Boissevain and Winnipeg, Manitoba (43254872194).jpg",
+  "artist": "Ken Lund from Reno, Nevada, USA",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Manitoba_Highway_2_Between_Boissevain_and_Winnipeg,_Manitoba_(43254872194).jpg"
+ },
+ "rv3_kashubian": {
+  "file": "Widok z wieżycy na jezioro ostrzyckie.jpg",
+  "artist": "Panek",
+  "license": "CC BY-SA 3.0 pl",
+  "page": "https://commons.wikimedia.org/wiki/File:Widok_z_wie%C5%BCycy_na_jezioro_ostrzyckie.jpg"
+ },
+ "rv3_lushootseed": {
+  "file": "Puget Sound - Olympic Mountains - Grain Ship.jpg",
+  "artist": "Latoya Ralliford",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puget_Sound_-_Olympic_Mountains_-_Grain_Ship.jpg"
+ },
+ "rv3_michif2": {
+  "file": "Batoche Church and Rectory Viewed from Cemetery.jpg",
+  "artist": "Dave Bonser",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Batoche_Church_and_Rectory_Viewed_from_Cemetery.jpg"
  }
 }

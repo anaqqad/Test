@@ -124,17 +124,19 @@ def s_spec(S, n):
     txt = json.dumps(S["meta"], ensure_ascii=False) + json.dumps([it["cards"] for it in S["items"]], ensure_ascii=False)
     if "<" in txt or ">" in txt:
         stop(n, "YouTube rejects < and > in the description: write 'fewer than' / 'up to'")
-    # never repeat a language inside the same series
+    # never reuse a language the channel already featured in ANY video (owner, 2026-12-09:
+    # "I need a video with new languages"); aliases list other names of the same language
     series = S.get("series") or re.sub(r"\d+$", "", S["key"])
     vids = node_videos()
     used = {}
     for k, v in vids.items():
-        if k != S["key"] and re.sub(r"\d+$", "", k) == series:
+        if k != S["key"]:
             for it in v.get("items", []):
-                used[it["name"].lower()] = k
-    dup = [f"{x} (in {used[x.lower()]})" for x in names if x.lower() in used]
+                used.setdefault(it["name"].lower(), k)
+    dup = [f"{x} (in {used[a]})" for it in S["items"] for x in [it["name"]]
+           for a in [x.lower()] + [y.lower() for y in it.get("aliases", [])] if a in used]
     if dup:
-        stop(n, "already used in this series: " + ", ".join(dup))
+        stop(n, "already used on the channel: " + ", ".join(dict.fromkeys(dup)) + " (pick languages never featured before)")
     if free_gb() < 3:
         stop(n, f"only {free_gb():.1f} GB free on C: (need ~3 GB). Free your own files or ask the user; never delete other sessions' files")
     log(f"  {len(names)} languages, series '{series}', {free_gb():.0f} GB free")

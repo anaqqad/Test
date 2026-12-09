@@ -12,6 +12,7 @@ const url = (p) => pathToFileURL(path.join(HERE, p)).href;
 const css = ["montserrat/700.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${url("node_modules/@fontsource/" + f)}">`).join("");
 
 export const PHOTO_CREDITS = {
+  rv3_michif2: "Batoche, Saskatchewan: photo by Dave Bonser, CC BY-SA 3.0, via Wikimedia Commons",
   rv2_ainu: "Lake Mashū, Hokkaido, Japan: photo by Miya.m, CC BY-SA 3.0, via Wikimedia Commons",
   rv2_thumb_wendake: "Huron-Wendat traditional site, Wendake, Quebec: photo by Eric Fortin, CC BY-SA 3.0, via Wikimedia Commons",
   dy_thumb2: "Tracy Arm fjord, Southeast Alaska: photo by Mariamichelle, CC0, via Wikimedia Commons",
@@ -84,7 +85,7 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
-  revived2: { part: "PART 2", name: "Ainu", photo: "rv2_ainu", pos: "50% 50%", flag: "jp", hook: ["Saved Just", "In Time?!"] },
+  revived2: { part: "PART 2", name: "Michif", photo: "rv3_michif2", pos: "50% 50%", flag: "ca", hook: ["French Plus", "Cree?!"] },
   dying2: { part: "PART 2", name: "Tlingit", photo: "dy_thumb2", pos: "50% 50%", flag: "us", hook: ["Almost", "Gone?!"] },
   dying1: { part: "PART 1", name: "Wyandot", photo: "dy_thumb", pos: "50% 50%", flag: "us", hook: ["Last", "Speakers?!"] },
   ancient: { part: "PART 1", name: "Ancient Egyptian", photo: "giza", pos: "50% 60%", flag: "eg", hook: ["Unheard for", "4,000 Years"],

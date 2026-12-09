@@ -1,92 +1,53 @@
 {
- "Wyandot": {
-  "sig": "revived2|Wyandot",
+ "Mohawk": {
+  "sig": "revived2|Mohawk",
   "start": 0,
   "captions": [],
   "credits": [
    {
-    "title": "File:WIKITONGUES- Richard speaking Waⁿdat.webm",
-    "artist": "Wikitongues",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Richard_speaking_Wa%E2%81%BFdat.webm"
-   }
-  ]
- },
- "Tlingit": {
-  "sig": "revived2|Tlingit",
-  "start": 0,
-  "captions": [],
-  "credits": [
-   {
-    "title": "File:WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
-    "artist": "Wikitongues",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Lgeik%27i_and_Naakil.aan_speaking_Ling%C3%ADt.webm"
-   }
-  ]
- },
- "Ainu": {
-  "sig": "revived2|Ainu",
-  "start": 0,
-  "captions": [],
-  "credits": [
-   {
-    "title": "File:WIKITONGUES- Teruyo speaking Ainu.webm",
-    "artist": "Wikitongues",
+    "title": "File:Kwak'wala Language Group (Mohawk).webm",
+    "artist": "National Centre for Collaboration in Indigenous Education",
     "license": "CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Teruyo_speaking_Ainu.webm"
+    "page": "https://commons.wikimedia.org/wiki/File%3AKwak%27wala_Language_Group_%28Mohawk%29.webm"
    }
   ]
  },
- "Breton": {
-  "sig": "revived2|Breton",
+ "Michif": {
+  "sig": "revived2|Michif",
   "start": 0,
   "captions": [],
   "credits": [
    {
-    "title": "File:WIKITONGUES- Iain William speaking Breton.webm",
-    "artist": "Wikitongues",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Iain_William_speaking_Breton.webm"
-   }
-  ]
- },
- "Basque": {
-  "sig": "revived2|Basque",
-  "start": 0,
-  "captions": [],
-  "credits": [
-   {
-    "title": "File:WIKITONGUES- Txeli speaking Basque.webm",
-    "artist": "Wikitongues",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Txeli_speaking_Basque.webm"
-   }
-  ]
- },
- "Northern Sami": {
-  "sig": "revived2|Northern Sami",
-  "start": 0,
-  "captions": [],
-  "credits": [
-   {
-    "title": "File:WIKITONGUES- Lene and Børre speaking Northern Sami.webm",
-    "artist": "Wikitongues",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Lene_and_B%C3%B8rre_speaking_Northern_Sami.webm"
-   }
-  ]
- },
- "Scottish Gaelic": {
-  "sig": "revived2|Scottish Gaelic",
-  "start": 0,
-  "captions": [],
-  "credits": [
-   {
-    "title": "File:WIKITONGUES- Iain speaking Scottish Gaelic.webm",
-    "artist": "Wikitongues",
+    "title": "File:Inuktitut in Nunatsiavut Schools (Michif).webm",
+    "artist": "National Centre for Collaboration in Indigenous Education",
     "license": "CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Iain_speaking_Scottish_Gaelic.webm"
+    "page": "https://commons.wikimedia.org/wiki/File%3AInuktitut_in_Nunatsiavut_Schools_%28Michif%29.webm"
+   }
+  ]
+ },
+ "Kashubian": {
+  "sig": "revived2|Kashubian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Ojcze nasz po kaszebsku.ogg",
+    "artist": "Warszk",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOjcze_nasz_po_kaszebsku.ogg"
+   }
+  ]
+ },
+ "Lushootseed": {
+  "sig": "revived2|Lushootseed",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Lummi Elder Bill James speaks Lushootseed prayer!.webm",
+    "artist": "Descendants Committee of Seattle",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ALummi_Elder_Bill_James_speaks_Lushootseed_prayer%21.webm"
    }
   ]
  }

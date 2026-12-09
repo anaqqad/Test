@@ -4619,148 +4619,85 @@ VIDEOS["revived2"] = {
  "accent": "#2a9d8f",
  "items": [
   {
-   "name": "Wyandot",
-   "wojak": "rv2_wendat",
+   "name": "Mohawk",
+   "wojak": "rv3_mohawk",
+   "flag": "ca",
+   "speakers": "~3,500",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "rv3_mohawk",
+   "place": "Kahnawake across the St. Lawrence, Quebec",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Mohawk, or 'Kanien’kéha', has about '3,500' speakers in Quebec, Ontario and New York.",
+    "In '1979' Mohawk parents founded the 'Akwesasne Freedom School'.",
+    "Since '1985' its children learn almost every subject 'in Mohawk'."
+   ],
+   "audio": {
+    "file": "cache/audio/revived2/mohawk.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Michif",
+   "wojak": "rv3_michif",
+   "flag": "ca",
+   "speakers": "~1,500",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "rv3_michif2",
+   "place": "Batoche, the Métis heartland, Saskatchewan",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Michif mixes 'French' nouns with 'Cree' verbs in the same sentence.",
+    "It grew among the 'Métis', families of French fur traders and Cree and Ojibwe women.",
+    "In 2021, '1,485' Métis could hold a conversation in Michif, up '45%' since 2016."
+   ],
+   "audio": {
+    "file": "cache/audio/revived2/michif.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Kashubian",
+   "wojak": "rv3_kashubian",
+   "flag": "pl",
+   "speakers": "~88,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "rv3_kashubian",
+   "place": "Lake Ostrzyckie from Wieżyca, Kashubia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Kashubian is spoken near 'Gdańsk', on Poland’s Baltic coast; about '88,000' use it at home.",
+    "Under communist rule it was kept out of schools; since '2005' it is an official 'regional language'.",
+    "Today children learn it in school, and students can take exams 'in Kashubian'."
+   ],
+   "audio": {
+    "file": "cache/audio/revived2/kashubian.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Lushootseed",
+   "wojak": "rv3_lushootseed",
    "flag": "us",
    "speakers": "0 native",
    "scene": "faroe",
    "loc": null,
-   "photo": "rv2_wendat",
-   "place": "Akiawenrahk river, Wendake, Quebec",
+   "photo": "rv3_lushootseed",
+   "place": "Puget Sound and the Olympic Mountains, Seattle",
    "photoPos": "50% 50%",
    "cards": [
-    "Wyandot lost its 'last native speaker' in 1972, but schools in Oklahoma teach it again.",
-    "In Quebec, the closely related 'Wendat' is taught again in 'Wendake' to adults and children.",
-    "This is 'Richard Zane-Smith', recorded in Kansas, where he lives and works."
+    "Lushootseed is the language of 'Puget Sound', where Seattle stands today.",
+    "Its last fully fluent heritage speaker, 'Vi Hilbert', died in '2008'.",
+    "She spent four decades on its first 'dictionary'; about '470' people now speak it as a second language."
    ],
    "audio": {
-    "file": "cache/audio/revived2/wyandot.wav",
-    "start": 0,
-    "voice": "m"
-   }
-  },
-  {
-   "name": "Tlingit",
-   "wojak": "rv2_tlingit",
-   "flag": "us",
-   "speakers": "~500",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_tlingit",
-   "place": "Johns Hopkins Glacier, Glacier Bay, Alaska",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Only about '100 to 200' people speak Tlingit as a first language, and all are over sixty.",
-    "In '2014' Alaska recognised Tlingit as an 'official language' of the state.",
-    "Two speakers were filmed at a 'language conservation' conference in Hawaii."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/tlingit.wav",
-    "start": 0,
-    "voice": "f"
-   }
-  },
-  {
-   "name": "Ainu",
-   "wojak": "rv2_ainu",
-   "flag": "jp",
-   "speakers": "a handful",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_ainu",
-   "place": "Lake Mashū, Hokkaido, Japan",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Ainu is the language of Hokkaido’s 'Indigenous people', and almost no one speaks it from birth.",
-    "A '2019' law finally recognised the Ainu as an 'Indigenous people' of Japan.",
-    "Here 'Teruyo' teaches Ainu words, like 'rekutunpe', a necklace, and explains them in Japanese."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/ainu.wav",
-    "start": 0,
-    "voice": "f"
-   }
-  },
-  {
-   "name": "Breton",
-   "wojak": "rv2_breton",
-   "flag": "fr",
-   "speakers": "~107,000",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_breton",
-   "place": "Côte de Granit Rose, Ploumanac’h, Brittany",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Breton fell from over 'one million' speakers around 1950 to about '107,000' in 2024.",
-    "'Diwan' immersion schools began in 1977; by 2018 about '18,000' pupils were in Breton classes.",
-    "'Iain William Schofield' recorded this clip in Ontario, Canada, far from Brittany."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/breton.wav",
-    "start": 0,
-    "voice": "m"
-   }
-  },
-  {
-   "name": "Basque",
-   "wojak": "rv2_basque",
-   "flag": "es-pv",
-   "speakers": "~800,000",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_basque",
-   "place": "Flysch coast between Deba and Zumaia, Basque Country",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Basque is Europe’s only known 'language isolate': it has no known relatives.",
-    "Speakers rose from '539,000' in 1991 to '806,000' in 2021, helped by 'ikastola' schools.",
-    "'Richard Benton' recorded Txeli in 'Getxo' in the Basque Country, while visiting."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/basque.wav",
-    "start": 0,
-    "voice": "m"
-   }
-  },
-  {
-   "name": "Northern Sami",
-   "wojak": "rv2_nsami",
-   "flag": "no",
-   "speakers": "~20,000",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_nsami2",
-   "place": "Kåfjord (Gáivuotna), Troms, Norway",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Northern Sami has about '15,000 to 25,000' speakers across Norway, Sweden and Finland.",
-    "Norway’s 'Sámi Parliament' opened in 1989, and Sami is official in several municipalities.",
-    "'Wikimedia Norge' recorded this in Kåfjord, a municipality where Sami is official."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/northern_sami.wav",
-    "start": 0,
-    "voice": "f"
-   }
-  },
-  {
-   "name": "Scottish Gaelic",
-   "wojak": "rv2_gaelic",
-   "flag": "gb-sct",
-   "speakers": "~57,000",
-   "scene": "faroe",
-   "loc": null,
-   "photo": "rv2_gaelic",
-   "place": "North-west Lewis, Outer Hebrides, Scotland",
-   "photoPos": "50% 50%",
-   "cards": [
-    "Gaelic speakers fell to '57,375' in the 2011 census, about one percent of Scotland.",
-    "Pupils in 'Gaelic-medium' schools rose from '24' in 1985 to over '5,000' in 2021.",
-    "Iain’s clip was uploaded in 'Glasgow', the city with the most Gaelic speakers."
-   ],
-   "audio": {
-    "file": "cache/audio/revived2/scottish_gaelic.wav",
+    "file": "cache/audio/revived2/lushootseed.wav",
     "start": 0,
     "voice": "m"
    }

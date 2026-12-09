@@ -5,43 +5,28 @@
   "dur": 3.2
  },
  {
-  "name": "Wyandot",
+  "name": "Mohawk",
   "start": 3.2,
-  "dur": 23.52
+  "dur": 25.1
  },
  {
-  "name": "Tlingit",
-  "start": 26.72,
-  "dur": 25.68
- },
- {
-  "name": "Ainu",
-  "start": 52.4,
-  "dur": 25.62
- },
- {
-  "name": "Breton",
-  "start": 78.02,
-  "dur": 25.28
- },
- {
-  "name": "Basque",
-  "start": 103.3,
-  "dur": 25.34
- },
- {
-  "name": "Northern Sami",
-  "start": 128.64,
+  "name": "Michif",
+  "start": 28.3,
   "dur": 25.74
  },
  {
-  "name": "Scottish Gaelic",
-  "start": 154.38,
-  "dur": 25.58
+  "name": "Kashubian",
+  "start": 54.04,
+  "dur": 24.6
+ },
+ {
+  "name": "Lushootseed",
+  "start": 78.64,
+  "dur": 25.74
  },
  {
   "name": "outro",
-  "start": 179.96,
+  "start": 104.38,
   "dur": 4
  }
 ]
