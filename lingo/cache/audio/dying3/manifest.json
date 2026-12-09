@@ -1,0 +1,54 @@
+{
+ "Mohawk": {
+  "sig": "dying3|Mohawk",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Kwak'wala Language Group (Mohawk).webm",
+    "artist": "National Centre for Collaboration in Indigenous Education",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AKwak%27wala_Language_Group_%28Mohawk%29.webm"
+   }
+  ]
+ },
+ "Michif": {
+  "sig": "dying3|Michif",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Inuktitut in Nunatsiavut Schools (Michif).webm",
+    "artist": "National Centre for Collaboration in Indigenous Education",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AInuktitut_in_Nunatsiavut_Schools_%28Michif%29.webm"
+   }
+  ]
+ },
+ "Kashubian": {
+  "sig": "dying3|Kashubian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Ojcze nasz po kaszebsku.ogg",
+    "artist": "Warszk",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AOjcze_nasz_po_kaszebsku.ogg"
+   }
+  ]
+ },
+ "Lushootseed": {
+  "sig": "dying3|Lushootseed",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Lummi Elder Bill James speaks Lushootseed prayer!.webm",
+    "artist": "Descendants Committee of Seattle",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ALummi_Elder_Bill_James_speaks_Lushootseed_prayer%21.webm"
+   }
+  ]
+ }
+}

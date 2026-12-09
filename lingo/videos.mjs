@@ -4609,14 +4609,14 @@ VIDEOS["dying2"] = {
  ]
 };
 // AUTO dying2 end
-// AUTO revived2 start (tools/run_story.py, specs/revived2.json)
-VIDEOS["revived2"] = {
- "title": "Revived Languages be like…",
- "part": "Part 2",
+// AUTO dying3 start (tools/run_story.py, specs/dying3.json)
+VIDEOS["dying3"] = {
+ "title": "Dying Languages be like…",
+ "part": "Part 3",
  "layout": "story",
  "fullClip": true,
  "counterLabel": "speakers",
- "accent": "#2a9d8f",
+ "accent": "#7a1f2b",
  "items": [
   {
    "name": "Mohawk",
@@ -4630,11 +4630,11 @@ VIDEOS["revived2"] = {
    "photoPos": "50% 50%",
    "cards": [
     "Mohawk, or 'Kanien’kéha', has about '3,500' speakers in Quebec, Ontario and New York.",
-    "In '1979' Mohawk parents founded the 'Akwesasne Freedom School'.",
-    "Since '1985' its children learn almost every subject 'in Mohawk'."
+    "Few 'first-language' speakers are left, and most of them are 'elders'.",
+    "Since '1979' the 'Akwesasne Freedom School' has fought to keep it alive."
    ],
    "audio": {
-    "file": "cache/audio/revived2/mohawk.wav",
+    "file": "cache/audio/dying3/mohawk.wav",
     "start": 0,
     "voice": "m"
    }
@@ -4652,10 +4652,10 @@ VIDEOS["revived2"] = {
    "cards": [
     "Michif mixes 'French' nouns with 'Cree' verbs in the same sentence.",
     "It grew among the 'Métis', families of French fur traders and Cree and Ojibwe women.",
-    "In 2021, '1,485' Métis could hold a conversation in Michif, up '45%' since 2016."
+    "Only '1,485' people in Canada can hold a conversation in it, most as a 'second language'."
    ],
    "audio": {
-    "file": "cache/audio/revived2/michif.wav",
+    "file": "cache/audio/dying3/michif.wav",
     "start": 0,
     "voice": "f"
    }
@@ -4671,12 +4671,12 @@ VIDEOS["revived2"] = {
    "place": "Lake Ostrzyckie from Wieżyca, Kashubia",
    "photoPos": "50% 50%",
    "cards": [
-    "Kashubian is spoken near 'Gdańsk', on Poland’s Baltic coast; about '88,000' use it at home.",
-    "Under communist rule it was kept out of schools; since '2005' it is an official 'regional language'.",
-    "Today children learn it in school, and students can take exams 'in Kashubian'."
+    "Kashubian is spoken near 'Gdańsk', on Poland’s Baltic coast.",
+    "People using it at home fell from '108,000' in 2011 to '87,600' in 2021.",
+    "Under communist rule it was kept out of 'schools'; it became a 'regional language' only in 2005."
    ],
    "audio": {
-    "file": "cache/audio/revived2/kashubian.wav",
+    "file": "cache/audio/dying3/kashubian.wav",
     "start": 0,
     "voice": "m"
    }
@@ -4694,14 +4694,14 @@ VIDEOS["revived2"] = {
    "cards": [
     "Lushootseed is the language of 'Puget Sound', where Seattle stands today.",
     "Its last fully fluent heritage speaker, 'Vi Hilbert', died in '2008'.",
-    "She spent four decades on its first 'dictionary'; about '470' people now speak it as a second language."
+    "Today it lives mostly in 'ceremonies', with about '470' second-language speakers."
    ],
    "audio": {
-    "file": "cache/audio/revived2/lushootseed.wav",
+    "file": "cache/audio/dying3/lushootseed.wav",
     "start": 0,
     "voice": "m"
    }
   }
  ]
 };
-// AUTO revived2 end
+// AUTO dying3 end
