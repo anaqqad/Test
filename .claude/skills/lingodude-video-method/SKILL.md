@@ -83,6 +83,8 @@ Code lives in `lingo/` (repo anaqqad/Test). Commit and push every finished step 
 3. Run `node make_meta.mjs <key>`, then fix the title (add "(Part N)").
 4. Write `meta/<key>.md` (Title, Description, Tags, Settings) plus plain-text `<key>_title.txt`, `_description.txt` and `_tags.txt` for copy-paste. Give the owner the metadata in copyable text boxes in chat too.
 5. Description:
+   - first line: the Preply affiliate line with https://preply.sjv.io/OYPooK (owner, 2026-12-10; `PREPLY` in
+     `tools/run_story.py` and `make_meta.mjs`; hand-written long-form descriptions need it too);
    - hook paragraph and a "which language next?" question;
    - chapters with speaker counts;
    - all recording credits, licence links and the thumbnail photo credit;

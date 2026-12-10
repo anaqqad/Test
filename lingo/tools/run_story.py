@@ -13,6 +13,9 @@ sys.path.insert(0, L)
 import fetch_audio as fa  # noqa: E402  (slug() and SR shared with render.mjs/analyze_audio.py)
 
 UA = {"User-Agent": "LingoDudeBot/1.0 (educational video credits)"}
+# Preply affiliate link (impact.com, media property @lingodude), first line of every description (owner, 2026-12-10)
+PREPLY = ("🗣️ Want to actually speak a new language? Learn with a real tutor on Preply: "
+          "https://preply.sjv.io/OYPooK (affiliate link, it supports the channel)\n\n")
 STEPS = ["spec", "fetch", "langid", "audio", "photos", "entry", "voices", "wojaks", "stills", "render", "thumb", "meta", "deliver"]
 LOG = None
 
@@ -490,7 +493,7 @@ def s_meta(S, n):
     T = S["thumb"]
     photos.append(f"- Thumbnail: {T.get('credit_place', T['photo_key'])}: photo by {pc[T['photo_key']]['artist']}, {pc[T['photo_key']]['license']}, via Wikimedia Commons")
     title = f"{S['title']} ({S['part']})"
-    desc = (M["hook"] + "\n\n" + M.get("question", "Which language should come next? Tell us in the comments 👇") +
+    desc = (PREPLY + M["hook"] + "\n\n" + M.get("question", "Which language should come next? Tell us in the comments 👇") +
             ("\n" + M["playlist_line"] if M.get("playlist_line") else "") + "\n\n" + ch + "\n\n" +
             M.get("note", "Speaker numbers are estimates; sources vary.") + "\n\nRECORDINGS (via Wikimedia Commons)\n" + "\n".join("- " + l for l in cr) +
             "\n\nPHOTOS (via Wikimedia Commons)\n" + "\n".join(photos) + "\n\n" + M.get("hashtags", "#languages #linguistics"))

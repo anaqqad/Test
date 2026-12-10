@@ -91,7 +91,9 @@ const tags = {
   hardest: "hardest languages, language difficulty, FSI, ranking languages, languages for English speakers, learn languages, linguistics, LingoDude",
 }[k] || "";
 const title = v.title;
-const desc = [intro, "", "Which language should we cover next? Tell us in the comments 👇", "", ...chapters, "",
+// Preply affiliate link (impact.com, media property @lingodude), first line of every description (owner, 2026-12-10)
+const PREPLY = "🗣️ Want to actually speak a new language? Learn with a real tutor on Preply: https://preply.sjv.io/OYPooK (affiliate link, it supports the channel)";
+const desc = [PREPLY, "", intro, "", "Which language should we cover next? Tell us in the comments 👇", "", ...chapters, "",
   ...(v.simMethod ? ["HOW WE SIMULATED IT", ...v.simMethod, "", `Texts: ${v.simTexts}.`] : v.sim ? ["HOW WE SIMULATED THEM",
     "Nobody alive has heard these languages, so every voice in this video is an AI simulation, not a recording. The method:",
     "1. A real surviving text: every line is an actual ancient text, not invented sentences.",
