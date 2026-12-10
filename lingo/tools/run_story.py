@@ -276,7 +276,9 @@ def entry_obj(S):
     return {"title": S["title"], "part": S["part"], "layout": "story", "fullClip": True, "counterLabel": S.get("counterLabel", "speakers"),
             "accent": S.get("accent", "#0077b6"), "items": items,
             # narrated (spec items have "narr"): run tools/story_tts.py <key> before step 9 (render.mjs needs narr.json)
-            **({"narrated": True} if any(it.get("narr") for it in S["items"]) else {})}
+            **({"narrated": True} if any(it.get("narr") for it in S["items"]) else {}),
+            # "Can Almost Understand" series: translation card only after the clip ends
+            **({"reveal": True} if S.get("reveal") else {})}
 
 
 def s_entry(S, n):
@@ -435,6 +437,8 @@ def s_render(S, n):
         bad.append(f"timeline has {len(tl) - 2} items")
     if lufs is None or not -18.5 <= lufs <= -14.5:
         bad.append(f"loudness {lufs} LUFS (want about -17)")
+    if S.get("reveal"):  # reveal videos: ~7 s of quiet after each clip while the translation card is read
+        sil = [x for x in sil if x[1] - x[0] > 8.0]
     if sil:
         bad.append(f"silence inside the video at {sil}")
     frames = []

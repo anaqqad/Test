@@ -1,0 +1,67 @@
+{
+ "Yorkshire Dialect": {
+  "sig": "understand3|Yorkshire Dialect",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:James speaking West Riding Yorkshire English.webm",
+    "artist": "Wikitongues Inc",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AJames_speaking_West_Riding_Yorkshire_English.webm"
+   }
+  ]
+ },
+ "Singlish": {
+  "sig": "understand3|Singlish",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Singaporean Indian speech.wav",
+    "artist": "Info-communications and Media Development Authority",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASingaporean_Indian_speech.wav"
+   }
+  ]
+ },
+ "Krio": {
+  "sig": "understand3|Krio",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Ebola Survivors in Sierra Leone tell their story- Koindu survivor -Ebola.webm",
+    "artist": "Kick Ebola",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AEbola_Survivors_in_Sierra_Leone_tell_their_story-_Koindu_survivor_-Ebola.webm"
+   }
+  ]
+ },
+ "East Frisian Low Saxon": {
+  "sig": "understand3|East Frisian Low Saxon",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Tido speaking East Frisian Low Saxon.webm",
+    "artist": "Wikitongues, Inc",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3ATido_speaking_East_Frisian_Low_Saxon.webm"
+   }
+  ]
+ },
+ "Plautdietsch": {
+  "sig": "understand3|Plautdietsch",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Plautdietsch-dialect-546.ogg",
+    "artist": "Westfäölsk Meyewiärker",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File%3APlautdietsch-dialect-546.ogg"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Yorkshire Dialect",
+  "start": 3.2,
+  "dur": 29.66
+ },
+ {
+  "name": "Singlish",
+  "start": 32.86,
+  "dur": 29.5
+ },
+ {
+  "name": "Krio",
+  "start": 62.36,
+  "dur": 20.38
+ },
+ {
+  "name": "East Frisian Low Saxon",
+  "start": 82.74,
+  "dur": 20.92
+ },
+ {
+  "name": "Plautdietsch",
+  "start": 103.66,
+  "dur": 21.88
+ },
+ {
+  "name": "outro",
+  "start": 125.54,
+  "dur": 4
+ }
+]

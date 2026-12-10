@@ -4705,3 +4705,121 @@ VIDEOS["dying3"] = {
  ]
 };
 // AUTO dying3 end
+// AUTO understand3 start (tools/run_story.py, specs/understand3.json)
+VIDEOS["understand3"] = {
+ "title": "Languages English Speakers Can Almost Understand",
+ "part": "Part 3",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#2e86de",
+ "items": [
+  {
+   "name": "Yorkshire Dialect",
+   "wojak": "u3_yorks",
+   "flag": "gb-eng",
+   "speakers": "~5 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "u3_yorkshire",
+   "place": "Arncliffe, Yorkshire Dales, England",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Yorkshire dialect, or 'Tyke', is spoken in Yorkshire, in the north of England. James is from 'Sheffield'.",
+    "'Tha' means 'you', just like the old 'thou', and 'me mam' means 'my mum'.",
+    "He said: 'We’re coming to the end of the semester. I need to think about Christmas presents now. I was just texting my mum, and she says: what do you want for Christmas?'"
+   ],
+   "audio": {
+    "file": "cache/audio/understand3/yorkshire_dialect.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Singlish",
+   "wojak": "u3_singlish",
+   "flag": "sg",
+   "speakers": "~4 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "u3_singapore",
+   "place": "Toa Payoh, Singapore",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Singlish is the everyday English of 'Singapore', mixed with 'Malay' and Chinese languages like 'Hokkien'.",
+    "In 2000 the government even launched a campaign against it: the 'Speak Good English Movement'.",
+    "He said: 'We jumped over the gate and went to the shopping mall, but the mall is like 1 or 2 km from our school. While we were walking, our DM was having his lunch there.' The 'DM' is the school’s discipline master."
+   ],
+   "audio": {
+    "file": "cache/audio/understand3/singlish.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Krio",
+   "wojak": "u3_krio",
+   "flag": "sl",
+   "speakers": "~8 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "u3_freetown",
+   "place": "Freetown, Sierra Leone",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Krio is spoken by '96%' of people in Sierra Leone, but only about '100,000' have it as their first language.",
+    "Its first speakers were freed slaves from the 'West Indies', the 'United States' and Britain who settled in 'Freetown'.",
+    "Francis survived Ebola. He said: 'That was the day I told my wife I was not feeling well. After two days I decided to go to the camp. That very day, my wife told me she was not well.'"
+   ],
+   "audio": {
+    "file": "cache/audio/understand3/krio.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "East Frisian Low Saxon",
+   "wojak": "u3_tido",
+   "flag": "de",
+   "speakers": "~200,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "u3_greetsiel",
+   "place": "Greetsiel, East Frisia, Germany",
+   "photoPos": "50% 50%",
+   "cards": [
+    "East Frisian Low Saxon is the 'Low German' of East Frisia, on Germany’s 'North Sea' coast.",
+    "It grew on top of an old 'Frisian' language, the family that is English’s closest relative on the continent.",
+    "He said: 'My name is Tido, I’m 20 years old and I come from East Frisia.' Numbers like 'twintig' (twenty) sound almost English."
+   ],
+   "audio": {
+    "file": "cache/audio/understand3/east_frisian_low_saxon.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Plautdietsch",
+   "wojak": "u3_plaut_f",
+   "flag": "mx",
+   "speakers": "~400,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "u3_mennonite",
+   "place": "A Mennonite colony in Mexico",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Plautdietsch is the Low German of the 'Mennonites': about '400,000' people speak it, mostly in the Americas.",
+    "It reached North America in '1873', and today it is heard from 'Kansas' and Manitoba to Mexico, Belize and Bolivia.",
+    "This girl lives in a Mennonite colony in Mexico. She said: 'Second, I have very cute animals.' Then she introduces her two pets, 'Bella' and 'Bambi'."
+   ],
+   "audio": {
+    "file": "cache/audio/understand3/plautdietsch.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  }
+ ],
+ "reveal": true
+};
+// AUTO understand3 end
