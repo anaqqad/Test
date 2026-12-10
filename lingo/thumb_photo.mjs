@@ -12,6 +12,7 @@ const url = (p) => pathToFileURL(path.join(HERE, p)).href;
 const css = ["montserrat/700.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${url("node_modules/@fontsource/" + f)}">`).join("");
 
 export const PHOTO_CREDITS = {
+  e1_indonesia: "Tegallalang rice terraces, Bali: photo by Philip Nalangan, CC BY 4.0, via Wikimedia Commons",
   u3_yorkshire: "Arncliffe, Yorkshire Dales: photo by Steve  Fareham, CC BY-SA 2.0, via Wikimedia Commons",
   rv3_lushootseed: "Puget Sound, Seattle: photo by Latoya Ralliford, CC BY-SA 4.0, via Wikimedia Commons",
   rv3_michif2: "Batoche, Saskatchewan: photo by Dave Bonser, CC BY-SA 3.0, via Wikimedia Commons",
@@ -87,6 +88,7 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
+  easiest1: { part: "PART 1", name: "Indonesian", photo: "e1_indonesia", pos: "50% 50%", flag: "id", hook: ["No Tenses", "At All?!"] },
   understand3: { part: "PART 3", name: "Yorkshire", photo: "u3_yorkshire", pos: "50% 50%", flag: "gb-eng", hook: ["This Is", "English?!"] },
   dying3: { part: "PART 3", name: "Lushootseed", photo: "rv3_lushootseed", pos: "50% 50%", flag: "us", hook: ["0 Native", "Speakers?!"] },
   revived2: { part: "PART 2", name: "Michif", photo: "rv3_michif2", pos: "50% 50%", flag: "ca", hook: ["French Plus", "Cree?!"] },

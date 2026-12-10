@@ -1,0 +1,44 @@
+{
+ "Spanish": {
+  "end": 19.86,
+  "f0": 250,
+  "frames": 969,
+  "voice": "f"
+ },
+ "Norwegian": {
+  "end": 20.82,
+  "f0": 211,
+  "frames": 1118,
+  "voice": "f"
+ },
+ "Swahili": {
+  "end": 17.92,
+  "f0": 99,
+  "frames": 961,
+  "voice": "m"
+ },
+ "Indonesian": {
+  "end": 19.94,
+  "f0": 162,
+  "frames": 1251,
+  "voice": "f"
+ },
+ "Afrikaans": {
+  "end": 21.84,
+  "f0": 107,
+  "frames": 838,
+  "voice": "m"
+ },
+ "Esperanto": {
+  "end": 15.72,
+  "f0": 225,
+  "frames": 853,
+  "voice": "f"
+ },
+ "Toki Pona": {
+  "end": 21.86,
+  "f0": 111,
+  "frames": 544,
+  "voice": "m"
+ }
+}

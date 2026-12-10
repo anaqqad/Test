@@ -122,7 +122,7 @@ def s_spec(S, n):
         for c in it["cards"]:
             if "'" not in c:
                 log(f"  WARN {it['name']}: card without a 'highlighted' word: {c[:60]}")
-        if not os.path.exists(f"node_modules/flag-icons/flags/4x3/{it['flag']}.svg"):
+        if it["flag"] and not os.path.exists(f"node_modules/flag-icons/flags/4x3/{it['flag']}.svg"):  # null = no flag (conlangs)
             stop(n, f"{it['name']}: no flag icon '{it['flag']}'")
     txt = json.dumps(S["meta"], ensure_ascii=False) + json.dumps([it["cards"] for it in S["items"]], ensure_ascii=False)
     if "<" in txt or ">" in txt:
@@ -138,7 +138,16 @@ def s_spec(S, n):
                 used.setdefault(it["name"].lower(), k)
     dup = [f"{x} (in {used[a]})" for it in S["items"] for x in [it["name"]]
            for a in [x.lower()] + [y.lower() for y in it.get("aliases", [])] if a in used]
-    if dup:
+    if dup and S.get("allow_reused"):
+        # owner exception, e.g. 2026-12-10: Easiest/Hardest Languages be like follow a viral format whose
+        # famous languages are already on the channel; never within the same series
+        same = [f"{x} (in {used[a]})" for it in S["items"] for x in [it["name"]]
+                for a in [x.lower()] + [y.lower() for y in it.get("aliases", [])]
+                if a in used and re.sub(r"\d+$", "", used[a]) == series]
+        if same:
+            stop(n, "already used in this series: " + ", ".join(dict.fromkeys(same)))
+        log(f"  reused languages allowed ({S['allow_reused']}): " + ", ".join(dict.fromkeys(dup)))
+    elif dup:
         stop(n, "already used on the channel: " + ", ".join(dict.fromkeys(dup)) + " (pick languages never featured before)")
     if free_gb() < 3:
         stop(n, f"only {free_gb():.1f} GB free on C: (need ~3 GB). Free your own files or ask the user; never delete other sessions' files")

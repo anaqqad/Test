@@ -4823,3 +4823,162 @@ VIDEOS["understand3"] = {
  "reveal": true
 };
 // AUTO understand3 end
+
+VIDEOS["easiest1"] = {
+ "title": "Easiest Languages be like…",
+ "part": "Part 1",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#27ae60",
+ "items": [
+  {
+   "name": "Spanish",
+   "wojak": "e1_es",
+   "flag": "es",
+   "speakers": "~600 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_spain",
+   "place": "Toledo, Spain",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Spanish is spelled the way it sounds: it has just '5' vowel sounds, English has more than '12'.",
+    "The US Foreign Service Institute puts it in its easiest group for English speakers: about '24 weeks' of study.",
+    "Andrea is from Guatemala. She said: 'My name is Andrea Ixchiu. I am a Maya K’iche’ woman from Totonicapán, Guatemala, a human rights activist and a community reporter.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/spanish.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Norwegian",
+   "wojak": "e1_no",
+   "flag": "no",
+   "speakers": "~5 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_norway",
+   "place": "Geirangerfjord, Norway",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Norwegian verbs never change for the person: 'jeg er, du er, han er' means 'I am, you are, he is'.",
+    "Thousands of words are shared with English through Old Norse: 'egg', 'sky' and 'window' came from the Vikings.",
+    "Emily is from the US. She said: 'It was hard to talk to my family, because they don’t speak perfect English. But I thought I would learn Norwegian, so my aunt helped me.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/norwegian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Swahili",
+   "wojak": "e1_sw",
+   "flag": "tz",
+   "speakers": "~100 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_tanzania",
+   "place": "Stone Town, Zanzibar, Tanzania",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Swahili is read exactly as it is written, and the stress almost always falls on the 'second-to-last' syllable.",
+    "Its verbs are built like Lego: 'ni-li-soma' is 'I-past-read', so 'I read'.",
+    "Iddy is from Tanzania. He said: 'Tanzania is a country I love. We love people, and we love being with our friends.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/swahili.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Indonesian",
+   "wojak": "e1_id",
+   "flag": "id",
+   "speakers": "~250 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_indonesia",
+   "place": "Tegallalang rice terraces, Bali, Indonesia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Indonesian has no verb tenses: 'saya makan' can mean 'I eat', 'I ate' or 'I will eat'.",
+    "To make a plural you just say the word twice: 'buku' is book, 'buku-buku' is books.",
+    "She said: 'Hello, how are you? My name is Nila, I’m from Indonesia and now I live in the Netherlands. Indonesia is very rich in cultures, languages and peoples.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/indonesian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Afrikaans",
+   "wojak": "e1_af",
+   "flag": "za",
+   "speakers": "~7 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_southafrica",
+   "place": "Table Mountain, Cape Town, South Africa",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Afrikaans verbs never change: 'ek is, jy is, hy is' means 'I am, you are, he is'.",
+    "It has no grammatical gender: every 'the' is just 'die'.",
+    "Alaric teaches linguistics in 'South Korea'. He said: 'Today I’m going to talk about the difference between Afrikaans and Dutch, and where the words come from.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/afrikaans.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Esperanto",
+   "wojak": "e1_eo",
+   "flag": null,
+   "speakers": "~100,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_esperanto",
+   "place": "Zamenhof monument, Białystok, Poland",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Esperanto was invented in '1887' to be easy: it has no irregular verbs at all.",
+    "Every noun ends in '-o' and every adjective in '-a': 'bona amiko' is 'good friend'.",
+    "Joshi lives in California: 'I learned Esperanto when I was 14, so I’ve been speaking it for almost nine years.'"
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/esperanto.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Toki Pona",
+   "wojak": "e1_tp",
+   "flag": null,
+   "speakers": "a few thousand",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1_tokipona",
+   "place": "Toronto, Canada",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Toki Pona was created in '2001' by Sonja Lang and has only about '137' words.",
+    "It uses just '14' letters, so 'jan' means person and 'jan pona' means friend: a 'good person'.",
+    "'toki, mi jan Lakuse' means 'hi, I’m Lakuse'. They are in 'ma Kalipolinia', California, looking at a fish pond."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1/toki_pona.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO easiest1 end
