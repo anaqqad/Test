@@ -5141,3 +5141,162 @@ VIDEOS["easiest1b"] = {
  ]
 };
 // AUTO easiest1b end
+// AUTO easiest2 start (tools/run_story.py, specs/easiest2.json)
+VIDEOS["easiest2"] = {
+ "title": "Easiest Languages be like…",
+ "part": "Part 2",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#27ae60",
+ "items": [
+  {
+   "name": "Bavarian",
+   "wojak": "e2_ba",
+   "flag": "de",
+   "speakers": "~14 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_konigssee",
+   "place": "Königssee, Bavaria, Germany",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Servus' means both 'hello' and 'goodbye'.",
+    "People greet each other with 'Grüß Gott', 'greet God'.",
+    "It is also spoken in most of 'Austria' and in South Tyrol."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/bavarian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Swabian",
+   "wojak": "e2_sw",
+   "flag": "hu",
+   "speakers": "~800,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_perbal2",
+   "place": "Perbál, Hungary",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Her family are 'Danube Swabians', Germans who settled Hungary in the 1700s.",
+    "In Hungary it is simply called 'Sváb'.",
+    "Swabian makes things small with '-le': a little house is a 'Häusle'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/swabian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Silesian",
+   "wojak": "e2_si",
+   "flag": "pl",
+   "speakers": "~500,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_nikiszowiec",
+   "place": "Nikiszowiec, Katowice, Poland",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a 'West Slavic' language, close to Polish.",
+    "It borrowed many 'German' words: 'ajnfach' means 'simply'.",
+    "In 2024 Poland’s parliament voted to recognise it, but the president 'vetoed' it."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/silesian.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Abruzzese",
+   "wojak": "e2_ab",
+   "flag": "it",
+   "speakers": "~1.3 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_crecchio",
+   "place": "Crecchio, Abruzzo, Italy",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a kind of 'Neapolitan', the language of southern Italy.",
+    "It has been written down since at least the '16th century'.",
+    "Vowels at the ends of words fade to a soft 'uh' sound."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/abruzzese.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Bicolano",
+   "wojak": "e2_bi",
+   "flag": "ph",
+   "speakers": "~2.5 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_cagsawa",
+   "place": "Cagsawa Ruins and Mayon Volcano, Albay, Philippines",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is spoken on the 'Bicol Peninsula', home of Mayon Volcano.",
+    "'Dios mabalos', from Spanish 'Dios', means 'thank you'.",
+    "It sits in a chain of related languages called 'Bisakol'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/bicolano.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Palembangnese",
+   "wojak": "e2_pa",
+   "flag": "id",
+   "speakers": "~3 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_palembang3",
+   "place": "Ampera Bridge, Palembang, Indonesia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a kind of 'Malay', also called Palembang Malay.",
+    "Its polite style, 'Bebaso', borrowed many 'Javanese' words.",
+    "Palembang was the heart of the old 'Srivijaya' empire."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/palembangnese.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Haryanvi",
+   "wojak": "e2_ha",
+   "flag": "in",
+   "speakers": "~13 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e2_haryana",
+   "place": "Rural Haryana, India",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a close cousin of 'Hindi', spoken all around Delhi.",
+    "Where Hindi says 'hai' (is), Haryanvi often says 'se'.",
+    "It has no official status, even in its home state of 'Haryana'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest2/haryanvi.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  }
+ ]
+};
+// AUTO easiest2 end

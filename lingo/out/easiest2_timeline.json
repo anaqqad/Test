@@ -1,0 +1,47 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Bavarian",
+  "start": 3.2,
+  "dur": 22.48
+ },
+ {
+  "name": "Swabian",
+  "start": 25.68,
+  "dur": 22.32
+ },
+ {
+  "name": "Silesian",
+  "start": 48,
+  "dur": 22.7
+ },
+ {
+  "name": "Abruzzese",
+  "start": 70.7,
+  "dur": 22.42
+ },
+ {
+  "name": "Bicolano",
+  "start": 93.12,
+  "dur": 22.76
+ },
+ {
+  "name": "Palembangnese",
+  "start": 115.88,
+  "dur": 22.68
+ },
+ {
+  "name": "Haryanvi",
+  "start": 138.56,
+  "dur": 22.72
+ },
+ {
+  "name": "outro",
+  "start": 161.28,
+  "dur": 4
+ }
+]
