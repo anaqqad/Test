@@ -4982,3 +4982,162 @@ VIDEOS["easiest1"] = {
  ]
 };
 // AUTO easiest1 end
+// AUTO easiest1b start (tools/run_story.py, specs/easiest1b.json)
+VIDEOS["easiest1b"] = {
+ "title": "Easiest Languages be like…",
+ "part": "Part 1",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#27ae60",
+ "items": [
+  {
+   "name": "Cumbrian",
+   "wojak": "e1b_cu",
+   "flag": "gb-eng",
+   "speakers": "no official count",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_cumbria",
+   "place": "Ullswater, Lake District, England",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Shepherds still count sheep 'yan, tyan, tethera'.",
+    "'Aa’s gān yam' means 'I’m going home'.",
+    "Its biggest influence came from 'Old Norse' settlers."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/cumbrian.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Haalterts",
+   "wojak": "e1b_ha",
+   "flag": "be",
+   "speakers": "one village",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_haaltert",
+   "place": "Haaltert, Belgium",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a kind of 'Brabantian' Dutch, spoken in the Belgian village of Haaltert.",
+    "'Pertang' means 'nevertheless'.",
+    "A vet is a 'pèjeremiejester'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/haalterts.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Chiac",
+   "wojak": "e1b_ch",
+   "flag": "ca",
+   "speakers": "no official count",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_shediac",
+   "place": "Shediac, New Brunswick, Canada",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It mixes 'French' and 'English', even inside one sentence.",
+    "Its name likely comes from the town of 'Shediac'.",
+    "It even has its own cartoon superhero: 'Acadieman'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/chiac.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Triestine",
+   "wojak": "e1b_tr",
+   "flag": "it",
+   "speakers": "no official count",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_trieste",
+   "place": "Piazza Unità d’Italia, Trieste, Italy",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It replaced the old 'Tergestine' language of Trieste by the 1800s.",
+    "'Piròn', the word for fork, comes from 'Greek'.",
+    "Trieste flew 'six different flags' in the 20th century."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/triestine.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Aromanian",
+   "wojak": "e1b_ar",
+   "flag": "mk",
+   "speakers": "~250,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_krusevo",
+   "place": "Kruševo, North Macedonia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is a cousin of Romanian spoken across the Balkans, also called 'Vlach'.",
+    "Like Greek and Albanian, it has 'no infinitive' verb form.",
+    "It has been an official language in 'Kruševo' since 2006."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/aromanian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Chavacano",
+   "wojak": "e1b_cv",
+   "flag": "ph",
+   "speakers": "~600,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_zamboanga",
+   "place": "Paseo del Mar, Zamboanga City, Philippines",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is the only 'Spanish-based creole' in Asia.",
+    "Its words come mostly from 'Spanish', its grammar from Philippine languages.",
+    "Its name comes from a Spanish word for 'poor taste'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/chavacano.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Banjar",
+   "wojak": "e1b_bj",
+   "flag": "id",
+   "speakers": "~4 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "e1b_banjarmasin",
+   "place": "Lok Baintan floating market, South Kalimantan, Indonesia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "It is the everyday 'common language' of South Kalimantan, on Borneo.",
+    "Like Malay, it has 'no verb tenses' to learn.",
+    "It has no 'e' or 'o' sounds: kréték becomes 'karitik'."
+   ],
+   "audio": {
+    "file": "cache/audio/easiest1b/banjar.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO easiest1b end
