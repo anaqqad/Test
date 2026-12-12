@@ -358,3 +358,7 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     'do' depend on the verb and tense). Show what that does to a simple conversation. Other candidates: Scottish
     Gaelic, Latin (no single yes/no word), Mandarin (echoes the verb: 'Nǐ qù ma?' 'Qù.'), Finnish (often echoes the
     verb). Real recordings only (Wikitongues, Lingua Libre). Not started.
+
+43. "Spanish Accents Around the World be like" and other "<Language> Accents be like" videos (owner, 2026-12-12:
+    "ideas for next videos, not now"). Reference channel youtube.com/@lingwojak, where Spanish accents got 118K
+    views in 10 days; see `ideas/reference_lingwojak.md`. Real recordings only. Not started.
