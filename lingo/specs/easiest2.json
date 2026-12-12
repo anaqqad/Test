@@ -1,0 +1,220 @@
+{
+  "key": "easiest2",
+  "series": "easiest",
+  "title": "Easiest Languages be like…",
+  "part": "Part 2",
+  "accent": "#27ae60",
+  "counterLabel": "speakers",
+  "src_dir": "cache/easiest2/src",
+  "photo_credits": "cache/easiest2/photo_credits.json",
+  "file_stem": "easiest_languages_be_like_part2",
+  "clip_len": 22.0,
+  "research": "Own Wikitongues inventory (wt_new.json, unused on the channel), 2026-12-11; Atlaans dropped (NC note), Kreel dropped (constructed)",
+  "items": [
+    {
+      "name": "Bavarian",
+      "source": "WIKITONGUES- Carolin speaking Bavarian.webm",
+      "src_key": "bavarian",
+      "start": 25.0,
+      "voice": "f",
+      "flag": "de",
+      "speakers": "~14 million",
+      "photo_file": "Watzmann königssee st bartholomä.jpg",
+      "photo_key": "e2_konigssee",
+      "place": "Königssee, Bavaria, Germany",
+      "cards": [
+        "'Servus' means both 'hello' and 'goodbye'.",
+        "People greet each other with 'Grüß Gott', 'greet God'.",
+        "It is also spoken in most of 'Austria' and in South Tyrol."
+      ],
+      "wojak": "e2_ba",
+      "wojak_prompt": "a young white woman about 20 years old, long wavy light brown hair, olive green t-shirt, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Carolin_speaking_Bavarian.webm",
+        "https://en.wikipedia.org/wiki/Bavarian_language"
+      ]
+    },
+    {
+      "name": "Swabian",
+      "source": "WIKITONGUES- Mária speaking Swabian and Hungarian.webm",
+      "src_key": "swabian",
+      "start": 25.0,
+      "voice": "f",
+      "flag": "hu",
+      "speakers": "~800,000",
+      "photo_file": "Perbál, községháza 2021 01.jpg",
+      "photo_key": "e2_perbal2",
+      "place": "Perbál, Hungary",
+      "cards": [
+        "Her family are 'Danube Swabians', Germans who settled Hungary in the 1700s.",
+        "In Hungary it is simply called 'Sváb'.",
+        "Swabian makes things small with '-le': a little house is a 'Häusle'."
+      ],
+      "wojak": "e2_sw",
+      "wojak_prompt": "an elderly white woman about 85 years old, short curly pale blonde hair, light grey cardigan over a checked blouse, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_M%C3%A1ria_speaking_Swabian_and_Hungarian.webm",
+        "https://en.wikipedia.org/wiki/Danube_Swabians",
+        "https://en.wikipedia.org/wiki/Swabian_German"
+      ]
+    },
+    {
+      "name": "Silesian",
+      "source": "WIKITONGUES- Piotr speaking Silesian and English.webm",
+      "src_key": "silesian",
+      "start": 0.0,
+      "voice": "m",
+      "flag": "pl",
+      "speakers": "~500,000",
+      "photo_file": "Nikiszowiec, courtyard with chimneys, 2024-08-09.jpg",
+      "photo_key": "e2_nikiszowiec",
+      "place": "Nikiszowiec, Katowice, Poland",
+      "cards": [
+        "It is a 'West Slavic' language, close to Polish.",
+        "It borrowed many 'German' words: 'ajnfach' means 'simply'.",
+        "In 2024 Poland’s parliament voted to recognise it, but the president 'vetoed' it."
+      ],
+      "wojak": "e2_si",
+      "wojak_prompt": "a white man about 40 years old, very short brown hair, rectangular glasses, light stubble, red t-shirt, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silesian_language"
+      ],
+      "start_note": "Piotr introduces himself in Silesian: 'Ślōnsko gŏdka…' (Whisper medium 0-20 s)"
+    },
+    {
+      "name": "Abruzzese",
+      "source": "WIKITONGUES- Stefano speaking Abruzzese.webm",
+      "src_key": "abruzzese",
+      "start": 25.0,
+      "voice": "m",
+      "flag": "it",
+      "speakers": "~1.3 million",
+      "photo_file": "Il Castello Ducale di Crecchio.jpg",
+      "photo_key": "e2_crecchio",
+      "place": "Crecchio, Abruzzo, Italy",
+      "cards": [
+        "It is a kind of 'Neapolitan', the language of southern Italy.",
+        "It has been written down since at least the '16th century'.",
+        "Vowels at the ends of words fade to a soft 'uh' sound."
+      ],
+      "wojak": "e2_ab",
+      "wojak_prompt": "a young white man about 25 years old, dark brown hair swept to the side, black turtleneck sweater, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Stefano_speaking_Abruzzese.webm",
+        "https://en.wikipedia.org/wiki/Abruzzese_dialect"
+      ]
+    },
+    {
+      "name": "Bicolano",
+      "source": "WIKITONGUES- Adela speaking Bicolano.webm",
+      "src_key": "bicolano",
+      "start": 84.0,
+      "voice": "f",
+      "flag": "ph",
+      "speakers": "~2.5 million",
+      "photo_file": "Cagsawa Ruins, Legazpi, Philippines - Flickr.jpg",
+      "photo_key": "e2_cagsawa",
+      "place": "Cagsawa Ruins and Mayon Volcano, Albay, Philippines",
+      "cards": [
+        "It is spoken on the 'Bicol Peninsula', home of Mayon Volcano.",
+        "'Dios mabalos', from Spanish 'Dios', means 'thank you'.",
+        "It sits in a chain of related languages called 'Bisakol'."
+      ],
+      "wojak": "e2_bi",
+      "wojak_prompt": "a Filipino woman about 55 years old, shoulder-length dark brown hair, thin glasses, black quilted jacket, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Adela_speaking_Bicolano.webm",
+        "https://en.wikipedia.org/wiki/Central_Bikol_language"
+      ],
+      "start_note": "Bikol about keeping the language at home in Ireland, no English (84-106 s)"
+    },
+    {
+      "name": "Palembangnese",
+      "source": "WIKITONGUES- Ihsan and Septiadi speaking Palembangnese.webm",
+      "src_key": "palembangnese",
+      "start": 20.0,
+      "voice": "m",
+      "flag": "id",
+      "speakers": "~3 million",
+      "photo_file": "LRT Palembang Ampera Bridge.jpg",
+      "photo_key": "e2_palembang3",
+      "place": "Ampera Bridge, Palembang, Indonesia",
+      "cards": [
+        "It is a kind of 'Malay', also called Palembang Malay.",
+        "Its polite style, 'Bebaso', borrowed many 'Javanese' words.",
+        "Palembang was the heart of the old 'Srivijaya' empire."
+      ],
+      "wojak": "e2_pa",
+      "wojak_prompt": "a young Indonesian man about 22 years old, short black hair, pink checked shirt, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Ihsan_and_Septiadi_speaking_Palembangnese.webm",
+        "https://en.wikipedia.org/wiki/Palembang_Malay",
+        "https://en.wikipedia.org/wiki/Srivijaya"
+      ],
+      "start_note": "'apa sih yang bikin kita bangga jadi wong Palembang?' (20-42 s)"
+    },
+    {
+      "name": "Haryanvi",
+      "source": "WIKITONGUES- Nitesh speaking Haryanvi.webm",
+      "src_key": "haryanvi",
+      "start": 25.0,
+      "voice": "f",
+      "flag": "in",
+      "speakers": "~13 million",
+      "photo_file": "Road through paddy fields in rural Haryana, India.jpg",
+      "photo_key": "e2_haryana",
+      "place": "Rural Haryana, India",
+      "cards": [
+        "It is a close cousin of 'Hindi', spoken all around Delhi.",
+        "Where Hindi says 'hai' (is), Haryanvi often says 'se'.",
+        "It has no official status, even in its home state of 'Haryana'."
+      ],
+      "wojak": "e2_ha",
+      "wojak_prompt": "a young Indian woman about 22 years old, black hair tied back, plain black blouse, calm, friendly, gentle smile, nothing in the hands",
+      "clip_len": 22.0,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Nitesh_speaking_Haryanvi.webm",
+        "https://en.wikipedia.org/wiki/Haryanvi_language"
+      ]
+    }
+  ],
+  "thumb": {
+    "name": "Bavarian",
+    "flag": "de",
+    "hook": [
+      "Is This",
+      "German?!"
+    ],
+    "photo_file": "Watzmann königssee st bartholomä.jpg",
+    "photo_key": "e2_konigssee",
+    "credit_place": "Königssee, Bavaria",
+    "wojak_from": "e2_ba"
+  },
+  "meta": {
+    "hook": "Seven more languages you have probably never heard of, and you may understand more than you think: Bavarian from the Alps, Swabian from a German village in Hungary, Silesian from southern Poland, Abruzzese from central Italy, Bicolano from the Philippines, Palembangnese from Sumatra and Haryanvi from around Delhi.",
+    "question": "Which easy language should be in Part 3? Tell us in the comments 👇",
+    "playlist": "Easiest Languages be like",
+    "hashtags": "#languages #languagelearning #linguistics",
+    "tags": [
+      "easiest languages",
+      "easiest languages to learn",
+      "Bavarian",
+      "Swabian",
+      "Silesian",
+      "Abruzzese",
+      "Bicolano",
+      "Palembangnese",
+      "Haryanvi",
+      "languages be like",
+      "language learning",
+      "linguistics",
+      "LingoDude"
+    ]
+  }
+}

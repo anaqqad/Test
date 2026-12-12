@@ -1,0 +1,162 @@
+{
+ "key": "dying3",
+ "series": "extinct",
+ "title": "Dying Languages be like…",
+ "part": "Part 3",
+ "accent": "#7a1f2b",
+ "counterLabel": "speakers",
+ "src_dir": "cache/dying3/src",
+ "photo_credits": "cache/dying3/photo_credits.json",
+ "file_stem": "dying_languages_be_like_part3",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Mohawk",
+   "aliases": [
+    "Kanien’kéha",
+    "Kanienkeha"
+   ],
+   "source": "Kwak'wala Language Group (Mohawk).webm",
+   "src_key": "mohawk",
+   "start": 40.0,
+   "clip_len": 25.0,
+   "start_note": "NCCIE story dubbed into Mohawk; Mohawk narration 30-200 s (Whisper: no English)",
+   "voice": "m",
+   "flag": "ca",
+   "speakers": "~3,500",
+   "photo_file": "Kahnawake vue de Montréal 1.jpg",
+   "photo_key": "rv3_mohawk",
+   "place": "Kahnawake across the St. Lawrence, Quebec",
+   "cards": [
+    "Mohawk, or 'Kanien’kéha', has about '3,500' speakers in Quebec, Ontario and New York.",
+    "Few 'first-language' speakers are left, and most of them are 'elders'.",
+    "Since '1979' the 'Akwesasne Freedom School' has fought to keep it alive."
+   ],
+   "wojak": "rv3_mohawk",
+   "wojak_prompt": "a man in his thirties, light brown skin, short neat black hair cut evenly all over (an ordinary short haircut, not a mohawk hairstyle), clean shaven, wearing a plain black polo shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mohawk_language",
+    "https://en.wikipedia.org/wiki/Akwesasne_Freedom_School",
+    "https://commons.wikimedia.org/wiki/File:Kwak%27wala_Language_Group_(Mohawk).webm"
+   ],
+   "allow_en": true,
+   "allow_en_note": "Whisper has no model for this language: it guesses 'en' with nonsense text (medium model: avg logprob -0.8 to -1.2, no real English words); speech checked 2026-12-09"
+  },
+  {
+   "name": "Michif",
+   "source": "Inuktitut in Nunatsiavut Schools (Michif).webm",
+   "src_key": "michif",
+   "start": 77.0,
+   "clip_len": 25.0,
+   "start_note": "NCCIE story with a Michif voice-over 77-118 s; English interview after 119 s",
+   "voice": "f",
+   "flag": "ca",
+   "speakers": "~1,500",
+   "photo_file": "Batoche Church and Rectory Viewed from Cemetery.jpg",
+   "photo_key": "rv3_michif2",
+   "place": "Batoche, the Métis heartland, Saskatchewan",
+   "cards": [
+    "Michif mixes 'French' nouns with 'Cree' verbs in the same sentence.",
+    "It grew among the 'Métis', families of French fur traders and Cree and Ojibwe women.",
+    "Only '1,485' people in Canada can hold a conversation in it, most as a 'second language'."
+   ],
+   "wojak": "rv3_michif",
+   "wojak_prompt": "a Métis woman in her forties, light skin, light brown hair pulled back with sunglasses resting on her head, wearing a grey top with navy sleeves, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michif",
+    "https://www12.statcan.gc.ca/census-recensement/2021/as-sa/98-200-X/2021012/98-200-X2021012-eng.cfm",
+    "https://commons.wikimedia.org/wiki/File:Inuktitut_in_Nunatsiavut_Schools_(Michif).webm"
+   ]
+  },
+  {
+   "name": "Kashubian",
+   "source": "Ojcze nasz po kaszebsku.ogg",
+   "src_key": "kashubian",
+   "start": 0.0,
+   "clip_len": 24.0,
+   "start_note": "Lord's Prayer recited in Kashubian, 24.5 s",
+   "voice": "m",
+   "flag": "pl",
+   "speakers": "~88,000",
+   "photo_file": "Widok z wieżycy na jezioro ostrzyckie.jpg",
+   "photo_key": "rv3_kashubian",
+   "place": "Lake Ostrzyckie from Wieżyca, Kashubia",
+   "cards": [
+    "Kashubian is spoken near 'Gdańsk', on Poland’s Baltic coast.",
+    "People using it at home fell from '108,000' in 2011 to '87,600' in 2021.",
+    "Under communist rule it was kept out of 'schools'; it became a 'regional language' only in 2005."
+   ],
+   "wojak": "rv3_kashubian",
+   "wojak_prompt": "a man in his thirties, light skin, short light brown hair, clean shaven, wearing a navy blue sweater, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kashubian_language",
+    "https://commons.wikimedia.org/wiki/File:Ojcze_nasz_po_kaszebsku.ogg"
+   ]
+  },
+  {
+   "name": "Lushootseed",
+   "source": "Lummi Elder Bill James speaks Lushootseed prayer!.webm",
+   "src_key": "lushootseed",
+   "start": 150.0,
+   "clip_len": 25.0,
+   "start_note": "Bill James, Salish speech 60-240 s; English intro by host 0-40 s",
+   "voice": "m",
+   "flag": "us",
+   "speakers": "0 native",
+   "photo_file": "Puget Sound - Olympic Mountains - Grain Ship.jpg",
+   "photo_key": "rv3_lushootseed",
+   "place": "Puget Sound and the Olympic Mountains, Seattle",
+   "cards": [
+    "Lushootseed is the language of 'Puget Sound', where Seattle stands today.",
+    "Its last fully fluent heritage speaker, 'Vi Hilbert', died in '2008'.",
+    "Today it lives mostly in 'ceremonies', with about '470' second-language speakers."
+   ],
+   "wojak": "rv3_lushootseed",
+   "wojak_prompt": "an elderly Coast Salish man in his seventies, light brown skin, grey moustache, glasses, wearing a woven cedar-bark hat and a blue shirt with a black and white woven shawl, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lushootseed",
+    "https://en.wikipedia.org/wiki/Vi_Hilbert",
+    "https://commons.wikimedia.org/wiki/File:Lummi_Elder_Bill_James_speaks_Lushootseed_prayer!.webm"
+   ],
+   "allow_en": true,
+   "allow_en_note": "Whisper has no model for this language: it guesses 'en' with nonsense text (medium model: avg logprob -0.8 to -1.2, no real English words); speech checked 2026-12-09"
+  }
+ ],
+ "thumb": {
+  "name": "Lushootseed",
+  "flag": "us",
+  "hook": [
+   "0 Native",
+   "Speakers?!"
+  ],
+  "photo_file": "Puget Sound - Olympic Mountains - Grain Ship.jpg",
+  "photo_key": "rv3_lushootseed",
+  "credit_place": "Puget Sound, Seattle",
+  "wojak_from": "rv3_lushootseed"
+ },
+ "meta": {
+  "hook": "Four more languages on the edge: Mohawk from Quebec, Ontario and New York, Michif, the French and Cree language of the Métis, Kashubian from Poland's Baltic coast, and Lushootseed from Puget Sound, which lost its last fully fluent heritage speaker in 2008. Every voice is a real recording shared on Wikimedia Commons.",
+  "question": "Which dying language should we hear next? Tell us in the comments 👇",
+  "playlist_line": "",
+  "playlist": "Dying Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary. Recordings: National Centre for Collaboration in Indigenous Education, Descendants Committee of Seattle and Warszk, on Wikimedia Commons.",
+  "hashtags": "#languages #linguistics #endangeredlanguages",
+  "tags": [
+   "dying languages",
+   "dying languages be like",
+   "endangered languages",
+   "last speakers",
+   "Mohawk language",
+   "Kanien'kéha",
+   "Michif",
+   "Métis",
+   "Kashubian",
+   "Lushootseed",
+   "Salish languages",
+   "indigenous languages",
+   "languages be like",
+   "linguistics",
+   "LingoDude"
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+id	t0	t1	dur	visual	camMove	narration
+h1	0.0	4.0	4.0	text: 550+ years of Swedish rule	cam	Sweden ruled Finland for more than five hundred and fifty years.
+h2	4.0	9.4	5.4	pin	cam	For most of that time, Swedish was the language of the courts, the government and the universities.
+h3	9.4	14.5	5.1	number: OF FINLAND SPEAKS SWEDISH AS A FIRST LANGUAGE (2024)	cam	And yet today, only about five percent of Finland speaks Swedish as a first language.
+h4	14.5	19.2	4.7	grid: 100 people in Finland: about 5 have Swedish as their first language		Line up a hundred people in Finland, and about five of them grew up speaking Swedish.
+h5	19.2	25.8	6.6	text: Did Swedish just leave in 1809?		I'd always assumed the Swedes left in eighteen-oh-nine and took their language with them. But that's not really what happened.
+h6	25.8	32.8	7.1	text: Finnish inland. Swedish on the coast.		Even under Swedish rule, most people in Finland spoke Finnish. Swedish lived on the coast and on the islands. And it still does.
+h6m	32.8	38.1	5.3	portrait: Who were they?		And the people who fought hardest to replace Swedish with Finnish? Many of them spoke Swedish at home.
+h7	38.1	42.6	4.5	title		So how did five centuries of Swedish rule end up as five percent?
+a0	42.6	46.2	3.6	chapter: How Swedish Came to Finland		Let's start at the beginning.
+a1	46.2	51.8	5.5	text: A crusade in the 1150s?	cam	The traditional story starts with a Swedish crusade to south-west Finland in the eleven-fifties.
+a2	51.8	55.3	3.5	text: Most likely never happened		The problem is, historians think it most likely never happened.
+a3	55.3	65.5	10.2	text: Written evidence: mid-1200s		The written evidence of Swedish rule only starts in the middle of the twelve-hundreds. Erik's Chronicle describes a second crusade around twelve fifty, and a third in twelve ninety-three.
+a4	65.5	71.4	5.9	text: 1323: Treaty of Nöteborg		Then in thirteen twenty-three, the Treaty of Nöteborg drew the first border between Sweden and Novgorod.
+a4d	71.4	74.6	3.2	dochand: A later Russian copy of the treaty		Sweden's eastern border, on paper, for the first time.
+a5	74.6	82.6	8.1	text: Settlers came by sea	cam	Swedish settlers came by sea, thousands of them. And they didn't spread across the country. They stayed on the archipelago and parts of the coast.
+a6	82.6	86.0	3.3	text: On the coast: Finnish a minority		In those coastal strips, Finnish speakers became the minority.
+a7	86.0	89.2	3.2	text: Inland: Finnish	cam	But away from the sea, people kept speaking Finnish.
+a8	89.2	100.4	11.3	text: Finnish: Uralic. Swedish: Germanic.		And Finnish isn't some cousin of Swedish. It's Uralic, related to Estonian and Karelian, and very distantly to Hungarian. Swedish is Germanic, like English. Here's how different it sounds. This is Jenni.
+a9	100.4	122.6	22.2	RECORDING jenni		
+a10	122.6	133.9	11.3	pin	cam	From the fifteen-hundreds, Swedish ran the courts, the administration and higher education. But most people inland still spoke Finnish every day. The language of power and the language of home were never the same.
+a11	133.9	142.2	8.3	text: ~1,100 Swedish loanwords	cam	Finnish soaked up about eleven hundred Swedish loanwords, many of them Latin or Greek to begin with. Words crossed over. People mostly didn't.
+a12	142.2	150.5	8.3	text: 1734 law code: also in Finnish	cam	But the state still needed ordinary people to understand it. Sweden's new law code of seventeen thirty-four was translated into Finnish.
+a13	150.5	157.1	6.7	number: ALMOST 20% SPOKE SWEDISH IN THE 1700s (FIGURES WITHOUT KARELIA)		In the seventeen-hundreds, almost one in five people spoke Swedish. And that's without counting Karelia, in the east.
+a14	157.1	170.9	13.7	pin	cam	To hear Swedish from the islands, go to Åland, between Sweden and Finland. Its dialects sound close to the Swedish just across the water. This is Gustav, born in eighteen ninety-six and recorded in nineteen seventy-one, talking about day wages.
+a15	170.9	194.7	23.9	RECORDING aland		
+b0	194.7	198.3	3.6	chapter: 1809: The Rule Changes		Then came eighteen-oh-nine.
+b1	198.3	208.6	10.3	text: 1808–09: the Finnish War	cam	Russia had already taken Finland's south-east, in seventeen twenty-one and seventeen forty-three. Then in eighteen-oh-eight, Russia and Sweden went to war again. Sweden lost.
+b2	208.6	214.2	5.6	doc3d: The last page: signatures and seals		On the seventeenth of September, eighteen-oh-nine, Sweden signed Finland over to the Russian Empire.
+b3	214.2	218.5	4.3	text: Grand Duchy of Finland		Finland became a Grand Duchy, autonomous, with the Russian tsar as its ruler.
+b4	218.5	225.0	6.6	text: Swedish stays		This is where I expected Russia to push Swedish out. It didn't. Swedish stayed the only language of the administration.
+b5	225.0	229.5	4.5	grid: 1809: ABOUT 15 IN 100 SPOKE SWEDISH		About fifteen percent of the population spoke it.
+b6	229.5	237.9	8.4	text: 1812: capital to Helsinki	cam	On the eighth of April, eighteen-twelve, the capital moved from Turku to Helsinki, closer to Saint Petersburg and further from Swedish influence.
+b7	237.9	246.2	8.2	plate		The funny part? Helsinki itself was a mostly Swedish-speaking town, called Helsingfors. And it stayed that way until late in the eighteen-hundreds.
+b8p	246.2	250.4	4.2	portrait: Elias Lönnrot	cam	The real change came from inside, from people like Elias Lönnrot.
+b8	250.4	255.5	5.2	docflat: Finnish folk poetry, in print		In eighteen thirty-five, he published the Kalevala, an epic built from Finnish folk poetry.
+b9	255.5	260.7	5.2	portrait: J. V. Snellman	cam	In eighteen forty-four, Johan Vilhelm Snellman launched a newspaper called Saima.
+b10	260.7	265.1	4.4	docflat: Snellman’s newspaper		His argument: Finnish, not Swedish, should be the language of schools and government.
+b11	265.1	275.4	10.3	portrait: J. V. Snellman	cam	And here's the twist I mentioned. Snellman's own mother tongue was Swedish. So was that of many early Finnish-language activists. Swedish speakers helped put Finnish in charge.
+b12	275.4	287.1	11.7	dochand: Finnish raised to equal status with Swedish		In eighteen sixty-three, a decree of Tsar Alexander the Second raised Finnish to equal status with Swedish. Snellman helped bring it about, and it set a deadline for Finnish to become a language of the administration.
+b13	287.1	294.5	7.4	text: 1865: service in Finnish		From eighteen sixty-five, state offices had to answer people in Finnish when asked. More and more secondary schools switched to Finnish.
+b15	294.5	298.0	3.5	text: 1900: Helsinki mostly Finnish	cam	Finnish-speaking workers and students poured into Helsinki.
+b15p	298.0	302.0	4.0	plate		By nineteen hundred, the capital was mostly Finnish-speaking.
+b16	302.0	307.5	5.5	grid: 1809: ABOUT 15 IN 100	cam	Swedish speakers were down to twelve point nine percent, out of two point six million people.
+b17	307.5	312.4	5.0	text: 1902: Finnish official		In nineteen-oh-two, a second decree made Finnish an official language of the administration.
+b18	312.4	315.6	3.2	text: 1917: independence		And in nineteen seventeen, Finland became independent.
+c0	315.6	319.2	3.6	chapter: Where Swedish Survived		So where did Swedish survive?
+c1	319.2	322.8	3.6	text: Four coastal areas	cam	Pretty much where it started. On the coast, in four areas.
+c2	322.8	334.3	11.4	text: Four coastal areas		Ostrobothnia, on the west coast. Nyland, the south coast around Helsinki. Åboland, the archipelago off Turku. And Åland, out in the Baltic. Everywhere else, Finnish is the everyday language.
+c7	334.3	342.2	7.9	number: OF ÅLAND’S VOTERS SIGNED A 1919 PETITION TO JOIN SWEDEN	cam	Åland nearly left altogether. In nineteen nineteen, ninety-six point four percent of its voters signed a petition to join Sweden.
+c8	342.2	347.5	5.3	text: 1921: League of Nations: autonomy		Finland kept it. But in nineteen twenty-one, the League of Nations confirmed Åland's autonomy.
+c9	347.5	354.8	7.3	text: Swedish only · 85% first language		Today, Swedish is its only official language. Eighty-five point two percent speak it first, the highest share anywhere in Finland.
+c10	354.8	361.6	6.8	pin	cam	On the mainland, Närpes in Ostrobothnia was the last Swedish-only municipality, until twenty sixteen.
+c11	361.6	372.5	10.9	text: Hard even for other Swedes		Its dialect is known for being hard to follow, even for other Swedish speakers. This is Edvin, born in Nämpnäs in nineteen thirty-seven, remembering the years when Finnish buyers came for the herring.
+c12	372.5	399.4	26.9	RECORDING narpes		
+c13	399.4	404.0	4.6	number: OF HELSINKI’S PEOPLE ARE NATIVE SWEDISH SPEAKERS	cam	And in Helsinki, about five and a half percent are native Swedish speakers.
+c14	404.0	413.3	9.3	photo: HELSINKI TODAY: STREET SIGNS IN FINNISH AND SWEDISH		Many of them are bilingual. You can see it on the street signs. Here's a young woman from Helsinki, recorded in two thousand six, on children who never stop asking why.
+c15	413.3	437.7	24.4	RECORDING helsinki		
+c16	437.7	448.4	10.7	text: No tonal word accent	cam	If you know Swedish from Sweden, you might notice something. Most Finland Swedish has no tonal word accent. The one exception is around Snappertuna, on the south coast.
+d0	448.4	452.0	3.6	chapter: The Number		Now, about that five percent.
+d1	452.0	467.3	15.3	chart: SHARE OF SWEDISH SPEAKERS IN FINLAND	cam	The share kept falling. Almost twenty percent in the seventeen-hundreds. Fifteen in eighteen-oh-nine. Twelve point nine in nineteen hundred. Eight point six in nineteen fifty, out of four million people. Five point nine in nineteen ninety, out of five million. And five point one today.
+d3	467.3	478.1	10.7	versus: SWEDISH SPEAKERS IN FINLAND (STATISTICS FINLAND)		But that's the share. Count the people instead. In nineteen eighty, about three hundred thousand. In twenty twenty-one, about two hundred and eighty-eight thousand. For forty years, the number barely moved.
+d4	478.1	485.9	7.8	race: SWEDISH SPEAKERS VS EVERYONE ELSE		The Swedish speakers barely shrank. The Finnish speakers just grew much faster. Today Finnish is the first language of about eighty-four percent.
+d5	485.9	495.7	9.8	text: Emigrants to Sweden: 30–50% Swedish speakers	cam	Emigration hit them harder, too. Of the many Finns who moved to Sweden in the second half of the nineteen-hundreds, an estimated thirty to fifty percent spoke Swedish.
+d6	495.7	501.1	5.4	text: One language per person	cam	And Finland registers only one language per person. Finnish or Swedish. Never both.
+d7	501.1	508.5	7.4	text: ~70% register as Swedish	cam	In bilingual families, about seventy percent register their kids as Swedish speakers. That's a two thousand seven estimate.
+d9	508.5	516.2	7.7	text: Swedish: compulsory in school	cam	But a first language isn't the whole story. Every Finnish school teaches Swedish as a compulsory subject, by sixth grade at the latest.
+d10	516.2	521.0	4.7	number: OF OTHER FINNISH CITIZENS COULD HOLD A CONVERSATION IN SWEDISH (2012)	cam	In twenty twelve, forty-four percent of other Finns could hold a conversation in it.
+e0	521.0	524.6	3.6	chapter: What’s Left		So what's left?
+e1	524.6	534.1	9.5	quote: The national languages of Finland are Finnish and Swedish.	cam	Quite a lot, actually. The constitution says it plainly: the national languages of Finland are Finnish and Swedish. Authorities have to serve both, on an equal basis.
+e3	534.1	543.2	9.2	text: 33 of 308 bilingual	cam	Thirty-three of three hundred and eight municipalities are officially bilingual. That happens when Swedish speakers make up eight percent, or three thousand people.
+e4	543.2	550.6	7.3	docflat: The national Swedish-language daily	cam	There's Swedish public broadcasting, Svenska Yle, and Hufvudstadsbladet, the only national Swedish-language daily.
+e5	550.6	555.3	4.7	portrait: J. L. Runeberg	cam	Even the national anthem, Vårt land, was written in Swedish, by Runeberg.
+e6	555.3	558.6	3.3	portrait: Tove Jansson	cam	And the Moomins? Tove Jansson wrote them in Swedish.
+e7	558.6	567.1	8.5	map	cam	So: fifteen percent in eighteen-oh-nine. Five point one today. The Swedish speakers are still there. There are just far more Finnish speakers around them.
+e8	567.1	572.4	5.3	text: Rulers: Swedish. Homes: Finnish.		Swedish was the language of the rulers. But at home, most of Finland always spoke Finnish.
+e9	572.4	580.3	8.0	text: The coast never left		When the rulers left, the Swedish speakers on the coast stayed. That's what surprised me most. Swedish never really spread. It just stayed where it landed.
+e10	580.3	587.3	7.0	end		So, is five percent a small number, or a survival of more than seven centuries? Tell me in the comments.

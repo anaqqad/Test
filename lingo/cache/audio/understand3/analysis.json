@@ -1,0 +1,32 @@
+{
+ "Yorkshire Dialect": {
+  "end": 22.66,
+  "f0": 99,
+  "frames": 850,
+  "voice": "m"
+ },
+ "Singlish": {
+  "end": 22.5,
+  "f0": 119,
+  "frames": 1130,
+  "voice": "m"
+ },
+ "Krio": {
+  "end": 13.38,
+  "f0": 145,
+  "frames": 697,
+  "voice": "m"
+ },
+ "East Frisian Low Saxon": {
+  "end": 13.92,
+  "f0": 116,
+  "frames": 470,
+  "voice": "m"
+ },
+ "Plautdietsch": {
+  "end": 14.88,
+  "f0": 250,
+  "frames": 772,
+  "voice": "f"
+ }
+}

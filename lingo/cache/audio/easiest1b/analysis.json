@@ -1,0 +1,44 @@
+{
+ "Cumbrian": {
+  "end": 21.94,
+  "f0": 92,
+  "frames": 862,
+  "voice": "m"
+ },
+ "Haalterts": {
+  "end": 21.72,
+  "f0": 122,
+  "frames": 1028,
+  "voice": "m"
+ },
+ "Chiac": {
+  "end": 21.3,
+  "f0": 133,
+  "frames": 714,
+  "voice": "m"
+ },
+ "Triestine": {
+  "end": 21.9,
+  "f0": 134,
+  "frames": 1256,
+  "voice": "m"
+ },
+ "Aromanian": {
+  "end": 21.88,
+  "f0": 213,
+  "frames": 1445,
+  "voice": "f"
+ },
+ "Chavacano": {
+  "end": 19.76,
+  "f0": 216,
+  "frames": 1002,
+  "voice": "f"
+ },
+ "Banjar": {
+  "end": 21.86,
+  "f0": 119,
+  "frames": 1149,
+  "voice": "m"
+ }
+}

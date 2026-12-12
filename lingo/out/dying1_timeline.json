@@ -1,0 +1,52 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Wyandot",
+  "start": 3.2,
+  "dur": 25.58
+ },
+ {
+  "name": "Paipai",
+  "start": 28.78,
+  "dur": 25.66
+ },
+ {
+  "name": "Chukchi",
+  "start": 54.44,
+  "dur": 25.22
+ },
+ {
+  "name": "Ishir",
+  "start": 79.66,
+  "dur": 25.64
+ },
+ {
+  "name": "Jek",
+  "start": 105.3,
+  "dur": 25.74
+ },
+ {
+  "name": "Lo-Toga",
+  "start": 131.04,
+  "dur": 25.74
+ },
+ {
+  "name": "Niuafo'ou",
+  "start": 156.78,
+  "dur": 25.64
+ },
+ {
+  "name": "Transylvanian Saxon",
+  "start": 182.42,
+  "dur": 25.58
+ },
+ {
+  "name": "outro",
+  "start": 208,
+  "dur": 4
+ }
+]

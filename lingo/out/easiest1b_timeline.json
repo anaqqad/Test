@@ -1,0 +1,47 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Cumbrian",
+  "start": 3.2,
+  "dur": 22.74
+ },
+ {
+  "name": "Haalterts",
+  "start": 25.94,
+  "dur": 22.52
+ },
+ {
+  "name": "Chiac",
+  "start": 48.46,
+  "dur": 22.1
+ },
+ {
+  "name": "Triestine",
+  "start": 70.56,
+  "dur": 22.7
+ },
+ {
+  "name": "Aromanian",
+  "start": 93.26,
+  "dur": 22.68
+ },
+ {
+  "name": "Chavacano",
+  "start": 115.94,
+  "dur": 20.56
+ },
+ {
+  "name": "Banjar",
+  "start": 136.5,
+  "dur": 22.66
+ },
+ {
+  "name": "outro",
+  "start": 159.16,
+  "dur": 4
+ }
+]
