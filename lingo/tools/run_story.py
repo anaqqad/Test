@@ -331,7 +331,7 @@ def s_voices(S, n):
             stop(n, f"{it['name']}: no analysis (clip name mismatch?)")
         guess = "m" if x["f0"] < 165 else "f"
         sure = x["f0"] < 150 or x["f0"] > 215
-        tag = "" if guess == it["voice"] else ("  MISMATCH" if sure else "  (pitch unsure, trust the video)")
+        tag = "" if guess == it["voice"] or it.get("voice_checked") else ("  MISMATCH" if sure else "  (pitch unsure, trust the video)")
         log(f"  {it['name']:16s} f0 {x['f0']:4d} Hz  speech ends {x['end']:5.1f}s  spec voice {it['voice']}{tag}")
         if tag == "  MISMATCH":
             bad.append(f"{it['name']} pitch {x['f0']} Hz vs voice '{it['voice']}'")

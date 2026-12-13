@@ -1,0 +1,239 @@
+{
+ "key": "dying4",
+ "series": "extinct",
+ "title": "Dying Languages be like…",
+ "part": "Part 4",
+ "accent": "#7a1f2b",
+ "counterLabel": "speakers",
+ "src_dir": "cache/dying4/src",
+ "photo_credits": "cache/dying4/photo_credits.json",
+ "file_stem": "dying_languages_be_like_part4",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Emilian",
+   "source": "WIKITONGUES- Paolo speaking Emilian.webm",
+   "src_key": "emilian",
+   "start": 41.5,
+   "voice": "m",
+   "flag": "it",
+   "speakers": "~460,000",
+   "photo_file": "Modena - Piazza Grande - Prospettiva.jpg",
+   "photo_key": "d4_modena",
+   "place": "Modena, Emilia-Romagna, Italy",
+   "cards": [
+    "Since '2015', UNESCO lists Emilian as 'definitely endangered'.",
+    "Bologna’s dialect has '16' stressed vowels.",
+    "It was mostly 'unwritten' until the late 20th century."
+   ],
+   "wojak": "d4_emilian",
+   "wojak_prompt": "a white Italian man in his forties, short dark brown hair, light stubble, wearing a navy sweater, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Paolo_speaking_Emilian.webm",
+    "https://en.wikipedia.org/wiki/Emilian%E2%80%93Romagnol_language",
+    "https://en.wikipedia.org/wiki/Emilian_language"
+   ]
+  },
+  {
+   "name": "Ossetian",
+   "aliases": [
+    "Iron",
+    "Ossetic"
+   ],
+   "source": "WIKITONGUES- Alana speaking Ossetian.webm",
+   "src_key": "ossetian",
+   "start": 20.0,
+   "voice": "f",
+   "flag": "ru",
+   "speakers": "~490,000",
+   "photo_file": "North Ossetia–Alania. Dargavs Valley PA160523 2575.jpg",
+   "photo_key": "d4_dargavs",
+   "place": "Dargavs Valley, North Ossetia, Russia",
+   "cards": [
+    "Ossetian is the last living 'Scythian' language.",
+    "Its alphabet has a letter found nowhere else in Cyrillic: 'Æ'.",
+    "UNESCO lists Ossetian as 'vulnerable'."
+   ],
+   "wojak": "d4_ossetian",
+   "wojak_prompt": "a young white woman in her twenties, long wavy light brown hair past the shoulders, black sleeveless top, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Alana_speaking_Ossetian.webm",
+    "https://en.wikipedia.org/wiki/Ossetian_language"
+   ],
+   "voice_checked": "woman on camera for the whole file; pyin reads ~102 Hz all through = 100 Hz mains hum, not her voice"
+  },
+  {
+   "name": "Karbi",
+   "aliases": [
+    "Mikir",
+    "Arleng"
+   ],
+   "source": "WIKITONGUES- Rajen speaking Karbi and English.webm",
+   "src_key": "karbi",
+   "start": 60.0,
+   "voice": "m",
+   "flag": "in",
+   "speakers": "~500,000",
+   "photo_file": "A view of landscape in Karbi Anglong.jpg",
+   "photo_key": "d4_karbi",
+   "place": "Karbi Anglong, Assam, India",
+   "cards": [
+    "UNESCO lists Karbi as 'vulnerable'.",
+    "It was first written down in '1878', by a missionary.",
+    "Karbi has 'tones': one syllable can carry three meanings."
+   ],
+   "wojak": "d4_karbi",
+   "wojak_prompt": "a young East Asian-looking Indian man from Assam in his twenties, long straight black hair tied back, light green and white striped shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Rajen_speaking_Karbi_and_English.webm",
+    "https://en.wikipedia.org/wiki/Karbi_language",
+    "https://en.wikipedia.org/wiki/List_of_endangered_languages_in_India"
+   ]
+  },
+  {
+   "name": "Sakapulteko",
+   "aliases": [
+    "Sakapultek",
+    "Sacapultec"
+   ],
+   "source": "WIKITONGUES- Pascual speaking Sakapulteko.webm",
+   "src_key": "sakapulteko",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "gt",
+   "speakers": "~6,500",
+   "photo_file": "Río Negro, Los Trapichitos, Guatemala 01.JPG",
+   "photo_key": "d4_sacapulas",
+   "place": "Río Negro near Sacapulas, Guatemala",
+   "cards": [
+    "Only about '6,500' people speak Sakapulteko.",
+    "It is a close cousin of Kʼicheʼ, a 'Mayan' language.",
+    "Many young parents speak it, but most kids grow up speaking only 'Spanish'."
+   ],
+   "wojak": "d4_sakapulteko",
+   "wojak_prompt": "a Guatemalan Maya man in his forties, brown skin, short black hair, dark olive corduroy jacket over a dark striped shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Pascual_speaking_Sakapulteko.webm",
+    "https://en.wikipedia.org/wiki/Sakapultek_language"
+   ]
+  },
+  {
+   "name": "Kumaoni",
+   "aliases": [
+    "Kumauni"
+   ],
+   "source": "WIKITONGUES- Muktesh speaking Kumaoni and Hindi.webm",
+   "src_key": "kumaoni",
+   "start": 28.0,
+   "voice": "m",
+   "flag": "in",
+   "speakers": "~2 million",
+   "photo_file": "Panorama of Himalayas from Ranikhet, Uttarakhand, India.jpg",
+   "photo_key": "d4_ranikhet",
+   "place": "Ranikhet, Kumaon, India",
+   "cards": [
+    "UNESCO lists Kumaoni as 'unsafe', its lowest endangered level.",
+    "A copper plate from '989 CE' already has Kumaoni words.",
+    "The first Kumaoni film, 'Megha Aa', came out in 1987."
+   ],
+   "wojak": "d4_kumaoni",
+   "wojak_prompt": "an Indian man in his thirties, light brown skin, short black hair, clean shaven, blue and white checked shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Muktesh_speaking_Kumaoni_and_Hindi.webm",
+    "https://en.wikipedia.org/wiki/Kumaoni_language"
+   ]
+  },
+  {
+   "name": "Bazigar",
+   "source": "WIKITONGUES- Jaswant speaking Bazigar.webm",
+   "src_key": "bazigar",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "in",
+   "speakers": "~58,000",
+   "photo_file": "Punjab village irrigation system.jpg",
+   "photo_key": "d4_punjab3",
+   "place": "Village in Punjab, India",
+   "cards": [
+    "The Bazigars were once 'nomadic' acrobats and performers.",
+    "Linguists still can’t agree which 'family' it belongs to.",
+    "Younger Bazigars switch to 'Punjabi' and Hindi."
+   ],
+   "wojak": "d4_bazigar",
+   "wojak_prompt": "an Indian Punjabi man in his twenties, light brown skin, short black hair, trimmed black beard and moustache, light pink polo shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Jaswant_speaking_Bazigar.webm",
+    "https://en.wikipedia.org/wiki/Bazigar_language"
+   ]
+  },
+  {
+   "name": "Ju|’hoan",
+   "aliases": [
+    "Juǀʼhoan",
+    "Jul’hoan",
+    "Southern !Kung"
+   ],
+   "source": "WIKITONGUES- Classen speaking Jul’hoan.webm",
+   "src_key": "juhoan",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "na",
+   "speakers": "~4,000",
+   "photo_file": "Landschaft bei der Nyae-Nyae-Pfanne.jpg",
+   "photo_key": "d4_nyaenyae",
+   "place": "Nyae Nyae, Namibia",
+   "cards": [
+    "Ju|’hoan has '48' click consonants.",
+    "It has '4' tones, from very high to very low.",
+    "In about 50 years it has had '3' different alphabets."
+   ],
+   "wojak": "d4_juhoan",
+   "wojak_prompt": "a young Namibian San man about twenty, brown skin, very short black hair in neat small braids, red hooded sweatshirt over a white t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Classen_speaking_Jul%E2%80%99hoan.webm",
+    "https://en.wikipedia.org/wiki/Ju%C7%80%CA%BChoan_language"
+   ]
+  }
+ ],
+ "thumb": {
+  "name": "Ju|’hoan",
+  "flag": "na",
+  "hook": [
+   "48",
+   "Clicks?!"
+  ],
+  "photo_file": "Landschaft bei der Nyae-Nyae-Pfanne.jpg",
+  "photo_key": "d4_nyaenyae",
+  "credit_place": "Nyae Nyae, Namibia",
+  "wojak_from": "d4_juhoan"
+ },
+ "meta": {
+  "hook": "Seven more languages on the edge: Emilian from northern Italy, Ossetian, the last living Scythian language, from the Caucasus, Karbi from India's northeast, Kumaoni from the Himalayan foothills, Sakapulteko from the Guatemalan highlands, Bazigar, the language of India's former travelling acrobats, and Ju|’hoan from the Kalahari, with 48 click consonants and about 4,000 speakers. Every voice is a real recording shared by Wikitongues on Wikimedia Commons.",
+  "question": "Which dying language should we hear next? Tell us in the comments 👇",
+  "playlist_line": "",
+  "playlist": "Dying Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary (Bazigar: 1981 census; Emilian: share of people who mainly use dialect, ISTAT 2006). Recordings: Wikitongues, on Wikimedia Commons.",
+  "hashtags": "#languages #linguistics #endangeredlanguages",
+  "tags": [
+   "dying languages",
+   "dying languages be like",
+   "endangered languages",
+   "last speakers",
+   "Emilian",
+   "Ossetian language",
+   "Sakapulteko",
+   "Mayan languages",
+   "Bazigar",
+   "Ju|'hoan",
+   "click languages",
+   "Kalahari",
+   "languages be like",
+   "linguistics",
+   "LingoDude",
+   "Karbi",
+   "Assam",
+   "Kumaoni",
+   "Uttarakhand"
+  ]
+ }
+}

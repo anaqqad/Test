@@ -5300,3 +5300,162 @@ VIDEOS["easiest2"] = {
  ]
 };
 // AUTO easiest2 end
+// AUTO dying4 start (tools/run_story.py, specs/dying4.json)
+VIDEOS["dying4"] = {
+ "title": "Dying Languages be like…",
+ "part": "Part 4",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#7a1f2b",
+ "items": [
+  {
+   "name": "Emilian",
+   "wojak": "d4_emilian",
+   "flag": "it",
+   "speakers": "~460,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_modena",
+   "place": "Modena, Emilia-Romagna, Italy",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Since '2015', UNESCO lists Emilian as 'definitely endangered'.",
+    "Bologna’s dialect has '16' stressed vowels.",
+    "It was mostly 'unwritten' until the late 20th century."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/emilian.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Ossetian",
+   "wojak": "d4_ossetian",
+   "flag": "ru",
+   "speakers": "~490,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_dargavs",
+   "place": "Dargavs Valley, North Ossetia, Russia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Ossetian is the last living 'Scythian' language.",
+    "Its alphabet has a letter found nowhere else in Cyrillic: 'Æ'.",
+    "UNESCO lists Ossetian as 'vulnerable'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/ossetian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Karbi",
+   "wojak": "d4_karbi",
+   "flag": "in",
+   "speakers": "~500,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_karbi",
+   "place": "Karbi Anglong, Assam, India",
+   "photoPos": "50% 50%",
+   "cards": [
+    "UNESCO lists Karbi as 'vulnerable'.",
+    "It was first written down in '1878', by a missionary.",
+    "Karbi has 'tones': one syllable can carry three meanings."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/karbi.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Sakapulteko",
+   "wojak": "d4_sakapulteko",
+   "flag": "gt",
+   "speakers": "~6,500",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_sacapulas",
+   "place": "Río Negro near Sacapulas, Guatemala",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Only about '6,500' people speak Sakapulteko.",
+    "It is a close cousin of Kʼicheʼ, a 'Mayan' language.",
+    "Many young parents speak it, but most kids grow up speaking only 'Spanish'."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/sakapulteko.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Kumaoni",
+   "wojak": "d4_kumaoni",
+   "flag": "in",
+   "speakers": "~2 million",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_ranikhet",
+   "place": "Ranikhet, Kumaon, India",
+   "photoPos": "50% 50%",
+   "cards": [
+    "UNESCO lists Kumaoni as 'unsafe', its lowest endangered level.",
+    "A copper plate from '989 CE' already has Kumaoni words.",
+    "The first Kumaoni film, 'Megha Aa', came out in 1987."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/kumaoni.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Bazigar",
+   "wojak": "d4_bazigar",
+   "flag": "in",
+   "speakers": "~58,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_punjab3",
+   "place": "Village in Punjab, India",
+   "photoPos": "50% 50%",
+   "cards": [
+    "The Bazigars were once 'nomadic' acrobats and performers.",
+    "Linguists still can’t agree which 'family' it belongs to.",
+    "Younger Bazigars switch to 'Punjabi' and Hindi."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/bazigar.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Ju|’hoan",
+   "wojak": "d4_juhoan",
+   "flag": "na",
+   "speakers": "~4,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d4_nyaenyae",
+   "place": "Nyae Nyae, Namibia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Ju|’hoan has '48' click consonants.",
+    "It has '4' tones, from very high to very low.",
+    "In about 50 years it has had '3' different alphabets."
+   ],
+   "audio": {
+    "file": "cache/audio/dying4/ju_hoan.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO dying4 end

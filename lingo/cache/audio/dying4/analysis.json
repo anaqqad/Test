@@ -1,0 +1,44 @@
+{
+ "Emilian": {
+  "end": 24.8,
+  "f0": 144,
+  "frames": 1035,
+  "voice": "m"
+ },
+ "Ossetian": {
+  "end": 24.8,
+  "f0": 111,
+  "frames": 1763,
+  "voice": "f"
+ },
+ "Karbi": {
+  "end": 24.94,
+  "f0": 127,
+  "frames": 1656,
+  "voice": "m"
+ },
+ "Sakapulteko": {
+  "end": 24.88,
+  "f0": 154,
+  "frames": 890,
+  "voice": "m"
+ },
+ "Kumaoni": {
+  "end": 24.94,
+  "f0": 114,
+  "frames": 1603,
+  "voice": "m"
+ },
+ "Bazigar": {
+  "end": 24.8,
+  "f0": 144,
+  "frames": 1143,
+  "voice": "m"
+ },
+ "Ju|’hoan": {
+  "end": 24.96,
+  "f0": 138,
+  "frames": 1041,
+  "voice": "m"
+ }
+}

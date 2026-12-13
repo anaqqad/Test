@@ -13,6 +13,7 @@ const css = ["montserrat/700.css", "montserrat/800.css"].map((f) => `<link rel="
 
 export const PHOTO_CREDITS = {
   e2_konigssee: "Königssee, Bavaria: photo by Geolina163, CC BY-SA 3.0, via Wikimedia Commons",
+  d4_nyaenyae: "Nyae Nyae, Namibia: photo by Hp.Baumeler, CC BY-SA 4.0, via Wikimedia Commons",
   e1_indonesia: "Tegallalang rice terraces, Bali: photo by Philip Nalangan, CC BY 4.0, via Wikimedia Commons",
   e1b_zamboanga: "Paseo del Mar, Zamboanga City: photo by Ralff Nestor Nacor, CC BY-SA 4.0, via Wikimedia Commons",
   u3_yorkshire: "Arncliffe, Yorkshire Dales: photo by Steve  Fareham, CC BY-SA 2.0, via Wikimedia Commons",
@@ -90,6 +91,7 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
+  dying4: { part: "PART 4", name: "Ju|’hoan", photo: "d4_nyaenyae", pos: "50% 50%", flag: "na", hook: ["48", "Clicks?!"] },
   easiest1b: { part: "PART 1", name: "Chavacano", photo: "e1b_zamboanga", pos: "50% 50%", flag: "ph", hook: ["Spanish In", "Asia?!"] },
   easiest2: { part: "PART 2", name: "Bavarian", photo: "e2_konigssee", pos: "50% 50%", flag: "de", hook: ["Is This", "German?!"] },
   easiest1: { part: "PART 1", name: "Indonesian", photo: "e1_indonesia", pos: "50% 50%", flag: "id", hook: ["No Tenses", "At All?!"] },

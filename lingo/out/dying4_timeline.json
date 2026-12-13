@@ -1,0 +1,47 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Emilian",
+  "start": 3.2,
+  "dur": 25.6
+ },
+ {
+  "name": "Ossetian",
+  "start": 28.8,
+  "dur": 25.6
+ },
+ {
+  "name": "Karbi",
+  "start": 54.4,
+  "dur": 25.74
+ },
+ {
+  "name": "Sakapulteko",
+  "start": 80.14,
+  "dur": 25.68
+ },
+ {
+  "name": "Kumaoni",
+  "start": 105.82,
+  "dur": 25.74
+ },
+ {
+  "name": "Bazigar",
+  "start": 131.56,
+  "dur": 25.6
+ },
+ {
+  "name": "Ju|’hoan",
+  "start": 157.16,
+  "dur": 25.76
+ },
+ {
+  "name": "outro",
+  "start": 182.92,
+  "dur": 4
+ }
+]
