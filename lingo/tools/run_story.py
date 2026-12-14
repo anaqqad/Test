@@ -501,7 +501,7 @@ def s_meta(S, n):
     photos = [f"- {it['place']}: photo by {pc[it['photo_key']]['artist']}, {pc[it['photo_key']]['license']}, via Wikimedia Commons" for it in S["items"]]
     T = S["thumb"]
     photos.append(f"- Thumbnail: {T.get('credit_place', T['photo_key'])}: photo by {pc[T['photo_key']]['artist']}, {pc[T['photo_key']]['license']}, via Wikimedia Commons")
-    title = f"{S['title']} ({S['part']})"
+    title = f"{S['title']} ({S['part']})" if S["part"] else S["title"]  # one-off videos keep the exact title (owner, 2026-12-14)
     desc = (PREPLY + M["hook"] + "\n\n" + M.get("question", "Which language should come next? Tell us in the comments 👇") +
             ("\n" + M["playlist_line"] if M.get("playlist_line") else "") + "\n\n" + ch + "\n\n" +
             M.get("note", "Speaker numbers are estimates; sources vary.") + "\n\nRECORDINGS (via Wikimedia Commons)\n" + "\n".join("- " + l for l in cr) +

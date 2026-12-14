@@ -1,0 +1,67 @@
+{
+ "Yahi": {
+  "sig": "lastrec|Yahi",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Yahi song by Ishi.mp3",
+    "artist": "Ishi, Alfred Kroeber and T.T. Waterman.",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3AYahi_song_by_Ishi.mp3"
+   }
+  ]
+ },
+ "Tasmanian": {
+  "sig": "lastrec|Tasmanian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Fanny Cochrane Smith.oga",
+    "artist": "Fanny Cochrane Smith and Horace Watson",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3AFanny_Cochrane_Smith.oga"
+   }
+  ]
+ },
+ "Rumsen": {
+  "sig": "lastrec|Rumsen",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Rumsen Myth of Coyote.wav",
+    "artist": "Maria Viviena Soto (1823-1916), A. L. Kroeber",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3ARumsen_Myth_of_Coyote.wav"
+   }
+  ]
+ },
+ "Salinan": {
+  "sig": "lastrec|Salinan",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Salinan narrative.wav",
+    "artist": "Pedro Encinales (-1921), J. Alden Mason",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3ASalinan_narrative.wav"
+   }
+  ]
+ },
+ "Nicoleño": {
+  "sig": "lastrec|Nicoleño",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Chumashan song.wav",
+    "artist": "Fernando Librado",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File%3AChumashan_song.wav"
+   }
+  ]
+ }
+}

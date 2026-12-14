@@ -1,0 +1,37 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Yahi",
+  "start": 3.2,
+  "dur": 25.78
+ },
+ {
+  "name": "Tasmanian",
+  "start": 28.98,
+  "dur": 25.7
+ },
+ {
+  "name": "Rumsen",
+  "start": 54.68,
+  "dur": 25.62
+ },
+ {
+  "name": "Salinan",
+  "start": 80.3,
+  "dur": 25.74
+ },
+ {
+  "name": "Nicoleño",
+  "start": 106.04,
+  "dur": 17.6
+ },
+ {
+  "name": "outro",
+  "start": 123.64,
+  "dur": 4
+ }
+]

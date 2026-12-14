@@ -5459,3 +5459,120 @@ VIDEOS["dying4"] = {
  ]
 };
 // AUTO dying4 end
+// AUTO lastrec start (tools/run_story.py, specs/lastrec.json)
+VIDEOS["lastrec"] = {
+ "title": "The Last Recordings of Dying Languages",
+ "part": "",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "last speaker died",
+ "accent": "#7a1f2b",
+ "items": [
+  {
+   "name": "Yahi",
+   "wojak": "lr_ishi",
+   "flag": "us",
+   "speakers": "1916",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "lr_deercreek",
+   "place": "Deer Creek, Ishi's homeland, California",
+   "photoPos": "50% 55%",
+   "cards": [
+    "This is 'Ishi', the last speaker of Yahi, recorded around '1911'.",
+    "'Ishi' means 'man': Yahi custom forbade saying your own name.",
+    "He spent his last '5' years living at a museum in San Francisco."
+   ],
+   "audio": {
+    "file": "cache/audio/lastrec/yahi.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Tasmanian",
+   "wojak": "lr_fanny",
+   "flag": "au",
+   "speakers": "1905",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "lr_huon",
+   "place": "Huon Valley, Tasmania, Australia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Fanny Cochrane Smith' is called the last fluent speaker of a 'Tasmanian' language.",
+    "She sang these songs into an Edison phonograph in '1903'.",
+    "In '2017' her recordings joined Australia’s 'Memory of the World' register."
+   ],
+   "audio": {
+    "file": "cache/audio/lastrec/tasmanian.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Rumsen",
+   "wojak": "lr_soto",
+   "flag": "us",
+   "speakers": "1939",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "lr_carmel",
+   "place": "Carmel Mission, Monterey Bay, California",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Maria Viviena Soto', born in '1823', tells a coyote myth.",
+    "Alfred Kroeber recorded her on a wax cylinder in '1902'.",
+    "The last fluent speaker, 'Isabel Meadows', died in '1939'."
+   ],
+   "audio": {
+    "file": "cache/audio/lastrec/rumsen.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  },
+  {
+   "name": "Salinan",
+   "wojak": "lr_pedro",
+   "flag": "us",
+   "speakers": "1958",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "lr_sanantonio",
+   "place": "Mission San Antonio de Padua, California",
+   "photoPos": "50% 50%",
+   "cards": [
+    "This is 'Pedro Encinales', one of the last Salinan speakers.",
+    "J. Alden Mason recorded him in December '1910'.",
+    "Salinan has had no native speakers since '1958'."
+   ],
+   "audio": {
+    "file": "cache/audio/lastrec/salinan.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Nicoleño",
+   "wojak": "lr_fernando",
+   "flag": "us",
+   "speakers": "1853",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "lr_sannicolas",
+   "place": "San Nicolas Island, California",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Juana Maria' lived alone on San Nicolas Island for '18' years.",
+    "She died in '1853', and nobody could understand her language.",
+    "'Fernando Librado' sings her song here, recorded in '1913'."
+   ],
+   "audio": {
+    "file": "cache/audio/lastrec/nicoleño.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  }
+ ]
+};
+// AUTO lastrec end
