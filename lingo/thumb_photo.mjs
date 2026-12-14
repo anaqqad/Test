@@ -92,6 +92,7 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
+  lastrec_b: { part: "", name: "Yahi", photo: "lr_deercreek", pos: "50% 55%", flag: "us", character: "lr_ishi_meme", hook: ["Last Speaker", "Died 1916"], hookSize: 92 },
   lastrec: { part: "", name: "Yahi", photo: "lr_deercreek", pos: "50% 55%", flag: "us", hook: ["The Last", "Voice?!"] },
   dying4: { part: "PART 4", name: "Ju|’hoan", photo: "d4_nyaenyae", pos: "50% 50%", flag: "na", hook: ["48", "Clicks?!"] },
   easiest1b: { part: "PART 1", name: "Chavacano", photo: "e1b_zamboanga", pos: "50% 50%", flag: "ph", hook: ["Spanish In", "Asia?!"] },
