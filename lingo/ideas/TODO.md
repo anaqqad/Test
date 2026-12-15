@@ -362,3 +362,10 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
 43. "Spanish Accents Around the World be like" and other "<Language> Accents be like" videos (owner, 2026-12-12:
     "ideas for next videos, not now"). Reference channel youtube.com/@lingwojak, where Spanish accents got 118K
     views in 10 days; see `ideas/reference_lingwojak.md`. Real recordings only. Not started.
+
+44. LONG-FORM, later (owner, 2026-12-15): "What Is the Oldest Language in the World? Top 10 Living Languages Ranked".
+    Ranking explainer (~10-15 min, Airlearn-style, see `ideas/reference_airlearn.md`): 10 living languages ranked by
+    their oldest written record (stated, reproducible method: earliest attested text, e.g. Chinese oracle bones, Greek
+    Linear B, Tamil Brahmi inscriptions, Hebrew, Basque, Lithuanian...), real recordings of each language today,
+    real photos of the inscriptions. Short-form cousin already listed: "Oldest Living Languages be like" (line ~152).
+    Not started.
