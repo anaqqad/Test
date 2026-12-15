@@ -834,7 +834,7 @@ export const VIDEOS = {
           "It is one of Switzerland's four national languages, alongside German, French and Italian, and it is the smallest of the four.",
           "Romansh has five main regional varieties. Rumantsch Grischun is the standard written form, used across Graubünden.",
         ],
-        audio: { file: "cache/audio/italian_understand/romansh.wav", start: 0, voice: "f" },
+        audio: { file: "cache/audio/italian_understand/romansh.wav", start: 0, voice: "m" },
       },
       {
         name: "Occitan", wojak: "fr_gsc_f", flag: "fr", speakers: "~200,000", scene: "hills", loc: null, photo: "it_occitan", place: "Gavarnie, Hautes-Pyrénées", photoPos: "50% 50%",

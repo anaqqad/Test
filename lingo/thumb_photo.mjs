@@ -137,6 +137,7 @@ const T = {
   understand2: { part: "PART 2", name: "Gullah", photo: "understand2", pos: "50% 50%", flag: "us", hook: ["Can You", "Understand?!"], hookSize: 90 },
   slavic: { name: "Bulgarian", photo: "slavic", pos: "70% 50%", flag: "bg", hook: ["Can You", "Understand?!"], hookSize: 90 },
   italian_understand: { name: "Neapolitan", photo: "italian_understand", pos: "50% 50%", flag: "it", hook: ["Can You", "Understand?!"], hookSize: 90 },
+  italian_understand_b: { part: "", name: "Neapolitan", photo: "italian_understand", pos: "50% 50%", flag: "it", character: "it_nap_meme", hook: ["Not a", "Dialect"], hookSize: 96 },
   us_accents: { part: "PART 1", name: "New York", photo: "us_accents", pos: "50% 50%", flag: "us", hook: ["Do You", "Understand?"], hookSize: 90 },
   finnish_understand: { name: "Estonian", photo: "finnish_understand", pos: "50% 60%", flag: "ee", hook: ["Can You", "Understand?!"], hookSize: 90 },
   dutch_understand: { name: "Afrikaans", photo: "dutch_understand", pos: "60% 50%", flag: "za", hook: ["Can You", "Understand?!"], hookSize: 90 },
