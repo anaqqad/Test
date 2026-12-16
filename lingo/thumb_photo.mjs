@@ -12,6 +12,7 @@ const url = (p) => pathToFileURL(path.join(HERE, p)).href;
 const css = ["montserrat/700.css", "montserrat/800.css"].map((f) => `<link rel="stylesheet" href="${url("node_modules/@fontsource/" + f)}">`).join("");
 
 export const PHOTO_CREDITS = {
+  d5_gaua: "Banks Islands, Vanuatu: photo by Brad Warden, CC BY-SA 3.0, via Wikimedia Commons",
   lr_deercreek: "Deer Creek, California: photo by Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons",
   e2_konigssee: "Königssee, Bavaria: photo by Geolina163, CC BY-SA 3.0, via Wikimedia Commons",
   d4_nyaenyae: "Nyae Nyae, Namibia: photo by Hp.Baumeler, CC BY-SA 4.0, via Wikimedia Commons",
@@ -92,6 +93,8 @@ export const PHOTO_CREDITS = {
 const EO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#009900"/><rect width="200" height="200" fill="#fff"/><path d="M100 30 L118 82 L173 82 L128 114 L145 166 L100 134 L55 166 L72 114 L27 82 L82 82Z" fill="#009900"/></svg>');
 
 const T = {
+  dying5: { part: "PART 5", name: "Mwotlap", photo: "d5_gaua", pos: "50% 50%", flag: "vu", hook: ["Only 2,100", "Speakers Left"] },
+  dying5_b: { part: "PART 5", name: "Mwotlap", photo: "d5_gaua", pos: "50% 50%", flag: "vu", character: "d5_mwotlap_meme", hook: ["Only 2,100", "Speakers Left"], hookSize: 88 },
   lastrec_b: { part: "", name: "Yahi", photo: "lr_deercreek", pos: "50% 55%", flag: "us", character: "lr_ishi_meme", hook: ["Last Speaker", "Died 1916"], hookSize: 92 },
   lastrec: { part: "", name: "Yahi", photo: "lr_deercreek", pos: "50% 55%", flag: "us", hook: ["The Last", "Voice?!"] },
   dying4: { part: "PART 4", name: "Ju|’hoan", photo: "d4_nyaenyae", pos: "50% 50%", flag: "na", hook: ["48", "Clicks?!"] },

@@ -1,0 +1,80 @@
+{
+ "Tének": {
+  "sig": "dying5|Tének",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Luis speaking Tenek.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Luis_speaking_Tenek.webm"
+   }
+  ]
+ },
+ "Barwe": {
+  "sig": "dying5|Barwe",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Cristiano speaking Barwe and Portuguese.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Cristiano_speaking_Barwe_and_Portuguese.webm"
+   }
+  ]
+ },
+ "Subiya": {
+  "sig": "dying5|Subiya",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Musuweu speaking English and Subiya.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Musuweu_speaking_English_and_Subiya.webm"
+   }
+  ]
+ },
+ "Zom": {
+  "sig": "dying5|Zom",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Khup speaking Zom.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Khup_speaking_Zom.webm"
+   }
+  ]
+ },
+ "Twents": {
+  "sig": "dying5|Twents",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Martin speaking Twents.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Martin_speaking_Twents.webm"
+   }
+  ]
+ },
+ "Mwotlap": {
+  "sig": "dying5|Mwotlap",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Serah speaking Mwotlap.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Serah_speaking_Mwotlap.webm"
+   }
+  ]
+ }
+}

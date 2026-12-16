@@ -5576,3 +5576,141 @@ VIDEOS["lastrec"] = {
  ]
 };
 // AUTO lastrec end
+// AUTO dying5 start (tools/run_story.py, specs/dying5.json)
+VIDEOS["dying5"] = {
+ "title": "Dying Languages be like…",
+ "part": "Part 5",
+ "layout": "story",
+ "fullClip": true,
+ "counterLabel": "speakers",
+ "accent": "#7a1f2b",
+ "items": [
+  {
+   "name": "Tének",
+   "wojak": "d5_tenek",
+   "flag": "mx",
+   "speakers": "~200,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_tamul",
+   "place": "Cascada de Tamul, Huasteca, Mexico",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Cut off from every other 'Mayan' language",
+    "Its sister Chicomuceltec died out by the '1980s'",
+    "Spoken in Mexico’s 'Huasteca' region"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/tének.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Barwe",
+   "wojak": "d5_barwe",
+   "flag": "mz",
+   "speakers": "~17,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_zambezi",
+   "place": "Zambezi Valley, Mozambique",
+   "photoPos": "50% 50%",
+   "cards": [
+    "A divergent dialect of the 'Sena' cluster",
+    "Also an official language of 'Zimbabwe'",
+    "Spoken in central 'Mozambique'"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/barwe.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Subiya",
+   "wojak": "d5_subiya",
+   "flag": "na",
+   "speakers": "~31,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_katima",
+   "place": "Zambezi River, Katima Mulilo, Namibia",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Its speakers also call it 'Ikuhane'",
+    "Spoken in '3' countries: Namibia, Botswana, Zambia",
+    "A Bantu language of the 'Zambezi' region"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/subiya.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Zom",
+   "wojak": "d5_zom",
+   "flag": "mm",
+   "speakers": "~82,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_tedim",
+   "place": "Tedim, Chin State, Myanmar",
+   "photoPos": "50% 50%",
+   "cards": [
+    "'Zomi' means 'Zo people'",
+    "Myanmar counts it as a 'Chin' dialect",
+    "Spoken in Myanmar and 'India'"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/zom.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Twents",
+   "wojak": "d5_twents",
+   "flag": "nl",
+   "speakers": "~62,000",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_twente",
+   "place": "Twente, Netherlands",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Spoken in 'Twente', the eastern Netherlands",
+    "A 'Low Saxon' language, not a Dutch dialect",
+    "Recognised under a European 'charter' since 1996"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/twents.wav",
+    "start": 0,
+    "voice": "m"
+   }
+  },
+  {
+   "name": "Mwotlap",
+   "wojak": "d5_mwotlap",
+   "flag": "vu",
+   "speakers": "~2,100",
+   "scene": "faroe",
+   "loc": null,
+   "photo": "d5_gaua",
+   "place": "Banks Islands, Vanuatu",
+   "photoPos": "50% 50%",
+   "cards": [
+    "Spoken on 'Motalava', Banks Islands",
+    "Vanuatu has over '100' languages",
+    "Its sister Volow is nearly 'extinct'"
+   ],
+   "audio": {
+    "file": "cache/audio/dying5/mwotlap.wav",
+    "start": 0,
+    "voice": "f"
+   }
+  }
+ ]
+};
+// AUTO dying5 end
