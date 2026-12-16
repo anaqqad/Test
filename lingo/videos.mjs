@@ -5596,9 +5596,9 @@ VIDEOS["dying5"] = {
    "place": "Cascada de Tamul, Huasteca, Mexico",
    "photoPos": "50% 50%",
    "cards": [
-    "Cut off from every other 'Mayan' language",
-    "Its sister Chicomuceltec died out by the '1980s'",
-    "Spoken in Mexico’s 'Huasteca' region"
+    "Tének is cut off from every other 'Mayan' language, far to the south.",
+    "Its only close relative, 'Chicomuceltec', died out by the 1980s.",
+    "It is spoken in the 'Huasteca', across San Luis Potosí and Veracruz."
    ],
    "audio": {
     "file": "cache/audio/dying5/tének.wav",
@@ -5617,9 +5617,9 @@ VIDEOS["dying5"] = {
    "place": "Zambezi Valley, Mozambique",
    "photoPos": "50% 50%",
    "cards": [
-    "A divergent dialect of the 'Sena' cluster",
-    "Also an official language of 'Zimbabwe'",
-    "Spoken in central 'Mozambique'"
+    "Barwe is spoken in central Mozambique, near the 'Zimbabwe' border.",
+    "Zimbabwe’s 2013 constitution lists it among '16' official languages.",
+    "It belongs to the 'Sena' group of languages along the Zambezi valley."
    ],
    "audio": {
     "file": "cache/audio/dying5/barwe.wav",
@@ -5638,9 +5638,9 @@ VIDEOS["dying5"] = {
    "place": "Zambezi River, Katima Mulilo, Namibia",
    "photoPos": "50% 50%",
    "cards": [
-    "Its speakers also call it 'Ikuhane'",
-    "Spoken in '3' countries: Namibia, Botswana, Zambia",
-    "A Bantu language of the 'Zambezi' region"
+    "Subiya is spoken where 'Namibia', Botswana and Zambia meet.",
+    "It is a Bantu language closely related to 'Tonga' of Zambia.",
+    "Many young speakers switch to 'Lozi', the language taught in schools."
    ],
    "audio": {
     "file": "cache/audio/dying5/subiya.wav",
@@ -5659,9 +5659,9 @@ VIDEOS["dying5"] = {
    "place": "Tedim, Chin State, Myanmar",
    "photoPos": "50% 50%",
    "cards": [
-    "'Zomi' means 'Zo people'",
-    "Myanmar counts it as a 'Chin' dialect",
-    "Spoken in Myanmar and 'India'"
+    "'Zomi' means 'Zo people': in Zom, 'mi' is the word for people.",
+    "Myanmar officially counts it as just one dialect of 'Chin'.",
+    "It is also spoken across the border in India’s 'Manipur' state."
    ],
    "audio": {
     "file": "cache/audio/dying5/zom.wav",
@@ -5680,9 +5680,9 @@ VIDEOS["dying5"] = {
    "place": "Twente, Netherlands",
    "photoPos": "50% 50%",
    "cards": [
-    "Spoken in 'Twente', the eastern Netherlands",
-    "A 'Low Saxon' language, not a Dutch dialect",
-    "Recognised under a European 'charter' since 1996"
+    "Twents is spoken in 'Twente', in the far east of the Netherlands.",
+    "It is a 'Low Saxon' language, closer to northern German than to Dutch.",
+    "The Netherlands recognised Low Saxon under a European 'charter' in 1996."
    ],
    "audio": {
     "file": "cache/audio/dying5/twents.wav",
@@ -5701,9 +5701,9 @@ VIDEOS["dying5"] = {
    "place": "Banks Islands, Vanuatu",
    "photoPos": "50% 50%",
    "cards": [
-    "Spoken on 'Motalava', Banks Islands",
-    "Vanuatu has over '100' languages",
-    "Its sister Volow is nearly 'extinct'"
+    "Mwotlap is spoken on 'Motalava' and nearby isles of the Banks Islands.",
+    "Vanuatu has over '100' languages, the most per person on Earth.",
+    "Its sister language 'Volow' has almost no speakers left."
    ],
    "audio": {
     "file": "cache/audio/dying5/mwotlap.wav",
