@@ -369,3 +369,9 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     Linear B, Tamil Brahmi inscriptions, Hebrew, Basque, Lithuanian...), real recordings of each language today,
     real photos of the inscriptions. Short-form cousin already listed: "Oldest Living Languages be like" (line ~152).
     Not started.
+
+45. **LingoDude as an on-screen narrator for long-form (owner, 2026-12-16, for later).** Reference: youtube.com/@LingoLizard
+    ("I'm a lizard that talks about languages sometimes"): a recurring mascot character that explains concepts and
+    narrates long videos. Idea: a LingoDude Wojak host who appears on screen, points at maps and examples, and voices the
+    narration (narrator voice still to be chosen by the owner; ties in with the open narrator question for long-form).
+    Not started.
