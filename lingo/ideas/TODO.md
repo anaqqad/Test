@@ -401,8 +401,16 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     ARE allowed in this series (exception to the new-languages rule), but only the real Voyager recordings may be used,
     never other clips or TTS. Not started.
 
-48. **"Words That Are Banned in France… and Other Countries" (owner, 2026-12-17, for later).** Words or sentences that
-    are illegal or officially banned in a country, e.g. France (the Toubon law pushes out English terms in official use;
-    names that registrars refuse), Iceland (the Naming Committee rejects names), China (banned terms online), Germany
-    (banned Nazi slogans), Quebec (the language office). Real recordings of each language; fact-check every ban with a
-    source (law, court case, official list). Not started.
+48. **Banned words around the world (owner, 2026-12-17, for later).** Title options from the owner: "Words You Are Not
+    Allowed to Say Around the World", "Words That Can Get You Arrested", "The World's Most Forbidden Sentences", "Even
+    These Numbers Are Censored". Owner's first examples (every one still to be fact-checked with a primary source):
+    - Germany: "Alles für Deutschland" (Nazi-era SA slogan; public use is a crime, Höcke convicted 2024).
+    - Germany: "From the river to the sea" (some criminal convictions; court rulings differ).
+    - Hong Kong: "Liberate Hong Kong, revolution of our times" (a man jailed 14 months in 2024 for wearing it on a shirt).
+    - China: "8964" (numbers censored online because they refer to 4 June 1989).
+    - Pakistan: "Islam" (Ahmadis face criminal penalties for calling their faith Islam, Ordinance XX of 1984).
+    - Earlier ideas: France (Toubon law, names registrars refuse), Iceland (Naming Committee), Quebec (language office).
+    Planned format: countdown in the `vulgar.mjs` style (flag, the word in its own script, what it means, why it's
+    banned, the real penalty with a news photo). Audio: real recordings only (Lingua Libre / Commons words where they
+    exist); no TTS. Ad risk: political or extremist slogans can get limited ads; tick ad suitability honestly and
+    consider leaving out the most sensitive ones. Not started.
