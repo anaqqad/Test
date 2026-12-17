@@ -375,3 +375,16 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     narrates long videos. Idea: a LingoDude Wojak host who appears on screen, points at maps and examples, and voices the
     narration (narrator voice still to be chosen by the owner; ties in with the open narrator question for long-form).
     Not started.
+
+46. **"Can Almost Understand" series for high-RPM audiences (owner, 2026-12-17, for later).** Same format as
+    `german` / `slavic` / `arabic_understand` / the Italian video, aimed at viewers from countries with high ad rates.
+    Candidates (check first that each has enough real recordings on Commons / Lingua Libre / CC YouTube):
+    - Languages KOREAN Speakers Can Almost Understand: Jeju, Yanbian and Koryo-mar Korean, North Korean speech,
+      Gyeongsang / Jeolla dialects. Few true sister languages, so it may become "Korean dialects be like".
+    - Languages JAPANESE Speakers Can Almost Understand: Okinawan, Amami, Miyako, Yaeyama, Hachijo, Tsugaru dialect.
+    - Languages NORWEGIAN / SWEDISH / DANISH Speakers Can Almost Understand: each other, Faroese, Icelandic, Elfdalian,
+      Scanian.
+    - Languages DUTCH Speakers Can Almost Understand: Afrikaans, Flemish, Limburgish, Low German, West Frisian.
+    - Also worth a check: Swiss German / Luxembourgish for German speakers (Part 2), Australian and NZ audiences via the
+      English series.
+    New languages only; real recordings only. Not started.
