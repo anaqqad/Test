@@ -394,8 +394,9 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     Languages.mp3` (from voyager.jpl.nasa.gov, tagged PD-USGov; the speakers were volunteers recorded by Carl Sagan's
     team, so credit NASA/JPL). A few languages are also split as `File:Voyager Golden Record greeting in <Lang>.ogg`;
     cut the rest from the full file in NASA's order. 5 parts of ~11 greetings each: flag, Wojak (gender = voice), the
-    greeting's English translation, 2 cards. Alternative titles: "Languages Sent Into Space for Aliens (Part N)",
-    "Languages Aliens Will Hear (Part N)". Thumbnail: the Golden Record plus an alien Wojak, hook in red. Strongest
+    greeting's English translation, 2 cards. Title A/B test (YouTube Test & compare, owner 2026-12-17):
+    A "Languages We Sent to Aliens (Part N)" vs B "Languages Sent Into Space for Aliens (Part N)". Thumbnail MUST show
+    an alien Wojak (classic Wojak line style, alien), with the Golden Record and the hook in red. Strongest
     part: the dead languages (Sumerian, Akkadian, Hittite, Ancient Greek, Latin). Owner decision 2026-12-17: languages already on the channel
     ARE allowed in this series (exception to the new-languages rule), but only the real Voyager recordings may be used,
     never other clips or TTS. Not started.
