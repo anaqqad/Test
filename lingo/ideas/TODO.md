@@ -414,3 +414,11 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     banned, the real penalty with a news photo). Audio: real recordings only (Lingua Libre / Commons words where they
     exist); no TTS. Ad risk: political or extremist slogans can get limited ads; tick ad suitability honestly and
     consider leaving out the most sensitive ones. Not started.
+49. **FORMAT: CGP Grey-style short explainers with LingoDude as the actor (owner, 2026-12-17, via the Faceless finder
+    session; not started).** Reference: CGP Grey, "The Whisky War" (https://youtu.be/uujEUQwsMME, 3:43, 466k views on day
+    one). Borrow the format only: flat minimal animation, maps and flags as simple shapes, one fast deadpan narrator, a
+    tight 3-5 min story about one real oddity with a punchy ending. Twist: the LingoDude Wojak plays every role (both
+    sides, officials, travellers) with a costume or prop per role and reacts to each fact. Topics: language and culture
+    oddities told as stories (two official words for one thing, a border village split by language, a language-law
+    dispute, a word that caused a diplomatic incident). Never copy CGP Grey's art, script or topics. Narrator voice still
+    to be chosen (ties in with idea 45).

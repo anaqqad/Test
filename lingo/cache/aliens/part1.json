@@ -1,0 +1,273 @@
+{
+ "part": 1,
+ "title": "Languages We Sent to Aliens (Part 1)",
+ "audio": "cache/aliens/greetings55.mp3",
+ "music": "chat/assets/music/investigations.mp3",
+ "items": [
+  {
+   "key": "sumerian",
+   "name": "Sumerian",
+   "badge": "DEAD LANGUAGE",
+   "start": 0.24,
+   "end": 1.65,
+   "voice": "David I. Owen",
+   "wojak": "al_sumerian",
+   "script": "𒁲𒈠𒃶𒈨𒂗",
+   "cls": "cun",
+   "translit": "šilim-ma hé-me-en",
+   "tr": "May all be well.",
+   "fact": "The <b>oldest written language</b> we know: Sumerian cuneiform goes back to about <b>3200 BC</b>. Nobody has spoken it as a mother tongue for about 4,000 years.",
+   "data": [
+    [
+     "Spoken",
+     "~3200 to 2000 BC"
+    ],
+    [
+     "Where",
+     "Southern Iraq"
+    ],
+    [
+     "Speakers today",
+     "0"
+    ]
+   ]
+  },
+  {
+   "key": "greek",
+   "name": "Ancient Greek",
+   "badge": "ANCIENT LANGUAGE",
+   "start": 3.99,
+   "end": 10.47,
+   "voice": "Frederick M. Ahl",
+   "wojak": "al_greek",
+   "script": "Οἵτινές ποτ᾿ ἔστε χαίρετε! Εἰρηνικῶς πρὸς φίλους ἐληλύθαμεν φίλοι.",
+   "translit": "Hoitines pot' este chairete! Eirēnikōs pros philous elēlythamen philoi.",
+   "tr": "Greetings to you, whoever you are. We come in friendship to those who are friends.",
+   "fact": "The language of <b>Homer and Plato</b>. Greek has been written for about <b>3,400 years</b>, longer than almost any other living language.",
+   "data": [
+    [
+     "Spoken",
+     "~1400 BC to AD 600"
+    ],
+    [
+     "Where",
+     "Greece"
+    ],
+    [
+     "Today",
+     "Modern Greek"
+    ]
+   ]
+  },
+  {
+   "key": "portuguese",
+   "name": "Portuguese",
+   "flag": "pt",
+   "start": 10.82,
+   "end": 13.12,
+   "voice": "Janet Sternberg",
+   "wojak": "al_portuguese",
+   "script": "Paz e felicidade a todos",
+   "tr": "Peace and happiness to everyone.",
+   "fact": "Over <b>260 million speakers</b>, and about <b>20 times more</b> of them live in Brazil than in Portugal.",
+   "data": [
+    [
+     "Speakers",
+     "~260 million"
+    ],
+    [
+     "Where",
+     "Brazil, Portugal, Angola, Mozambique"
+    ]
+   ]
+  },
+  {
+   "key": "cantonese",
+   "name": "Cantonese",
+   "flag": "hk",
+   "start": 14.43,
+   "end": 18.75,
+   "voice": "Stella Lau Fessler",
+   "wojak": "al_cantonese",
+   "script": "各位好嗎？祝各位平安健康快樂。",
+   "cls": "zh",
+   "translit": "Gok wai hou maa? Zuk gok wai ping on gin hong faai lok.",
+   "tr": "How is everyone? Wishing you peace, health and happiness.",
+   "fact": "Cantonese has <b>6 tones</b>: say <b>“si”</b> six ways and you get poem, history, try, time, market and yes.",
+   "data": [
+    [
+     "Speakers",
+     "~85 million"
+    ],
+    [
+     "Where",
+     "Guangdong, Hong Kong, Macau"
+    ]
+   ]
+  },
+  {
+   "key": "akkadian",
+   "name": "Akkadian",
+   "badge": "DEAD LANGUAGE",
+   "start": 19.03,
+   "end": 20.54,
+   "voice": "David I. Owen",
+   "wojak": "al_akkadian",
+   "script": "Adanniš lu šulmu",
+   "tr": "May all be very well.",
+   "fact": "The first <b>Semitic language</b> ever written, about 4,500 years ago. Even <b>Egypt’s pharaohs</b> wrote letters in it (the Amarna letters).",
+   "data": [
+    [
+     "Written",
+     "~2500 BC to AD 100"
+    ],
+    [
+     "Where",
+     "Iraq"
+    ],
+    [
+     "Speakers today",
+     "0"
+    ]
+   ]
+  },
+  {
+   "key": "russian",
+   "name": "Russian",
+   "flag": "ru",
+   "start": 22.42,
+   "end": 24.98,
+   "voice": "Maria Rubinova",
+   "wojak": "al_russian",
+   "script": "Здравствуйте! Приветствую вас!",
+   "translit": "Zdravstvuyte! Privetstvuyu vas!",
+   "tr": "Hello! I welcome you!",
+   "fact": "The first words a human ever spoke in space were Russian: Gagarin’s <b>“Poyekhali!”</b> (“Let’s go!”) in <b>1961</b>.",
+   "data": [
+    [
+     "Speakers",
+     "~255 million"
+    ],
+    [
+     "Where",
+     "Russia, Belarus, Kazakhstan"
+    ]
+   ]
+  },
+  {
+   "key": "thai",
+   "name": "Thai",
+   "flag": "th",
+   "start": 25.44,
+   "end": 32.09,
+   "voice": "Ruchira Mendiones",
+   "wojak": "al_thai",
+   "script": "สวัสดีค่ะ สหายในธรณีโพ้น พวกเราในธรณีนี้ขอส่งมิตรจิตมาถึงท่านทุกคน",
+   "cls": "th",
+   "tr": "Hello, friends in the far land. We in this land send our friendship to you all.",
+   "fact": "Thai has <b>5 tones</b>, <b>44 consonant letters</b>, and writes words <b>without spaces</b> between them.",
+   "data": [
+    [
+     "Speakers",
+     "~60 million"
+    ],
+    [
+     "Where",
+     "Thailand"
+    ]
+   ]
+  },
+  {
+   "key": "arabic",
+   "name": "Arabic",
+   "flag": "arab",
+   "start": 32.38,
+   "end": 38.02,
+   "voice": "Amahl Shakh",
+   "wojak": "al_arabic",
+   "script": "تحياتنا للأصدقاء في النجوم. يا ليت يجمعنا الزمان",
+   "cls": "ar",
+   "translit": "Taḥiyyātunā lil-aṣdiqāʾ fin-nujūm. Yā layta yajmaʿunā z-zamān.",
+   "tr": "Our greetings to the friends among the stars. We wish that time would unite us.",
+   "fact": "Fitting: many <b>star names</b> come from Arabic, like <b>Aldebaran, Betelgeuse, Rigel, Vega</b> and <b>Altair</b>.",
+   "data": [
+    [
+     "Speakers",
+     "~380 million"
+    ],
+    [
+     "Where",
+     "22 countries"
+    ]
+   ]
+  },
+  {
+   "key": "romanian",
+   "name": "Romanian",
+   "flag": "ro",
+   "start": 38.41,
+   "end": 40.22,
+   "voice": "Sanda Huffman",
+   "wojak": "al_romanian",
+   "script": "Salutări la toată lumea",
+   "tr": "Greetings to everyone.",
+   "fact": "Romanian comes from <b>Latin</b>, and it is the only big Romance language that still has <b>noun cases</b>, like Latin did.",
+   "data": [
+    [
+     "Speakers",
+     "~24 million"
+    ],
+    [
+     "Where",
+     "Romania, Moldova"
+    ]
+   ]
+  },
+  {
+   "key": "french",
+   "name": "French",
+   "flag": "fr",
+   "start": 41.86,
+   "end": 43.32,
+   "voice": "Alexandra Littauer",
+   "wojak": "al_french",
+   "script": "Bonjour tout le monde",
+   "tr": "Hello, everyone.",
+   "fact": "Spoken by about <b>320 million people</b> on <b>5 continents</b>, and official in about 29 countries.",
+   "data": [
+    [
+     "Speakers",
+     "~320 million"
+    ],
+    [
+     "Where",
+     "5 continents"
+    ]
+   ]
+  },
+  {
+   "key": "burmese",
+   "name": "Burmese",
+   "flag": "mm",
+   "start": 44.99,
+   "end": 46.26,
+   "voice": "Maung Myo Lwin",
+   "wojak": "al_burmese",
+   "script": "နေကောင်းပါသလား",
+   "cls": "my",
+   "translit": "Ne kaung ba tha la?",
+   "tr": "Are you well?",
+   "fact": "Burmese letters are <b>round</b>. One explanation: they were written on <b>palm leaves</b>, and straight lines would tear the leaf.",
+   "data": [
+    [
+     "Speakers",
+     "~43 million"
+    ],
+    [
+     "Where",
+     "Myanmar"
+    ]
+   ]
+  }
+ ]
+}
