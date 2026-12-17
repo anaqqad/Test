@@ -400,3 +400,9 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     part: the dead languages (Sumerian, Akkadian, Hittite, Ancient Greek, Latin). Owner decision 2026-12-17: languages already on the channel
     ARE allowed in this series (exception to the new-languages rule), but only the real Voyager recordings may be used,
     never other clips or TTS. Not started.
+
+48. **"Words That Are Banned in France… and Other Countries" (owner, 2026-12-17, for later).** Words or sentences that
+    are illegal or officially banned in a country, e.g. France (the Toubon law pushes out English terms in official use;
+    names that registrars refuse), Iceland (the Naming Committee rejects names), China (banned terms online), Germany
+    (banned Nazi slogans), Quebec (the language office). Real recordings of each language; fact-check every ban with a
+    source (law, court case, official list). Not started.
