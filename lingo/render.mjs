@@ -243,7 +243,7 @@ function rankingPage(video, items, idx, dur, audio) {
   </script></body></html>`;
 }
 
-function titlePage(video, dur, outro = false) {
+export function titlePage(video, dur, outro = false) {
   const items = video.items;
   const flags = items.filter((i) => i.flag).slice(0, 12).map((i) => flagHtml(i.flag, 54)).join("");
   return `<!doctype html><html><head><meta charset="utf-8">${FONT_CSS}<style>${BASE_CSS}

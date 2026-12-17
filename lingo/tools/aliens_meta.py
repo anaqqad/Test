@@ -22,9 +22,9 @@ desc = [
     "",
     "Which language would YOU send to aliens? Comment below 👇",
     "",
-    "0:00 Sent into space in 1977",
+    "0:00 Languages We Sent to Aliens",
 ] + [f"{ts(start[it['key']])} #{first + i} {it['name']}" for i, it in enumerate(D["items"])] + [
-    f"{ts(start['outro'])} Next part",
+    f"{ts(start['outro'])} Which language next?",
     "",
     "ABOUT THE RECORDINGS",
     "Every greeting is the real recording from the Voyager Golden Record (1977), unedited, played twice. The greetings were recorded "

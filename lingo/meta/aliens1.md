@@ -10,19 +10,19 @@ In 1977 NASA launched Voyager 1 and 2 with a Golden Record on board: a message f
 
 Which language would YOU send to aliens? Comment below 👇
 
-0:00 Sent into space in 1977
-0:09 #1 Sumerian
-0:17 #2 Ancient Greek
-0:35 #3 Portuguese
-0:45 #4 Cantonese
-0:59 #5 Akkadian
-1:08 #6 Russian
-1:18 #7 Thai
-1:37 #8 Arabic
-1:53 #9 Romanian
-2:02 #10 French
-2:11 #11 Burmese
-2:19 Next part
+0:00 Languages We Sent to Aliens
+0:03 #1 Sumerian
+0:11 #2 Ancient Greek
+0:29 #3 Portuguese
+0:39 #4 Cantonese
+0:53 #5 Akkadian
+1:02 #6 Russian
+1:12 #7 Thai
+1:31 #8 Arabic
+1:48 #9 Romanian
+1:57 #10 French
+2:05 #11 Burmese
+2:13 Which language next?
 
 ABOUT THE RECORDINGS
 Every greeting is the real recording from the Voyager Golden Record (1977), unedited, played twice. The greetings were recorded for NASA by Carl Sagan's team at Cornell University. Source: NASA/JPL, "Greetings in 55 Languages", public domain: https://commons.wikimedia.org/wiki/File:Voyager_Golden_Record_-_Greetings_In_55_Languages.mp3

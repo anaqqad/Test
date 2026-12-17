@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
-import { FONT_CSS, renderClip, logoSvg } from "./render.mjs";
+import { FONT_CSS, renderClip, logoSvg, titlePage } from "./render.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -74,15 +74,9 @@ const add = (name, dur, body, S, audio = []) => scenes.push({ name, dur, html: p
 const SFX = { pop: path.join(HERE, "chat/assets/sfx/pop.wav") };
 const brand = `<div class="a" id="brand">${logoSvg(60, true)}</div>`;
 
-// ---- intro: real launch footage (hook in second 1), then the record itself ----
-add("hook", 4.6, `<video class="a" src="${fileUrl(media("voyager_launch"))}" muted style="left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
-  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.45))"></div>
-  <div class="a big f" data-in="0.1" style="left:0;top:110px;width:1920px;font-size:84px">In 1977, NASA sent these voices into space…</div>
-  <div class="a big f" data-in="1.9" style="left:0;top:820px;width:1920px;font-size:120px;color:#7dffa8">…for ALIENS 👽</div>${brand}`, { v0: 6.5 });
-add("record", 4.4, `<video class="a" src="${fileUrl(media("voyager_launch"))}" muted style="left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
-  <div class="a big f" data-in="0.2" style="left:0;top:60px;width:1920px;font-size:72px">55 languages on a golden record</div>
-  <div class="a big f" data-in="1.2" style="left:0;top:880px;width:1920px;font-size:56px;color:#ffd23f">Now over 25 billion km from Earth</div>
-  <div class="a f" data-in="2.4" style="left:70px;top:420px;background:#e8262b;color:#fff;font-weight:800;font-size:58px;padding:10px 26px;border-radius:14px;transform:rotate(-4deg)">PART ${PART}</div>${brand}`, { v0: 39.5 });
+// ---- standard LingoDude title card (owner, 2026-12-17: same intro/end cards as every video) ----
+const VID = { title: D.title.replace(/ \(Part \d+\)$/, ""), part: `Part ${PART}`, items: D.items };
+scenes.push({ name: "intro", dur: 3.2, html: titlePage(VID, 3.2), audio: [] });
 
 for (const [i, it] of D.items.entries()) {
   const L = +(it.end - it.start).toFixed(2), a0 = 0.8, tr = a0 + L + 0.3, a1 = a0 + L + 1.4, card = a1;
@@ -103,10 +97,7 @@ for (const [i, it] of D.items.entries()) {
   ]);
 }
 
-add("outro", 6.5, `<img class="a" id="photo" src="${fileUrl(media("voyager_space"))}"><div class="a" id="shade"></div>
-  <div class="a" id="alien" style="right:120px"><img src="${fileUrl("wojaks/al_alien.png")}"></div>
-  <div class="a big f" data-in="0.2" style="left:60px;top:200px;width:1300px;font-size:76px">Next: languages #${first + N} to #${Math.min(55, first + 2 * N - 1)}</div>
-  <div class="a big f" data-in="1.4" style="left:60px;top:420px;width:1300px;font-size:64px;color:#ffd23f">Which language would YOU send to aliens? 👇</div>${brand}`, {});
+scenes.push({ name: "outro", dur: 4.0, html: titlePage(VID, 4.0, true), audio: [] });
 
 // ---------- render ----------
 const stills = opt("still", null), only = opt("only", null);
