@@ -388,3 +388,13 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     - Also worth a check: Swiss German / Luxembourgish for German speakers (Part 2), Australian and NZ audiences via the
       English series.
     New languages only; real recordings only. Not started.
+
+47. **SERIES: "Languages Sent Into Space (Part 1-5)" (owner, 2026-12-17).** Source: the Voyager Golden Record (1977),
+    spoken greetings in 55 languages, real recordings. Commons: `File:Voyager Golden Record - Greetings In 55
+    Languages.mp3` (from voyager.jpl.nasa.gov, tagged PD-USGov; the speakers were volunteers recorded by Carl Sagan's
+    team, so credit NASA/JPL). A few languages are also split as `File:Voyager Golden Record greeting in <Lang>.ogg`;
+    cut the rest from the full file in NASA's order. 5 parts of ~11 greetings each: flag, Wojak (gender = voice), the
+    greeting's English translation, 2 cards. Alternative series titles: "Languages We Sent to Aliens (Part N)",
+    "Languages Aliens Will Hear (Part N)". Thumbnail: the Golden Record plus an alien Wojak, hook in red. Strongest
+    part: the dead languages (Sumerian, Akkadian, Hittite, Ancient Greek, Latin). Open question: the new-languages rule
+    (many of the 55, e.g. English, Spanish, Arabic, have been on the channel already). Not started.
