@@ -38,23 +38,25 @@ const CSS = `@font-face{font-family:Cun;src:url('${fileUrl(path.join(A, "fonts/N
 #who img{max-height:740px;max-width:660px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
 #alien{right:-10px;bottom:0;width:520px;height:600px;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%}
 #alien img{max-height:580px;max-width:520px;transform:scaleX(-1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
-#bub{left:660px;top:236px;width:1200px;background:#fff;color:#16161c;border-radius:28px;padding:24px 34px;box-shadow:0 14px 34px rgba(0,0,0,.45);text-align:center}
+#bub{position:relative;max-width:1200px;background:#fff;color:#16161c;border-radius:28px;padding:24px 34px;box-shadow:0 14px 34px rgba(0,0,0,.45);text-align:left}
 #bub:after{content:"";position:absolute;left:-34px;bottom:46px;border:22px solid transparent;border-right:40px solid #fff;border-left:0}
 #bub .s{font-weight:800;font-size:54px;line-height:1.22}
 #bub .s.cun{font-family:Cun;font-size:96px;line-height:1.2}
 #bub .s.zh{font-family:"Microsoft JhengHei","Microsoft YaHei";font-size:58px}
 #bub .s.th{font-family:"Leelawadee UI",Leelawadee;font-size:52px}
 #bub .s.ar{font-family:"Segoe UI",Arial;font-size:60px;direction:rtl}
+#bub .s.in{font-family:"Nirmala UI";font-size:60px;line-height:1.45}
 #bub .s.my{font-family:"Myanmar Text";font-size:66px;line-height:1.5}
 #bub .t{margin-top:12px;font-weight:600;font-style:italic;font-size:30px;color:#5b6070}
 #bub .v{margin-top:10px;font-weight:700;font-size:20px;color:#9aa0ad;letter-spacing:1px}
 #bub .k{font-weight:800;font-size:22px;letter-spacing:3px;color:#e8262b;margin-bottom:8px}
-#tr{left:700px;top:0;width:1120px;background:#16161c;color:#fff;border-radius:24px;padding:18px 28px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-weight:800;font-size:40px;line-height:1.25;border:4px solid #ffd23f}
+#tr{position:relative;max-width:1200px;background:#16161c;color:#fff;border-radius:24px;padding:18px 28px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-weight:800;font-size:40px;line-height:1.25;border:4px solid #ffd23f}
 #tr .k{font-size:22px;letter-spacing:3px;color:#ffd23f;margin-bottom:6px}
-#card{left:660px;bottom:34px;width:1200px;background:rgba(255,255,255,.97);color:#1d1d24;border-radius:20px;padding:16px 26px;font-weight:600;font-size:32px;line-height:1.3;box-shadow:0 12px 30px rgba(0,0,0,.35);border-left:10px solid #e8262b}
+#card{position:relative;max-width:1200px;background:rgba(255,255,255,.97);color:#1d1d24;border-radius:20px;padding:16px 26px;font-weight:600;font-size:32px;line-height:1.3;box-shadow:0 12px 30px rgba(0,0,0,.35);border-left:10px solid #e8262b}
 #card b{color:#e8262b}
-#data{left:660px;top:134px;width:1200px;display:flex;gap:14px;flex-wrap:wrap}
+#data{position:relative;max-width:1200px;display:flex;gap:14px;flex-wrap:wrap}
 #data div{background:rgba(255,255,255,.95);color:#16161c;border-radius:14px;padding:8px 16px;font-weight:800;font-size:27px;box-shadow:0 8px 20px rgba(0,0,0,.35)}#data span{color:#e8262b;font-size:20px;letter-spacing:2px;margin-right:10px;text-transform:uppercase}
+#col{left:660px;top:134px;width:1200px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 #voice{left:600px;top:122px;font-weight:700;font-size:22px;color:#fff;text-shadow:0 2px 8px #000;letter-spacing:1px}
 .big{font-weight:800;text-align:center;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.8)}
 `;
@@ -77,6 +79,10 @@ const brand = `<div class="a" id="brand">${logoSvg(60, true)}</div>`;
 // ---- standard LingoDude title card (owner, 2026-12-17: same intro/end cards as every video) ----
 const VID = { title: D.title.replace(/ \(Part \d+\)$/, ""), part: `Part ${PART}`, items: D.items };
 scenes.push({ name: "intro", dur: 3.2, html: titlePage(VID, 3.2), audio: [] });
+add("source", 7, `<div class="a" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(1200px 800px at 50% 45%,#2a2f5a 0%,#0d1024 60%,#05060f 100%)"></div>
+  <img class="a f" data-in="0.1" src="${fileUrl(media("golden_record"))}" style="left:110px;top:200px;width:680px;height:680px;border-radius:50%;object-fit:cover;border:8px solid #ffd23f;box-shadow:0 0 80px rgba(255,210,80,.45)">
+  <div class="a f" data-in="0.4" style="left:880px;top:230px;width:930px;font-weight:800;font-size:62px;line-height:1.15">Every voice in this video is a <span style="color:#ffd23f">real recording</span> from the Voyager Golden Record.</div>
+  <div class="a f" data-in="1.6" style="left:880px;top:560px;width:930px;font-weight:600;font-size:40px;line-height:1.35;color:#dfe3ee">In 1977 NASA sent greetings in 55 languages into space on Voyager 1 and 2, as a message for anyone out there who finds them.</div>${brand}`, {});
 
 for (const [i, it] of D.items.entries()) {
   const L = +(it.end - it.start).toFixed(2), a0 = 0.8, tr = a0 + L + 0.3, a1 = a0 + L + 1.4, card = a1;
@@ -85,10 +91,12 @@ for (const [i, it] of D.items.entries()) {
   const trTop = it.script.length > 40 ? 620 : 540;
   const body = `<img class="a" id="photo" src="${fileUrl(media(it.key))}"><div class="a" id="shade"></div>
     <div class="a" id="who"><img src="${fileUrl("wojaks/" + it.wojak + ".png")}"></div>
-    <div class="a f" id="bub" data-in="${(a0 - 0.2).toFixed(2)}"><div class="k">ON THE GOLDEN RECORD (1977)</div><div class="s ${it.cls || ""}">${esc(it.script)}</div>${it.translit ? `<div class="t">${esc(it.translit)}</div>` : ""}<div class="v">Voice: ${esc(it.voice)}</div></div>
-    <div class="a f" id="tr" data-in="${tr.toFixed(2)}" style="top:${trTop}px"><div class="k">MEANING</div>“${esc(it.tr.replace(/\.$/, ""))}”</div>
-    <div class="a f" id="data" data-in="0.5">${it.data.map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")}</div>
-    <div class="a f" id="card" data-in="${(card + 0.4).toFixed(2)}">${it.fact}</div>
+    <div class="a" id="col">
+    <div class="f" id="data" data-in="0.5">${it.data.map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")}</div>
+    <div class="f" id="bub" data-in="${(a0 - 0.2).toFixed(2)}"><div class="k">ON THE GOLDEN RECORD (1977)</div><div class="s ${it.cls || ""}">${esc(it.script)}</div>${it.translit ? `<div class="t">${esc(it.translit)}</div>` : ""}<div class="v">Voice: ${esc(it.voice)}</div></div>
+    <div class="f" id="tr" data-in="${tr.toFixed(2)}"><div class="k">MEANING</div>“${esc(it.tr.replace(/\.$/, ""))}”</div>
+    <div class="f" id="card" data-in="${(card + 0.4).toFixed(2)}">${it.fact}</div>
+    </div>
     <div class="a" id="top">${head}</div><div class="a" id="num">#${first + i}</div>${brand}`;
   add(it.key, dur, body, { plays: [[a0, a0 + L], [a1, a1 + L]] }, [
     { file: AUDIO, start: it.start, len: L, at: a0 },
@@ -123,7 +131,7 @@ for (const s of scenes) {
   }
   t += s.dur;
 }
-{ // music bed (Kevin MacLeod, Investigations, see meta credits), ducked while a greeting plays
+if (D.music) { // optional music bed (owner 2026-12-18: no music on this series)
   ins.push("-stream_loop", "-1", "-i", path.join(HERE, D.music));
   const n = ins.filter((x) => x === "-i").length;
   const off = quiet.map(([a, b]) => `between(t,${a.toFixed(2)},${b.toFixed(2)})`).join("+");

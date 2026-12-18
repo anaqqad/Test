@@ -16,13 +16,14 @@ desc = [
     "🗣️ Want to actually speak a new language? Learn with a real tutor on Preply: https://preply.sjv.io/OYPooK (affiliate link, it supports the channel)",
     "",
     f"In 1977 NASA launched Voyager 1 and 2 with a Golden Record on board: a message for any aliens who might find it. "
-    f"On it are real spoken greetings in 55 languages, from Sumerian, a language nobody has spoken for about 4,000 years, to modern ones. "
+    f"On it are real spoken greetings in 55 languages, from ancient languages nobody has spoken for thousands of years to modern ones. "
     f"This is Part {P}: greetings #{first} to #{first + N - 1}, in the order they are on the record, with what the aliens would hear. "
     f"Voyager 1 is now more than 25 billion km from Earth, still carrying these voices.",
     "",
     "Which language would YOU send to aliens? Comment below 👇",
     "",
     "0:00 Languages We Sent to Aliens",
+    f"{ts(start['source'])} Where these voices come from",
 ] + [f"{ts(start[it['key']])} #{first + i} {it['name']}" for i, it in enumerate(D["items"])] + [
     f"{ts(start['outro'])} Which language next?",
     "",
@@ -38,7 +39,6 @@ desc = [
     f"Voyager in space: NASA/JPL, public domain, {CR['voyager_space']['url']}",
 ] + [f"{it['name']}: \"{CR[it['key']]['commons_title'].removeprefix('File:')}\" by {CR[it['key']]['author']}, {CR[it['key']]['licence']}, {CR[it['key']]['url']}" for it in D["items"]] + [
     "",
-    "Music: \"Investigations\" by Kevin MacLeod (incompetech.com), CC BY 3.0, https://creativecommons.org/licenses/by/3.0/",
     "Characters drawn for LingoDude. Speaker counts and dates are estimates; sources differ.",
     "",
     "#languages #voyager #goldenrecord #aliens #linguistics",
