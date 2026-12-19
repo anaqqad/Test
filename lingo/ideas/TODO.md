@@ -422,3 +422,12 @@ SAVED CONCEPT (owner, 2026-11-26, do not start production yet): "What If You Cou
     oddities told as stories (two official words for one thing, a border village split by language, a language-law
     dispute, a word that caused a diplomatic incident). Never copy CGP Grey's art, script or topics. Narrator voice still
     to be chosen (ties in with idea 45).
+50. **"Europe's Least Spoken Languages" (owner liked it, 2026-12-19; not started).** Reference: General Knowledge,
+    "Europe's Least Spoken Language" (https://www.youtube.com/watch?v=MY9lSIpcyj8, 240k views in 2 weeks on a 945k
+    channel). Borrow the topic only, not their script or visuals. LingoDude version: a countdown from fewer speakers to
+    the very last ones, each with a real recording (Wikitongues / Commons), the speaker count, a map pin and a Wojak.
+    New languages only. Not yet on the channel (checked 2026-12-19): Pite Sami, Akkala Sami, Gottscheerish,
+    Saterland Frisian, Resian, Istro-Romanian, Megleno-Romanian, Cimbrian, Karaim, Krymchak, Mocheno, Arbanasi,
+    Sorbian, Yenish, Tsakonian. Already used somewhere (skip or check): Livonian, Votic, Ter Sami, Wymysorys, Kven,
+    Ingrian, Ludian, Veps, Aromanian, Manx, Cornish, Elfdalian, Gagauz, Ladino. First step: check which of the new ones
+    have a Wikitongues recording. Title idea: "Europe's Least Spoken Languages", then (Part 2) if it works.
