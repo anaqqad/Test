@@ -1,0 +1,26 @@
+{
+ "Mohawk": {
+  "end": 24.3,
+  "f0": 138,
+  "frames": 1283,
+  "voice": "m"
+ },
+ "Michif": {
+  "end": 24.94,
+  "f0": 195,
+  "frames": 921,
+  "voice": "f"
+ },
+ "Kashubian": {
+  "end": 23.8,
+  "f0": 104,
+  "frames": 1292,
+  "voice": "m"
+ },
+ "Lushootseed": {
+  "end": 24.94,
+  "f0": 108,
+  "frames": 986,
+  "voice": "m"
+ }
+}

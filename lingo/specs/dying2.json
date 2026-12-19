@@ -1,0 +1,208 @@
+{
+ "key": "dying2",
+ "series": "extinct",
+ "title": "Dying Languages be like…",
+ "part": "Part 2",
+ "accent": "#7a1f2b",
+ "counterLabel": "speakers",
+ "src_dir": "cache/dying/src",
+ "photo_credits": "cache/dying/photo_credits.json",
+ "file_stem": "dying_languages_be_like_part2",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Tlingit",
+   "source": "WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
+   "src_key": "tlingit",
+   "start": 60.0,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "~100–200",
+   "photo_file": "Juneau Airport Mendenhall Glacier HDR1747.jpg",
+   "photo_key": "dy_tlingit",
+   "place": "Juneau, Alaska",
+   "cards": [
+    "Tlingit has 'ejective' sounds for almost every consonant.",
+    "Russian missionaries first wrote Tlingit in 'Cyrillic'.",
+    "Alaska made Tlingit an 'official' language in '2014'."
+   ],
+   "wojak": "dy_tlingit",
+   "wojak_prompt": "a young Tlingit man with light-brown skin and short dark brown hair, black t-shirt with a red Northwest Coast formline design, calm thoughtful face, nothing in his hands",
+   "chapter_speakers": "~100–200 native speakers"
+  },
+  {
+   "name": "Gwich’in",
+   "source": "WIKITONGUES- Allan speaking Gwich'in.webm",
+   "src_key": "gwichin",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "~560",
+   "photo_file": "DempsterRichardsons.jpg",
+   "photo_key": "dy_gwichin",
+   "place": "Richardson Mountains, Yukon",
+   "cards": [
+    "Older books call it 'Kutchin' or 'Loucheux'.",
+    "A Gwich’in 'Bible' and hymn book date to '1898'.",
+    "Since '1988' it is official in the Northwest Territories."
+   ],
+   "wojak": "dy_gwichin",
+   "wojak_prompt": "a middle-aged Alaska Native man with brown skin, short greying dark hair and a short moustache, plain dark shirt, calm gentle face, nothing in his hands"
+  },
+  {
+   "name": "Afro-Seminole Creole",
+   "source": "WIKITONGUES- Bertha speaking Seminole Creole.webm",
+   "src_key": "afroseminole",
+   "start": 67.5,
+   "voice": "f",
+   "flag": "us",
+   "speakers": "~200",
+   "photo_file": "FORT CLARK HISTORIC DISTRICT, BRACKETTVILLE, KINNEY COUNTY, TX.jpg",
+   "photo_key": "dy_afroseminole",
+   "place": "Fort Clark, Brackettville, Texas",
+   "cards": [
+    "Outsiders didn’t know it existed until '1976'.",
+    "Black Seminoles in Mexico became known as 'Mascogos'.",
+    "It is a close relative of 'Gullah'."
+   ],
+   "wojak": "dy_afroseminole",
+   "wojak_prompt": "an older Black woman with dark curly shoulder-length hair, blue blouse, warm gentle smile, nothing in her hands",
+   "allow_en": true
+  },
+  {
+   "name": "Lacandon",
+   "source": "WIKITONGUES- Ross speaking Lacandon.webm",
+   "src_key": "lacandon",
+   "start": 40.0,
+   "voice": "m",
+   "flag": "mx",
+   "speakers": "~770",
+   "photo_file": "Naha Lacandona Rainforest.JPG",
+   "photo_key": "dy_lacandon",
+   "place": "Nahá, Lacandon Jungle, Chiapas",
+   "cards": [
+    "Their name for their language means 'Real Language'.",
+    "The Lacandon were 'almost extinct' in '1943'.",
+    "Their god of foreigners has a son named 'Hesuklistos'."
+   ],
+   "wojak": "dy_lacandon",
+   "wojak_prompt": "a young Mexican man with brown skin, glasses and a dark baseball cap with a star, blue t-shirt, friendly face, nothing in his hands"
+  },
+  {
+   "name": "Chipileño",
+   "source": "WIKITONGUES- Nicholas speaking Chipileño.webm",
+   "src_key": "chipileno",
+   "start": 94.0,
+   "voice": "m",
+   "flag": "mx",
+   "speakers": "~2,500",
+   "photo_file": "Arriba chipilo.png",
+   "photo_key": "dy_chipileno",
+   "place": "Chipilo, Puebla",
+   "cards": [
+    "It is the only 'Venetian' dialect spoken in Mexico.",
+    "Its Venetian has been 'barely altered' by Spanish.",
+    "'Chipilo' means 'place of the whiner' in Nahuatl."
+   ],
+   "wojak": "dy_chipileno",
+   "wojak_prompt": "a 17-year-old boy with light skin and very short dark hair, grey t-shirt and a bead necklace, calm face, nothing in his hands"
+  },
+  {
+   "name": "Khoibu",
+   "source": "WIKITONGUES- Donyashel speaking Khoibu.webm",
+   "src_key": "khoibu",
+   "start": 60.0,
+   "voice": "m",
+   "flag": "in",
+   "speakers": "~2,000",
+   "photo_file": "Foggy morning.2025.jpg",
+   "photo_key": "dy_khoibu",
+   "place": "Manipur hills, India",
+   "cards": [
+    "'Khoibu' is an outsider’s name: speakers say 'Uipo'.",
+    "Just under '2,000' speakers, around the village of 'Kangshim'.",
+    "In 2020 a Uipo activist won a US linguistics 'award'."
+   ],
+   "wojak": "dy_khoibu",
+   "wojak_prompt": "a middle-aged Naga man from northeast India with light-brown skin and short black hair, dark suit jacket over a cream sweater vest and white shirt, calm friendly face, nothing in his hands"
+  },
+  {
+   "name": "Syriac",
+   "source": "WIKITONGUES- Jeries speaking Syriac.webm",
+   "src_key": "syriac",
+   "start": 5.0,
+   "voice": "m",
+   "flag": "jo",
+   "speakers": "Aramaic family",
+   "photo_file": "Ancient and modern Jerash from South Theatre.jpg",
+   "photo_key": "dy_syriac",
+   "place": "Jerash, Jordan",
+   "cards": [
+    "Syriac is an 'Aramaic' dialect from the city of Edessa.",
+    "Most scholars say 'Jesus' spoke 'Aramaic' every day.",
+    "Aramaic has been spoken for over '3,000' years."
+   ],
+   "wojak": "dy_syriac",
+   "wojak_prompt": "a young man with olive skin, a shaved bald head and a short black goatee, blue checked shirt, calm friendly face, nothing in his hands",
+   "chapter_speakers": "Aramaic, recorded in Jordan"
+  },
+  {
+   "name": "New England French",
+   "source": "WIKITONGUES- Christian speaking New England French.webm",
+   "src_key": "nefrench",
+   "start": 20.0,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "fading",
+   "photo_file": "Berlin NH 10-25-25a.jpg",
+   "photo_key": "dy_nefrench",
+   "place": "Berlin, New Hampshire",
+   "cards": [
+    "Berlin, New Hampshire had its own French and 'Franglais'.",
+    "A '2009' Berlin Dictionary had over 'seventy' contributors.",
+    "School inspection days meant 'silent playgrounds' in Maine."
+   ],
+   "wojak": "dy_nefrench",
+   "wojak_prompt": "a 17-year-old boy with light skin, round face and short brown hair, grey hoodie, relaxed friendly face, nothing in his hands",
+   "chapter_speakers": "Berlin, NH dialect"
+  }
+ ],
+ "thumb": {
+  "name": "Tlingit",
+  "flag": "us",
+  "hook": [
+   "Almost",
+   "Gone?!"
+  ],
+  "photo_file": "Tracy-arm-363705.jpg",
+  "photo_key": "dy_thumb2",
+  "credit_place": "Tracy Arm fjord, Southeast Alaska",
+  "wojak_from": "dy_tlingit"
+ },
+ "meta": {
+  "hook": "Eight more languages on the edge: Tlingit from Southeast Alaska, Gwich’in from the far north, Afro-Seminole Creole with about 200 speakers in Texas and Mexico, Lacandon Maya from the Chiapas rainforest, Chipileño, the Venetian of a Mexican town, Khoibu (Uipo) from the hills of Manipur, Syriac, a dialect of Aramaic, and the French of Berlin, New Hampshire. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
+  "question": "Which dying language should we hear next? Tell us in the comments 👇",
+  "playlist_line": "",
+  "playlist": "Dying Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary. Syriac today is mostly a church language; the speaker was recorded in Jordan.",
+  "hashtags": "#languages #linguistics #endangeredlanguages",
+  "tags": [
+   "dying languages",
+   "endangered languages",
+   "last speakers",
+   "Tlingit language",
+   "Gwich'in language",
+   "Afro-Seminole Creole",
+   "Lacandon language",
+   "Chipileño",
+   "Chipilo Venetian",
+   "Khoibu",
+   "Uipo language",
+   "Syriac",
+   "Aramaic",
+   "New England French",
+   "languages be like",
+   "LingoDude"
+  ]
+ }
+}

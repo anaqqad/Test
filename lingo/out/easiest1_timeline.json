@@ -1,0 +1,47 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Spanish",
+  "start": 3.2,
+  "dur": 20.66
+ },
+ {
+  "name": "Norwegian",
+  "start": 23.86,
+  "dur": 21.62
+ },
+ {
+  "name": "Swahili",
+  "start": 45.48,
+  "dur": 18.72
+ },
+ {
+  "name": "Indonesian",
+  "start": 64.2,
+  "dur": 20.74
+ },
+ {
+  "name": "Afrikaans",
+  "start": 84.94,
+  "dur": 22.64
+ },
+ {
+  "name": "Esperanto",
+  "start": 107.58,
+  "dur": 17.6
+ },
+ {
+  "name": "Toki Pona",
+  "start": 125.18,
+  "dur": 22.66
+ },
+ {
+  "name": "outro",
+  "start": 147.84,
+  "dur": 4
+ }
+]

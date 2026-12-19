@@ -1,0 +1,52 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Tlingit",
+  "start": 3.2,
+  "dur": 25.68
+ },
+ {
+  "name": "Gwich’in",
+  "start": 28.88,
+  "dur": 25.7
+ },
+ {
+  "name": "Afro-Seminole Creole",
+  "start": 54.58,
+  "dur": 25.1
+ },
+ {
+  "name": "Lacandon",
+  "start": 79.68,
+  "dur": 25.62
+ },
+ {
+  "name": "Chipileño",
+  "start": 105.3,
+  "dur": 25.74
+ },
+ {
+  "name": "Khoibu",
+  "start": 131.04,
+  "dur": 25.74
+ },
+ {
+  "name": "Syriac",
+  "start": 156.78,
+  "dur": 25.64
+ },
+ {
+  "name": "New England French",
+  "start": 182.42,
+  "dur": 25.68
+ },
+ {
+  "name": "outro",
+  "start": 208.1,
+  "dur": 4
+ }
+]

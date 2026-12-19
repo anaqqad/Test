@@ -1,0 +1,202 @@
+{
+ "key": "understand3",
+ "series": "understand",
+ "title": "Languages English Speakers Can Almost Understand",
+ "part": "Part 3",
+ "accent": "#2e86de",
+ "counterLabel": "speakers",
+ "reveal": true,
+ "src_dir": "cache/understand3/src",
+ "photo_credits": "cache/understand3/photo_credits.json",
+ "file_stem": "languages_english_speakers_can_almost_understand_part3",
+ "clip_len": 20.0,
+ "items": [
+  {
+   "name": "Yorkshire Dialect",
+   "aliases": [
+    "Yorkshire English",
+    "Tyke",
+    "Broad Yorkshire"
+   ],
+   "source": "James speaking West Riding Yorkshire English.webm",
+   "src_key": "yorks",
+   "start": 174.6,
+   "clip_len": 23.3,
+   "start_note": "end of semester / Christmas presents / texting his mam (Whisper medium, 2026-12-10)",
+   "voice": "m",
+   "flag": "gb-eng",
+   "speakers": "~5 million",
+   "photo_file": "Blue skies over Arncliffe in the Yorkshire Dales - geograph.org.uk - 5381636.jpg",
+   "photo_key": "u3_yorkshire",
+   "place": "Arncliffe, Yorkshire Dales, England",
+   "cards": [
+    "Yorkshire dialect, or 'Tyke', is spoken in Yorkshire, in the north of England. James is from 'Sheffield'.",
+    "'Tha' means 'you', just like the old 'thou', and 'me mam' means 'my mum'.",
+    "He said: 'We’re coming to the end of the semester. I need to think about Christmas presents now. I was just texting my mum, and she says: what do you want for Christmas?'"
+   ],
+   "wojak": "u3_yorks",
+   "wojak_prompt": "a young white man about 22 years old, short light brown hair swept up, light stubble, wearing a plain black long-sleeved sweater, calm, friendly, gentle smile, nothing in the hands",
+   "allow_en": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Yorkshire_dialect",
+    "https://commons.wikimedia.org/wiki/File:James_speaking_West_Riding_Yorkshire_English.webm"
+   ]
+  },
+  {
+   "name": "Singlish",
+   "aliases": [
+    "Singapore English",
+    "Colloquial Singaporean English"
+   ],
+   "source": "Singaporean Indian speech.wav",
+   "src_key": "singlish",
+   "start": 32.5,
+   "clip_len": 22.6,
+   "start_note": "skipping school story: jumped over the gate, the DM was having lunch at the mall (National Speech Corpus)",
+   "voice": "m",
+   "flag": "sg",
+   "speakers": "~4 million",
+   "photo_file": "Toa Payoh view over residential 1.jpg",
+   "photo_key": "u3_singapore",
+   "place": "Toa Payoh, Singapore",
+   "cards": [
+    "Singlish is the everyday English of 'Singapore', mixed with 'Malay' and Chinese languages like 'Hokkien'.",
+    "In 2000 the government even launched a campaign against it: the 'Speak Good English Movement'.",
+    "He said: 'We jumped over the gate and went to the shopping mall, but the mall is like 1 or 2 km from our school. While we were walking, our DM was having his lunch there.' The 'DM' is the school’s discipline master."
+   ],
+   "wojak": "u3_singlish",
+   "wojak_prompt": "a young Singaporean Indian man in his twenties, brown skin, short black hair, wearing a plain t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "allow_en": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Singlish",
+    "https://commons.wikimedia.org/wiki/File:Singaporean_Indian_speech.wav"
+   ]
+  },
+  {
+   "name": "Krio",
+   "aliases": [
+    "Sierra Leonean Creole"
+   ],
+   "source": "Ebola Survivors in Sierra Leone tell their story- Koindu survivor -Ebola.webm",
+   "src_key": "krio",
+   "start": 31.0,
+   "clip_len": 13.5,
+   "start_note": "Francis, Ebola survivor from Koindu: told his wife he was not well, went to the camp",
+   "voice": "m",
+   "flag": "sl",
+   "speakers": "~8 million",
+   "photo_file": "Freetown-aerialview.jpg",
+   "photo_key": "u3_freetown",
+   "place": "Freetown, Sierra Leone",
+   "cards": [
+    "Krio is spoken by '96%' of people in Sierra Leone, but only about '100,000' have it as their first language.",
+    "Its first speakers were freed slaves from the 'West Indies', the 'United States' and Britain who settled in 'Freetown'.",
+    "Francis survived Ebola. He said: 'That was the day I told my wife I was not feeling well. After two days I decided to go to the camp. That very day, my wife told me she was not well.'"
+   ],
+   "wojak": "u3_krio",
+   "wojak_prompt": "a Sierra Leonean man in his fifties, dark skin, very short black hair, clean shaven, wearing a bright pink-red polo shirt, calm, friendly, gentle smile, nothing in the hands",
+   "allow_en": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Krio_language",
+    "https://commons.wikimedia.org/wiki/File:Ebola_Survivors_in_Sierra_Leone_tell_their_story-_Koindu_survivor_-Ebola.webm"
+   ]
+  },
+  {
+   "name": "East Frisian Low Saxon",
+   "aliases": [
+    "East Frisian Low German",
+    "Oostfreesk Platt"
+   ],
+   "source": "Tido speaking East Frisian Low Saxon.webm",
+   "src_key": "tido",
+   "start": 0.0,
+   "clip_len": 14.0,
+   "start_note": "self-introduction: name, age, from East Frisia",
+   "voice": "m",
+   "flag": "de",
+   "speakers": "~200,000",
+   "photo_file": "Krummhörn, Greetsiel, Windmühlen -- 2025 -- 9837.jpg",
+   "photo_key": "u3_greetsiel",
+   "place": "Greetsiel, East Frisia, Germany",
+   "cards": [
+    "East Frisian Low Saxon is the 'Low German' of East Frisia, on Germany’s 'North Sea' coast.",
+    "It grew on top of an old 'Frisian' language, the family that is English’s closest relative on the continent.",
+    "He said: 'My name is Tido, I’m 20 years old and I come from East Frisia.' Numbers like 'twintig' (twenty) sound almost English."
+   ],
+   "wojak": "u3_tido",
+   "wojak_prompt": "a young white man about 20 years old, short dark brown hair, clean shaven, wearing a plain dark green sweater, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/East_Frisian_Low_Saxon",
+    "https://commons.wikimedia.org/wiki/File:Tido_speaking_East_Frisian_Low_Saxon.webm"
+   ],
+   "allow_en": true,
+   "allow_en_note": "Whisper small guesses 'en' with nonsense; medium model transcribes it as German (2026-12-10)"
+  },
+  {
+   "name": "Plautdietsch",
+   "aliases": [
+    "Mennonite Low German"
+   ],
+   "source": "Plautdietsch-dialect-546.ogg",
+   "src_key": "plaut",
+   "start": 37.5,
+   "clip_len": 15.0,
+   "start_note": "a Mennonite girl in Mexico: 'second, I have very cute animals' (Bella and Bambi)",
+   "voice": "f",
+   "flag": "mx",
+   "speakers": "~400,000",
+   "photo_file": "Casas en colonia menonita 01.jpg",
+   "photo_key": "u3_mennonite",
+   "place": "A Mennonite colony in Mexico",
+   "cards": [
+    "Plautdietsch is the Low German of the 'Mennonites': about '400,000' people speak it, mostly in the Americas.",
+    "It reached North America in '1873', and today it is heard from 'Kansas' and Manitoba to Mexico, Belize and Bolivia.",
+    "This girl lives in a Mennonite colony in Mexico. She said: 'Second, I have very cute animals.' Then she introduces her two pets, 'Bella' and 'Bambi'."
+   ],
+   "wojak": "u3_plaut_f",
+   "wojak_prompt": "a Mennonite girl about 15 years old, light skin, light brown hair tied back under a dark headscarf, wearing a simple floral dress, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Plautdietsch",
+    "https://commons.wikimedia.org/wiki/File:Plautdietsch-dialect-546.ogg"
+   ],
+   "allow_en": true,
+   "allow_en_note": "Whisper small guesses 'en' with nonsense; medium model transcribes it as German (2026-12-10)"
+  }
+ ],
+ "thumb": {
+  "name": "Yorkshire",
+  "flag": "gb-eng",
+  "hook": [
+   "This Is",
+   "English?!"
+  ],
+  "photo_file": "Blue skies over Arncliffe in the Yorkshire Dales - geograph.org.uk - 5381636.jpg",
+  "photo_key": "u3_yorkshire",
+  "credit_place": "Arncliffe, Yorkshire Dales",
+  "wojak_from": "u3_yorks"
+ },
+ "meta": {
+  "hook": "Part 3! How much can you understand? Listen first, then read the translation. Five real speakers: a Yorkshireman from Sheffield, a Singaporean telling a school story in Singlish, an Ebola survivor speaking Krio in Sierra Leone, a young man from East Frisia in Germany, and a Mennonite girl from Mexico speaking Plautdietsch.",
+  "question": "How much did you understand? Tell us your score out of 5 in the comments 👇",
+  "playlist_line": "Missed Parts 1 and 2? They have Tok Pisin, Gullah, Afrikaans, Nigerian Pidgin and more.",
+  "playlist": "Languages English Speakers Can Almost Understand",
+  "note": "Speaker numbers are estimates; sources vary.",
+  "hashtags": "#languages #english #linguistics",
+  "tags": [
+   "languages english speakers can understand",
+   "can you understand",
+   "Yorkshire dialect",
+   "Singlish",
+   "Krio",
+   "Sierra Leone",
+   "East Frisian",
+   "Low German",
+   "Plautdietsch",
+   "Mennonites",
+   "english creole",
+   "languages be like",
+   "linguistics",
+   "LingoDude"
+  ]
+ }
+}

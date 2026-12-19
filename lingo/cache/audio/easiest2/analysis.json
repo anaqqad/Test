@@ -1,0 +1,44 @@
+{
+ "Bavarian": {
+  "end": 21.68,
+  "f0": 216,
+  "frames": 1185,
+  "voice": "f"
+ },
+ "Swabian": {
+  "end": 21.52,
+  "f0": 190,
+  "frames": 1033,
+  "voice": "f"
+ },
+ "Silesian": {
+  "end": 21.9,
+  "f0": 148,
+  "frames": 1149,
+  "voice": "m"
+ },
+ "Abruzzese": {
+  "end": 21.62,
+  "f0": 132,
+  "frames": 1168,
+  "voice": "m"
+ },
+ "Bicolano": {
+  "end": 21.96,
+  "f0": 235,
+  "frames": 1250,
+  "voice": "f"
+ },
+ "Palembangnese": {
+  "end": 21.88,
+  "f0": 182,
+  "frames": 395,
+  "voice": "m"
+ },
+ "Haryanvi": {
+  "end": 21.92,
+  "f0": 271,
+  "frames": 1341,
+  "voice": "f"
+ }
+}

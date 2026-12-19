@@ -1,0 +1,512 @@
+{
+ "armenian": {
+  "start": 26,
+  "dur": 12,
+  "whisper": [
+   [
+    "hy",
+    37.7
+   ],
+   [
+    "ar",
+    27.8
+   ],
+   [
+    "ru",
+    3.4
+   ]
+  ],
+  "vox": [
+   [
+    "Tibetan",
+    27.7
+   ],
+   [
+    "Pushto",
+    27.0
+   ],
+   [
+    "Panjabi",
+    19.1
+   ]
+  ],
+  "mms": [
+   [
+    "zza",
+    22.3
+   ],
+   [
+    "hyw",
+    18.5
+   ],
+   [
+    "yid",
+    4.4
+   ]
+  ],
+  "mms_codes": [
+   "zza",
+   "hyw",
+   "yid"
+  ]
+ },
+ "assamese": {
+  "start": 24,
+  "dur": 12,
+  "whisper": [
+   [
+    "bn",
+    21.9
+   ],
+   [
+    "si",
+    21.1
+   ],
+   [
+    "en",
+    13.0
+   ]
+  ],
+  "vox": [
+   [
+    "Assamese",
+    99.6
+   ],
+   [
+    "Bengali",
+    0.4
+   ],
+   [
+    "Slovak",
+    0.0
+   ]
+  ],
+  "mms": [
+   [
+    "asm",
+    100.0
+   ],
+   [
+    "ben",
+    0.0
+   ],
+   [
+    "bam",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "asm",
+   "ben",
+   "bam"
+  ]
+ },
+ "chechen": {
+  "start": 8,
+  "dur": 12,
+  "whisper": [
+   [
+    "hy",
+    63.6
+   ],
+   [
+    "ka",
+    17.1
+   ],
+   [
+    "lv",
+    3.8
+   ]
+  ],
+  "vox": [
+   [
+    "Croatian",
+    29.5
+   ],
+   [
+    "Bosnian",
+    14.8
+   ],
+   [
+    "Hungarian",
+    11.8
+   ]
+  ],
+  "mms": [
+   [
+    "sqi",
+    27.1
+   ],
+   [
+    "bos",
+    6.2
+   ],
+   [
+    "yid",
+    4.4
+   ]
+  ],
+  "mms_codes": [
+   "sqi",
+   "bos",
+   "yid"
+  ]
+ },
+ "khmer": {
+  "start": 52,
+  "dur": 12,
+  "whisper": [
+   [
+    "km",
+    38.9
+   ],
+   [
+    "cy",
+    17.3
+   ],
+   [
+    "my",
+    8.8
+   ]
+  ],
+  "vox": [
+   [
+    "Vietnamese",
+    54.5
+   ],
+   [
+    "Central Khmer",
+    16.4
+   ],
+   [
+    "Welsh",
+    9.5
+   ]
+  ],
+  "mms": [
+   [
+    "cym",
+    42.7
+   ],
+   [
+    "glv",
+    11.5
+   ],
+   [
+    "mri",
+    9.2
+   ]
+  ],
+  "mms_codes": [
+   "cym",
+   "glv",
+   "mri"
+  ]
+ },
+ "kinyarwanda": {
+  "start": 8,
+  "dur": 12,
+  "whisper": [
+   [
+    "sw",
+    44.2
+   ],
+   [
+    "sn",
+    21.6
+   ],
+   [
+    "en",
+    21.5
+   ]
+  ],
+  "vox": [
+   [
+    "Swahili",
+    75.3
+   ],
+   [
+    "Haitian",
+    14.0
+   ],
+   [
+    "Slovak",
+    4.8
+   ]
+  ],
+  "mms": [
+   [
+    "kin",
+    99.5
+   ],
+   [
+    "run",
+    0.2
+   ],
+   [
+    "bod",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "kin",
+   "run",
+   "bod"
+  ]
+ },
+ "malayalam": {
+  "start": 8,
+  "dur": 12,
+  "whisper": [
+   [
+    "ml",
+    96.6
+   ],
+   [
+    "en",
+    1.2
+   ],
+   [
+    "ta",
+    0.3
+   ]
+  ],
+  "vox": [
+   [
+    "Malayalam",
+    100.0
+   ],
+   [
+    "Panjabi",
+    0.0
+   ],
+   [
+    "Tamil",
+    0.0
+   ]
+  ],
+  "mms": [
+   [
+    "mal",
+    99.9
+   ],
+   [
+    "tel",
+    0.0
+   ],
+   [
+    "tam",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "mal",
+   "tel",
+   "tam"
+  ]
+ },
+ "mongolian": {
+  "start": 16,
+  "dur": 12,
+  "whisper": [
+   [
+    "mn",
+    88.9
+   ],
+   [
+    "et",
+    2.6
+   ],
+   [
+    "ko",
+    2.3
+   ]
+  ],
+  "vox": [
+   [
+    "Mongolian",
+    100.0
+   ],
+   [
+    "Welsh",
+    0.0
+   ],
+   [
+    "Japanese",
+    0.0
+   ]
+  ],
+  "mms": [
+   [
+    "mon",
+    99.9
+   ],
+   [
+    "xal",
+    0.0
+   ],
+   [
+    "bxr",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "mon",
+   "xal",
+   "bxr"
+  ]
+ },
+ "sorani": {
+  "start": 12,
+  "dur": 12,
+  "whisper": [
+   [
+    "ar",
+    41.9
+   ],
+   [
+    "ps",
+    10.6
+   ],
+   [
+    "fa",
+    10.1
+   ]
+  ],
+  "vox": [
+   [
+    "Persian",
+    24.7
+   ],
+   [
+    "Arabic",
+    15.4
+   ],
+   [
+    "Turkish",
+    14.1
+   ]
+  ],
+  "mms": [
+   [
+    "ckb",
+    99.3
+   ],
+   [
+    "fas",
+    0.1
+   ],
+   [
+    "aii",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "ckb",
+   "fas",
+   "aii"
+  ]
+ },
+ "wolof": {
+  "start": 8,
+  "dur": 12,
+  "whisper": [
+   [
+    "en",
+    34.6
+   ],
+   [
+    "sw",
+    9.4
+   ],
+   [
+    "yo",
+    9.4
+   ]
+  ],
+  "vox": [
+   [
+    "Esperanto",
+    22.5
+   ],
+   [
+    "Hausa",
+    21.7
+   ],
+   [
+    "Haitian",
+    17.5
+   ]
+  ],
+  "mms": [
+   [
+    "wol",
+    59.4
+   ],
+   [
+    "som",
+    4.4
+   ],
+   [
+    "ara",
+    2.3
+   ]
+  ],
+  "mms_codes": [
+   "wol",
+   "som",
+   "ara"
+  ]
+ },
+ "nepali": {
+  "start": 8,
+  "dur": 12,
+  "whisper": [
+   [
+    "ne",
+    80.8
+   ],
+   [
+    "en",
+    7.8
+   ],
+   [
+    "hi",
+    2.2
+   ]
+  ],
+  "vox": [
+   [
+    "Nepali",
+    100.0
+   ],
+   [
+    "Welsh",
+    0.0
+   ],
+   [
+    "Korean",
+    0.0
+   ]
+  ],
+  "mms": [
+   [
+    "npi",
+    99.8
+   ],
+   [
+    "guj",
+    0.0
+   ],
+   [
+    "jav",
+    0.0
+   ]
+  ],
+  "mms_codes": [
+   "npi",
+   "guj",
+   "jav"
+  ]
+ }
+}

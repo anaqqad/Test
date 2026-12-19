@@ -1,0 +1,93 @@
+{
+ "Bavarian": {
+  "sig": "easiest2|Bavarian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Carolin speaking Bavarian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Carolin_speaking_Bavarian.webm"
+   }
+  ]
+ },
+ "Swabian": {
+  "sig": "easiest2|Swabian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Mária speaking Swabian and Hungarian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_M%C3%A1ria_speaking_Swabian_and_Hungarian.webm"
+   }
+  ]
+ },
+ "Silesian": {
+  "sig": "easiest2|Silesian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Piotr speaking Silesian and English.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Piotr_speaking_Silesian_and_English.webm"
+   }
+  ]
+ },
+ "Abruzzese": {
+  "sig": "easiest2|Abruzzese",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Stefano speaking Abruzzese.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Stefano_speaking_Abruzzese.webm"
+   }
+  ]
+ },
+ "Bicolano": {
+  "sig": "easiest2|Bicolano",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Adela speaking Bicolano.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Adela_speaking_Bicolano.webm"
+   }
+  ]
+ },
+ "Palembangnese": {
+  "sig": "easiest2|Palembangnese",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Ihsan and Septiadi speaking Palembangnese.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Ihsan_and_Septiadi_speaking_Palembangnese.webm"
+   }
+  ]
+ },
+ "Haryanvi": {
+  "sig": "easiest2|Haryanvi",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nitesh speaking Haryanvi.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nitesh_speaking_Haryanvi.webm"
+   }
+  ]
+ }
+}

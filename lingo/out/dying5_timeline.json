@@ -1,0 +1,42 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Tének",
+  "start": 3.2,
+  "dur": 25.42
+ },
+ {
+  "name": "Barwe",
+  "start": 28.62,
+  "dur": 24.82
+ },
+ {
+  "name": "Subiya",
+  "start": 53.44,
+  "dur": 25.72
+ },
+ {
+  "name": "Zom",
+  "start": 79.16,
+  "dur": 25.62
+ },
+ {
+  "name": "Twents",
+  "start": 104.78,
+  "dur": 25.64
+ },
+ {
+  "name": "Mwotlap",
+  "start": 130.42,
+  "dur": 25.34
+ },
+ {
+  "name": "outro",
+  "start": 155.76,
+  "dur": 4
+ }
+]

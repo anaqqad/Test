@@ -1,0 +1,50 @@
+{
+ "Tlingit": {
+  "end": 24.88,
+  "f0": 176,
+  "frames": 1173,
+  "voice": "m"
+ },
+ "Gwich’in": {
+  "end": 24.9,
+  "f0": 86,
+  "frames": 725,
+  "voice": "m"
+ },
+ "Afro-Seminole Creole": {
+  "end": 24.3,
+  "f0": 222,
+  "frames": 1606,
+  "voice": "f"
+ },
+ "Lacandon": {
+  "end": 24.82,
+  "f0": 213,
+  "frames": 1489,
+  "voice": "m"
+ },
+ "Chipileño": {
+  "end": 24.94,
+  "f0": 96,
+  "frames": 1165,
+  "voice": "m"
+ },
+ "Khoibu": {
+  "end": 24.94,
+  "f0": 203,
+  "frames": 1844,
+  "voice": "m"
+ },
+ "Syriac": {
+  "end": 24.84,
+  "f0": 143,
+  "frames": 1482,
+  "voice": "m"
+ },
+ "New England French": {
+  "end": 24.88,
+  "f0": 174,
+  "frames": 1423,
+  "voice": "m"
+ }
+}

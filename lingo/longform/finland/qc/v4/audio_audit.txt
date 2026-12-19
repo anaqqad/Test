@@ -1,0 +1,23 @@
+== loudness (EBU R128)
+[Parsed_ebur128_0 @ 0000018408630140] Summary:
+
+  Integrated loudness:
+    I:         -18.0 LUFS
+    Threshold: -28.7 LUFS
+
+  Loudness range:
+    LRA:         6.1 LU
+    Threshold: -38.8 LUFS
+    LRA low:   -22.9 LUFS
+    LRA high:  -16.7 LUFS
+
+  True peak:
+    Peak:       -4.5 dBFS
+[out#0/null @ 000001840862f5c0] video:7300KiB audio:110184KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=17630 fps=2366 q=-0.0 Lsize=N/A time=00:09:47.64 bitrate=N/A speed=78.9x elapsed=0:00:07.45    
+== silences >= 1.5 s below -45 dB
+[Parsed_silencedetect_0 @ 0000020d878e9280] silence_end: 194.864312 | silence_duration: 1.920104
+[Parsed_silencedetect_0 @ 0000020d878e9280] silence_end: 452.497479 | silence_duration: 2.737875
+[Parsed_silencedetect_0 @ 0000020d878e9280] silence_end: 524.285062 | silence_duration: 2.510042
+[Parsed_silencedetect_0 @ 0000020d878e9280] silence_end: 587.648 | silence_duration: 1.537562
+== black frames >= 0.4 s

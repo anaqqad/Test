@@ -1,0 +1,231 @@
+{
+  "key": "easiest1b",
+  "series": "easiest",
+  "title": "Easiest Languages be like…",
+  "part": "Part 1",
+  "accent": "#27ae60",
+  "counterLabel": "speakers",
+  "src_dir": "cache/easiest1b/src",
+  "photo_credits": "cache/easiest1b/photo_credits.json",
+  "file_stem": "easiest_languages_be_like_part1_v2",
+  "clip_len": 22.0,
+  "research": "Duet chat pack 2026-12-11 (session_01AqD7poGvgwuAuRQx28EPHZ); Guyanese Creole, Chipileño, Louisiana Creole dropped: already on the channel; Haalterts, Triestine, Aromanian added from the owner's Duet message 2026-12-11",
+  "items": [
+    {
+      "name": "Cumbrian",
+      "source": "WIKITONGUES- Simon speaking Cumbrian.webm",
+      "src_key": "cumbrian",
+      "start": 42.0,
+      "voice": "m",
+      "flag": "gb-eng",
+      "speakers": "no official count",
+      "photo_file": "Ullswater MMB 02.jpg",
+      "photo_key": "e1b_cumbria",
+      "place": "Ullswater, Lake District, England",
+      "cards": [
+        "Shepherds still count sheep 'yan, tyan, tethera'.",
+        "'Aa’s gān yam' means 'I’m going home'.",
+        "Its biggest influence came from 'Old Norse' settlers."
+      ],
+      "wojak": "e1b_cu",
+      "wojak_prompt": "a young white man about 20 years old, messy dark brown hair, wearing a blue and white checked shirt, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cumbrian_dialect"
+      ],
+      "clip_len": 22.0,
+      "start_note": "Simon reads his diary in Cumbrian: 'when we were bairns we used to gan at Ullswater'",
+      "allow_en": true,
+      "allow_en_note": "English dialect; this window is the diary read in broad Cumbrian (Whisper medium 42-64 s), the English intro is skipped"
+    },
+    {
+      "name": "Haalterts",
+      "aliases": [
+        "Oiltjers Dutch",
+        "Oiltjers"
+      ],
+      "source": "WIKITONGUES- Yorick speaking Oiltjers Dutch.webm",
+      "src_key": "haalterts",
+      "start": 6.5,
+      "clip_len": 21.8,
+      "voice": "m",
+      "flag": "be",
+      "speakers": "one village",
+      "photo_file": "Haaltert - Denderhoutem - Dries 52 - Hoeve (2021-06-10 16-50-31).jpg",
+      "photo_key": "e1b_haaltert",
+      "place": "Denderhoutem, Haaltert, Belgium",
+      "cards": [
+        "It is a kind of 'Brabantian' Dutch, spoken in the Belgian village of Haaltert.",
+        "'Pertang' means 'nevertheless'.",
+        "A vet is a 'pèjeremiejester'."
+      ],
+      "wojak": "e1b_ha",
+      "wojak_prompt": "a young white man about 25 years old, very short buzzed light brown hair, wearing a plain dark grey hoodie, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "Duet research pack 2026-12-11, Commons file subtitles"
+      ],
+      "start_note": "'Goedendag, ik noem me Yorick' and Haaltert, near Ninove (Whisper medium)"
+    },
+    {
+      "name": "Chiac",
+      "source": "WIKITONGUES- Jacques and Yvette speaking Chiac.webm",
+      "src_key": "chiac",
+      "start": 8.0,
+      "voice": "m",
+      "flag": "ca",
+      "speakers": "no official count",
+      "photo_file": "Shediac, New Brunswick downtown.jpg",
+      "photo_key": "e1b_shediac",
+      "place": "Shediac, New Brunswick, Canada",
+      "cards": [
+        "It mixes 'French' and 'English', even inside one sentence.",
+        "Its name likely comes from the town of 'Shediac'.",
+        "It even has its own cartoon superhero: 'Acadieman'."
+      ],
+      "wojak": "e1b_ch",
+      "wojak_prompt": "an older white man about 70 years old, bald, rectangular glasses, wearing a dark green collared shirt, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://thecanadianencyclopedia.ca/en/article/chiac"
+      ],
+      "clip_len": 22.0,
+      "start_note": "Jacques: arrived at school 'dans le grade 10, sophomore', couldn't speak English"
+    },
+    {
+      "name": "Triestine",
+      "source": "WIKITONGUES- Arlon speaking Triestine.webm",
+      "src_key": "triestine",
+      "start": 0.0,
+      "clip_len": 22.0,
+      "voice": "m",
+      "flag": "it",
+      "speakers": "no official count",
+      "photo_file": "Ayuntamiento, Trieste, Italia, 2017-04-15, DD 10.jpg",
+      "photo_key": "e1b_trieste",
+      "place": "Piazza Unità d’Italia, Trieste, Italy",
+      "cards": [
+        "It replaced the old 'Tergestine' language of Trieste by the 1800s.",
+        "'Piròn', the word for fork, comes from 'Greek'.",
+        "Trieste flew 'six different flags' in the 20th century."
+      ],
+      "wojak": "e1b_tr",
+      "wojak_prompt": "a white man about 35 years old, swept-back blond hair, thin round glasses, short stubble beard, wearing a navy blue sweater, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Triestine_dialect"
+      ],
+      "start_note": "'Buongiorno!' then where they are in Trieste, the cold wind (Whisper medium)"
+    },
+    {
+      "name": "Aromanian",
+      "aliases": [
+        "Vlach"
+      ],
+      "source": "WIKITONGUES - Florentina speaking Aromanian.webm",
+      "src_key": "aromanian",
+      "start": 0.0,
+      "clip_len": 22.0,
+      "voice": "f",
+      "flag": "mk",
+      "speakers": "~250,000",
+      "photo_file": "Krusevo panorama.jpg",
+      "photo_key": "e1b_krusevo",
+      "place": "Kruševo, North Macedonia",
+      "cards": [
+        "It is a cousin of Romanian spoken across the Balkans, also called 'Vlach'.",
+        "Like Greek and Albanian, it has 'no infinitive' verb form.",
+        "It has been an official language in 'Kruševo' since 2006."
+      ],
+      "wojak": "e1b_ar",
+      "wojak_prompt": "a white woman about 45 years old, dark brown hair tied back, wearing a black and white checked blouse with a navy bow at the neck, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aromanian_language"
+      ],
+      "start_note": "young Aromanians' council, Balkan Aromanian event (whole file)"
+    },
+    {
+      "name": "Chavacano",
+      "aliases": [
+        "Chabacano"
+      ],
+      "source": "Angelique Chavacano 27122021 14825552.webm",
+      "src_key": "chavacano",
+      "start": 0.0,
+      "voice": "f",
+      "flag": "ph",
+      "speakers": "~600,000",
+      "photo_file": "Paseo del Mar, Zamboanga City, Mar 2026 (1).jpg",
+      "photo_key": "e1b_zamboanga",
+      "place": "Paseo del Mar, Zamboanga City, Philippines",
+      "cards": [
+        "It is the only 'Spanish-based creole' in Asia.",
+        "Its words come mostly from 'Spanish', its grammar from Philippine languages.",
+        "Its name comes from a Spanish word for 'poor taste'."
+      ],
+      "wojak": "e1b_cv",
+      "wojak_prompt": "a young Filipino woman about 25 years old, long straight black hair, red lipstick, wearing a black jacket over a pink top, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chavacano"
+      ],
+      "clip_len": 20.0,
+      "start_note": "'Buenas, mi nombre es Angelique' from Zamboanga City, then the Fiesta del Pilar"
+    },
+    {
+      "name": "Banjar",
+      "aliases": [
+        "Banjarese"
+      ],
+      "source": "WIKITONGUES- Nurkhalis speaking Banjar.webm",
+      "src_key": "banjar",
+      "start": 18.0,
+      "voice": "m",
+      "flag": "id",
+      "speakers": "~4 million",
+      "photo_file": "Lok Baintan Floating Market, Martapura, South Kalimantan, 2018-07-28 01.jpg",
+      "photo_key": "e1b_banjarmasin",
+      "place": "Lok Baintan floating market, South Kalimantan, Indonesia",
+      "cards": [
+        "It is the everyday 'common language' of South Kalimantan, on Borneo.",
+        "Like Malay, it has 'no verb tenses' to learn.",
+        "It has no 'e' or 'o' sounds: kréték becomes 'karitik'."
+      ],
+      "wojak": "e1b_bj",
+      "wojak_prompt": "a young Indonesian man about 28 years old, short black hair, big friendly smile, wearing a white hoodie, calm, friendly, gentle smile, nothing in the hands",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Banjarese_language"
+      ],
+      "clip_len": 22.0,
+      "start_note": "Nurkhalis explains Orang Banjar culture"
+    }
+  ],
+  "thumb": {
+    "name": "Chavacano",
+    "flag": "ph",
+    "hook": [
+      "Spanish In",
+      "Asia?!"
+    ],
+    "photo_file": "Paseo del Mar, Zamboanga City, Mar 2026 (1).jpg",
+    "photo_key": "e1b_zamboanga",
+    "credit_place": "Paseo del Mar, Zamboanga City",
+    "wojak_from": "e1b_cv"
+  },
+  "meta": {
+    "hook": "Seven languages you have probably never heard of, and you may understand more than you think: Cumbrian from England's Lake District, Haalterts from one Belgian village, Chiac from New Brunswick, Triestine from Trieste, Aromanian from the Balkans, Chavacano, a Spanish creole in the Philippines, and Banjar from Borneo.",
+    "question": "Which easy language should be in Part 2? Tell us in the comments 👇",
+    "playlist": "Easiest Languages be like",
+    "hashtags": "#languages #languagelearning #linguistics",
+    "tags": [
+      "easiest languages",
+      "easiest languages to learn",
+      "Cumbrian",
+      "Haalterts",
+      "Chiac",
+      "Triestine",
+      "Aromanian",
+      "Chavacano",
+      "Banjar",
+      "languages be like",
+      "language learning",
+      "linguistics",
+      "LingoDude"
+    ]
+  }
+}

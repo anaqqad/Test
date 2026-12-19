@@ -1,0 +1,93 @@
+{
+ "Spanish": {
+  "sig": "easiest1|Spanish",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Andrea speaking Spanish.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Andrea_speaking_Spanish.webm"
+   }
+  ]
+ },
+ "Norwegian": {
+  "sig": "easiest1|Norwegian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Emily speaking Norwegian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Emily_speaking_Norwegian.webm"
+   }
+  ]
+ },
+ "Swahili": {
+  "sig": "easiest1|Swahili",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Iddy speaking Swahili.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Iddy_speaking_Swahili.webm"
+   }
+  ]
+ },
+ "Indonesian": {
+  "sig": "easiest1|Indonesian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nila speaking Indonesian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nila_speaking_Indonesian.webm"
+   }
+  ]
+ },
+ "Afrikaans": {
+  "sig": "easiest1|Afrikaans",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Alaric speaking Afrikaans.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Alaric_speaking_Afrikaans.webm"
+   }
+  ]
+ },
+ "Esperanto": {
+  "sig": "easiest1|Esperanto",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Joshi speaking Esperanto.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Joshi_speaking_Esperanto.webm"
+   }
+  ]
+ },
+ "Toki Pona": {
+  "sig": "easiest1|Toki Pona",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- jan Tepo and jan Lakuse speaking Toki Pona.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_jan_Tepo_and_jan_Lakuse_speaking_Toki_Pona.webm"
+   }
+  ]
+ }
+}

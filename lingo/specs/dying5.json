@@ -1,0 +1,198 @@
+{
+ "key": "dying5",
+ "series": "extinct",
+ "title": "Dying Languages be like…",
+ "part": "Part 5",
+ "accent": "#7a1f2b",
+ "counterLabel": "speakers",
+ "src_dir": "cache/dying5/src",
+ "photo_credits": "cache/dying5/photo_credits.json",
+ "file_stem": "dying_languages_be_like_part5",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Tének",
+   "source": "WIKITONGUES- Luis speaking Tenek.webm",
+   "src_key": "tenek",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "mx",
+   "speakers": "~200,000",
+   "photo_file": "Cascada de Tamul.jpg",
+   "photo_key": "d5_tamul",
+   "place": "Cascada de Tamul, Huasteca, Mexico",
+   "cards": [
+    "Tének is cut off from every other 'Mayan' language, far to the south.",
+    "Its only close relative, 'Chicomuceltec', died out by the 1980s.",
+    "It is spoken in the 'Huasteca', across San Luis Potosí and Veracruz."
+   ],
+   "wojak": "d5_tenek",
+   "wojak_prompt": "a middle-aged Tének (Huastec) man from San Luis Potosí, Mexico, in his 40s, brown skin, short black hair, wearing a white embroidered cotton shirt and a woven palm-straw hat; calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Huastec_language",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Luis_speaking_Tenek.webm"
+   ]
+  },
+  {
+   "name": "Barwe",
+   "source": "WIKITONGUES- Cristiano speaking Barwe and Portuguese.webm",
+   "src_key": "barwe",
+   "start": 48.0,
+   "voice": "m",
+   "flag": "mz",
+   "speakers": "~17,000",
+   "photo_file": "Zambezi river overlooking Mozambique from Zambia luangwa 01.jpg",
+   "photo_key": "d5_zambezi",
+   "place": "Zambezi Valley, Mozambique",
+   "cards": [
+    "Barwe is spoken in central Mozambique, near the 'Zimbabwe' border.",
+    "Zimbabwe’s 2013 constitution lists it among '16' official languages.",
+    "It belongs to the 'Sena' group of languages along the Zambezi valley."
+   ],
+   "wojak": "d5_barwe",
+   "wojak_prompt": "a Mozambican man from the Zambezi valley in his 30s, dark brown skin, short black hair, wearing a simple short-sleeved button shirt; calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sena_language",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Cristiano_speaking_Barwe_and_Portuguese.webm",
+    "https://glottolog.org/resource/languoid/iso/bwg"
+   ]
+  },
+  {
+   "name": "Subiya",
+   "source": "WIKITONGUES- Musuweu speaking English and Subiya.webm",
+   "src_key": "subiya",
+   "start": 256.0,
+   "voice": "m",
+   "flag": "na",
+   "speakers": "~31,000",
+   "photo_file": "Katima Mulilo Bridge.jpg",
+   "photo_key": "d5_katima",
+   "place": "Zambezi River, Katima Mulilo, Namibia",
+   "cards": [
+    "Subiya is spoken where 'Namibia', Botswana and Zambia meet.",
+    "It is a Bantu language closely related to 'Tonga' of Zambia.",
+    "Many young speakers switch to 'Lozi', the language taught in schools."
+   ],
+   "wojak": "d5_subiya",
+   "wojak_prompt": "a Namibian man in his 40s from the Zambezi region, dark brown skin, short black hair, wearing a neat button-up shirt and a light jacket; calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kuhane_language",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Musuweu_speaking_English_and_Subiya.webm"
+   ]
+  },
+  {
+   "name": "Zom",
+   "source": "WIKITONGUES- Khup speaking Zom.webm",
+   "src_key": "zom",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "mm",
+   "speakers": "~82,000",
+   "photo_file": "Tedim.jpg",
+   "photo_key": "d5_tedim",
+   "place": "Tedim, Chin State, Myanmar",
+   "cards": [
+    "'Zomi' means 'Zo people': in Zom, 'mi' is the word for people.",
+    "Myanmar officially counts it as just one dialect of 'Chin'.",
+    "It is also spoken across the border in India’s 'Manipur' state."
+   ],
+   "wojak": "d5_zom",
+   "wojak_prompt": "a Zomi man from Chin State, Myanmar, in his 30s, light brown skin, short black hair, wearing a traditional striped woven Chin shawl over a plain shirt; calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Khup_speaking_Zom.webm",
+    "https://en.wikipedia.org/wiki/Zomi_people",
+    "https://en.wikipedia.org/wiki/Zou_language"
+   ]
+  },
+  {
+   "name": "Twents",
+   "source": "WIKITONGUES- Martin speaking Twents.webm",
+   "src_key": "twents",
+   "start": 30.0,
+   "voice": "m",
+   "flag": "nl",
+   "speakers": "~62,000",
+   "photo_file": "Twente, Landscape - panoramio.jpg",
+   "photo_key": "d5_twente",
+   "place": "Twente, Netherlands",
+   "cards": [
+    "Twents is spoken in 'Twente', in the far east of the Netherlands.",
+    "It is a 'Low Saxon' language, closer to northern German than to Dutch.",
+    "The Netherlands recognised Low Saxon under a European 'charter' in 1996."
+   ],
+   "wojak": "d5_twents",
+   "wojak_prompt": "a white Dutch man in his thirties, short light brown hair, clean shaven, wearing a dark green sweater over a collared shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Martin_speaking_Twents.webm",
+    "https://en.wikipedia.org/wiki/Twents",
+    "https://en.wikipedia.org/wiki/Dutch_Low_Saxon"
+   ]
+  },
+  {
+   "name": "Mwotlap",
+   "source": "WIKITONGUES- Serah speaking Mwotlap.webm",
+   "src_key": "mwotlap",
+   "start": 30.0,
+   "voice": "f",
+   "flag": "vu",
+   "speakers": "~2,100",
+   "photo_file": "Siri Falls Gaua Vanuatu.jpg",
+   "photo_key": "d5_gaua",
+   "place": "Banks Islands, Vanuatu",
+   "cards": [
+    "Mwotlap is spoken on 'Motalava' and nearby isles of the Banks Islands.",
+    "Vanuatu has over '100' languages, the most per person on Earth.",
+    "Its sister language 'Volow' has almost no speakers left."
+   ],
+   "wojak": "d5_mwotlap",
+   "wojak_prompt": "a Ni-Vanuatu woman from the Banks Islands in her 30s, dark brown skin, black curly hair, wearing a bright floral island dress; calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mwotlap_language",
+    "https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Serah_speaking_Mwotlap.webm",
+    "https://glottolog.org/resource/languoid/iso/mlv"
+   ]
+  }
+ ],
+ "thumb": {
+  "name": "Mwotlap",
+  "flag": "vu",
+  "hook": [
+   "Only 2,100",
+   "Speakers Left"
+  ],
+  "photo_file": "Siri Falls Gaua Vanuatu.jpg",
+  "photo_key": "d5_gaua",
+  "credit_place": "Banks Islands, Vanuatu",
+  "wojak_from": "d5_mwotlap"
+ },
+ "meta": {
+  "hook": "Six more languages on the edge: Tének from Mexico's Huasteca, Barwe from Mozambique, Subiya from Namibia's Zambezi region, Zom from Myanmar's Chin hills, Twents from the eastern Netherlands and Mwotlap from Vanuatu, with about 2,100 speakers. Every voice is a real recording shared by Wikitongues on Wikimedia Commons.",
+  "question": "Which dying language should we hear next? Tell us in the comments 👇",
+  "playlist_line": "",
+  "playlist": "Dying Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary (Barwe: 2006; Twents: Ethnologue). Recordings: Wikitongues, on Wikimedia Commons.",
+  "hashtags": "#languages #linguistics #endangeredlanguages",
+  "tags": [
+   "dying languages",
+   "dying languages be like",
+   "endangered languages",
+   "last speakers",
+   "Huastec",
+   "Tének",
+   "Mayan languages",
+   "Barwe",
+   "Mozambique",
+   "Subiya",
+   "Namibia",
+   "Zomi",
+   "Myanmar",
+   "Mwotlap",
+   "Vanuatu",
+   "languages be like",
+   "linguistics",
+   "LingoDude",
+   "Twents",
+   "Low Saxon"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "Tének": {
+  "end": 24.62,
+  "f0": 160,
+  "frames": 1482,
+  "voice": "m"
+ },
+ "Barwe": {
+  "end": 24.02,
+  "f0": 150,
+  "frames": 1254,
+  "voice": "m"
+ },
+ "Subiya": {
+  "end": 24.92,
+  "f0": 112,
+  "frames": 1341,
+  "voice": "m"
+ },
+ "Zom": {
+  "end": 24.82,
+  "f0": 134,
+  "frames": 1564,
+  "voice": "m"
+ },
+ "Twents": {
+  "end": 24.84,
+  "f0": 118,
+  "frames": 1411,
+  "voice": "m"
+ },
+ "Mwotlap": {
+  "end": 24.54,
+  "f0": 235,
+  "frames": 1607,
+  "voice": "f"
+ }
+}

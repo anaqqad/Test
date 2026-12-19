@@ -1,0 +1,4 @@
+isl_ilocano|a Filipino man in his sixties, brown skin, thin moustache, wearing a black brimmed hat, a red shirt under a dark patterned knitted cardigan, calm, friendly, gentle smile
+isl_balinese|a young Balinese woman in her twenties, warm brown skin, long straight black hair with a white frangipani flower behind her ear, wearing a red and black patterned traditional top, calm, friendly, gentle smile
+isl_minang|a Minangkabau man in his thirties from Sumatra, Indonesia, light brown skin, shoulder-length wavy black hair, slight stubble, wearing a plain black shirt, calm, friendly, gentle smile
+isl_iban|an Iban woman in her sixties from Sarawak, Borneo, brown skin, grey hair pulled back, wearing a purple blouse with a white floral pattern, calm, friendly, gentle smile

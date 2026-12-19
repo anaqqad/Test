@@ -1,0 +1,106 @@
+{
+ "Tlingit": {
+  "sig": "dying2|Tlingit",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Lgeik'i and Naakil.aan speaking Lingít.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Lgeik%27i_and_Naakil.aan_speaking_Ling%C3%ADt.webm"
+   }
+  ]
+ },
+ "Gwich’in": {
+  "sig": "dying2|Gwich’in",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Allan speaking Gwich'in.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Allan_speaking_Gwich%27in.webm"
+   }
+  ]
+ },
+ "Afro-Seminole Creole": {
+  "sig": "dying2|Afro-Seminole Creole",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Bertha speaking Seminole Creole.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Bertha_speaking_Seminole_Creole.webm"
+   }
+  ]
+ },
+ "Lacandon": {
+  "sig": "dying2|Lacandon",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Ross speaking Lacandon.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Ross_speaking_Lacandon.webm"
+   }
+  ]
+ },
+ "Chipileño": {
+  "sig": "dying2|Chipileño",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nicholas speaking Chipileño.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nicholas_speaking_Chipile%C3%B1o.webm"
+   }
+  ]
+ },
+ "Khoibu": {
+  "sig": "dying2|Khoibu",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Donyashel speaking Khoibu.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Donyashel_speaking_Khoibu.webm"
+   }
+  ]
+ },
+ "Syriac": {
+  "sig": "dying2|Syriac",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Jeries speaking Syriac.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Jeries_speaking_Syriac.webm"
+   }
+  ]
+ },
+ "New England French": {
+  "sig": "dying2|New England French",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Christian speaking New England French.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Christian_speaking_New_England_French.webm"
+   }
+  ]
+ }
+}

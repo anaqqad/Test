@@ -1,0 +1,93 @@
+{
+ "Cumbrian": {
+  "sig": "easiest1b|Cumbrian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Simon speaking Cumbrian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Simon_speaking_Cumbrian.webm"
+   }
+  ]
+ },
+ "Haalterts": {
+  "sig": "easiest1b|Haalterts",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Yorick speaking Oiltjers Dutch.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Yorick_speaking_Oiltjers_Dutch.webm"
+   }
+  ]
+ },
+ "Chiac": {
+  "sig": "easiest1b|Chiac",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Jacques and Yvette speaking Chiac.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Jacques_and_Yvette_speaking_Chiac.webm"
+   }
+  ]
+ },
+ "Triestine": {
+  "sig": "easiest1b|Triestine",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Arlon speaking Triestine.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Arlon_speaking_Triestine.webm"
+   }
+  ]
+ },
+ "Aromanian": {
+  "sig": "easiest1b|Aromanian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES - Florentina speaking Aromanian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES_-_Florentina_speaking_Aromanian.webm"
+   }
+  ]
+ },
+ "Chavacano": {
+  "sig": "easiest1b|Chavacano",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:Angelique Chavacano 27122021 14825552.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AAngelique_Chavacano_27122021_14825552.webm"
+   }
+  ]
+ },
+ "Banjar": {
+  "sig": "easiest1b|Banjar",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nurkhalis speaking Banjar.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nurkhalis_speaking_Banjar.webm"
+   }
+  ]
+ }
+}

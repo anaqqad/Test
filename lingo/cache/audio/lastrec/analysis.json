@@ -1,0 +1,32 @@
+{
+ "Yahi": {
+  "end": 24.98,
+  "f0": 198,
+  "frames": 705,
+  "voice": "m"
+ },
+ "Tasmanian": {
+  "end": 24.9,
+  "f0": 258,
+  "frames": 948,
+  "voice": "f"
+ },
+ "Rumsen": {
+  "end": 24.82,
+  "f0": 291,
+  "frames": 346,
+  "voice": "f"
+ },
+ "Salinan": {
+  "end": 24.94,
+  "f0": 195,
+  "frames": 466,
+  "voice": "m"
+ },
+ "Nicoleño": {
+  "end": 16.4,
+  "f0": 198,
+  "frames": 1288,
+  "voice": "m"
+ }
+}

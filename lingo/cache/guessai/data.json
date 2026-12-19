@@ -1,0 +1,630 @@
+{
+ "teaser": "chechen",
+ "items": [
+  {
+   "key": "mongolian",
+   "name": "Mongolian",
+   "flag": "mn",
+   "place": "Mongolia",
+   "fact": "Traditional Mongolian script is written top to bottom, in columns running left to <b>right</b>.",
+   "wojak": "ga_mongolian",
+   "photo": "cache/photos/ga_mongolian.jpg",
+   "wav": "cache/guessai/audio/mongolian.wav",
+   "start": 16,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "Mongolian",
+      88.9
+     ],
+     [
+      "Estonian",
+      2.6
+     ],
+     [
+      "Korean",
+      2.3
+     ]
+    ],
+    "vox": [
+     [
+      "Mongolian",
+      100.0
+     ],
+     [
+      "Welsh",
+      0.0
+     ],
+     [
+      "Japanese",
+      0.0
+     ]
+    ],
+    "mms": [
+     [
+      "Mongolian",
+      99.9
+     ],
+     [
+      "Kalmyk",
+      0.0
+     ],
+     [
+      "Buryat",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": true,
+    "vox": true,
+    "mms": true
+   }
+  },
+  {
+   "key": "assamese",
+   "name": "Assamese",
+   "flag": "in",
+   "place": "Assam, India",
+   "fact": "Unusual among its close relatives, Assamese has a throaty <b>x</b> sound, like Scottish <b>loch</b>.",
+   "wojak": "ga_assamese",
+   "photo": "cache/photos/ga_assamese.jpg",
+   "wav": "cache/guessai/audio/assamese.wav",
+   "start": 24,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "Bengali",
+      21.9
+     ],
+     [
+      "Sinhala",
+      21.1
+     ],
+     [
+      "English",
+      13.0
+     ]
+    ],
+    "vox": [
+     [
+      "Assamese",
+      99.6
+     ],
+     [
+      "Bengali",
+      0.4
+     ],
+     [
+      "Slovak",
+      0.0
+     ]
+    ],
+    "mms": [
+     [
+      "Assamese",
+      100.0
+     ],
+     [
+      "Bengali",
+      0.0
+     ],
+     [
+      "Bambara",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": false,
+    "vox": true,
+    "mms": true
+   }
+  },
+  {
+   "key": "armenian",
+   "name": "Armenian",
+   "flag": "am",
+   "place": "Yerevan, Armenia",
+   "fact": "Its alphabet was invented in <b>405</b> AD by one man, the monk Mesrop Mashtots.",
+   "wojak": "ga_armenian",
+   "photo": "cache/photos/ga_armenian.jpg",
+   "wav": "cache/guessai/audio/armenian.wav",
+   "start": 26,
+   "dur": 12,
+   "voice": "m",
+   "ai": {
+    "whisper": [
+     [
+      "Armenian",
+      37.7
+     ],
+     [
+      "Arabic",
+      27.8
+     ],
+     [
+      "Russian",
+      3.4
+     ]
+    ],
+    "vox": [
+     [
+      "Tibetan",
+      27.7
+     ],
+     [
+      "Pashto",
+      27.0
+     ],
+     [
+      "Punjabi",
+      19.1
+     ]
+    ],
+    "mms": [
+     [
+      "Zazaki",
+      22.3
+     ],
+     [
+      "Western Armenian",
+      18.5
+     ],
+     [
+      "Yiddish",
+      4.4
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": true,
+    "vox": false,
+    "mms": false
+   }
+  },
+  {
+   "key": "malayalam",
+   "name": "Malayalam",
+   "flag": "in",
+   "place": "Kerala, India",
+   "fact": "A script reform cut Malayalam typesetting from about <b>900</b> letter shapes to under 90.",
+   "wojak": "ga_malayalam",
+   "photo": "cache/photos/ga_malayalam.jpg",
+   "wav": "cache/guessai/audio/malayalam.wav",
+   "start": 8,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "Malayalam",
+      96.6
+     ],
+     [
+      "English",
+      1.2
+     ],
+     [
+      "Tamil",
+      0.3
+     ]
+    ],
+    "vox": [
+     [
+      "Malayalam",
+      100.0
+     ],
+     [
+      "Punjabi",
+      0.0
+     ],
+     [
+      "Tamil",
+      0.0
+     ]
+    ],
+    "mms": [
+     [
+      "Malayalam",
+      99.9
+     ],
+     [
+      "Telugu",
+      0.0
+     ],
+     [
+      "Tamil",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": true,
+    "vox": true,
+    "mms": true
+   }
+  },
+  {
+   "key": "wolof",
+   "name": "Wolof",
+   "flag": "sn",
+   "place": "Dakar, Senegal",
+   "fact": "The English word <b>banana</b> may come from Wolof, via Portuguese or Spanish.",
+   "wojak": "ga_wolof",
+   "photo": "cache/photos/ga_wolof.jpg",
+   "wav": "cache/guessai/audio/wolof.wav",
+   "start": 8,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "English",
+      34.6
+     ],
+     [
+      "Swahili",
+      9.4
+     ],
+     [
+      "Yoruba",
+      9.4
+     ]
+    ],
+    "vox": [
+     [
+      "Esperanto",
+      22.5
+     ],
+     [
+      "Hausa",
+      21.7
+     ],
+     [
+      "Haitian Creole",
+      17.5
+     ]
+    ],
+    "mms": [
+     [
+      "Wolof",
+      59.4
+     ],
+     [
+      "Somali",
+      4.4
+     ],
+     [
+      "Arabic",
+      2.3
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": false,
+    "vox": false,
+    "mms": true
+   }
+  },
+  {
+   "key": "khmer",
+   "name": "Khmer",
+   "flag": "kh",
+   "place": "Cambodia",
+   "fact": "Unlike Thai, Lao and Vietnamese, Khmer has <b>no</b> tones at all.",
+   "wojak": "ga_khmer",
+   "photo": "cache/photos/ga_khmer.jpg",
+   "wav": "cache/guessai/audio/khmer.wav",
+   "start": 52,
+   "dur": 12,
+   "voice": "m",
+   "ai": {
+    "whisper": [
+     [
+      "Khmer",
+      38.9
+     ],
+     [
+      "Welsh",
+      17.3
+     ],
+     [
+      "Burmese",
+      8.8
+     ]
+    ],
+    "vox": [
+     [
+      "Vietnamese",
+      54.5
+     ],
+     [
+      "Khmer",
+      16.4
+     ],
+     [
+      "Welsh",
+      9.5
+     ]
+    ],
+    "mms": [
+     [
+      "Welsh",
+      42.7
+     ],
+     [
+      "Manx",
+      11.5
+     ],
+     [
+      "Māori",
+      9.2
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": true,
+    "vox": false,
+    "mms": false
+   }
+  },
+  {
+   "key": "nepali",
+   "name": "Nepali",
+   "flag": "np",
+   "place": "Kathmandu Valley, Nepal",
+   "fact": "Nepal’s 2021 census counted <b>124</b> languages; Nepali is the one they share.",
+   "wojak": "ga_nepali",
+   "photo": "cache/photos/ga_nepali.jpg",
+   "wav": "cache/guessai/audio/nepali.wav",
+   "start": 8,
+   "dur": 12,
+   "voice": "m",
+   "ai": {
+    "whisper": [
+     [
+      "Nepali",
+      80.8
+     ],
+     [
+      "English",
+      7.8
+     ],
+     [
+      "Hindi",
+      2.2
+     ]
+    ],
+    "vox": [
+     [
+      "Nepali",
+      100.0
+     ],
+     [
+      "Welsh",
+      0.0
+     ],
+     [
+      "Korean",
+      0.0
+     ]
+    ],
+    "mms": [
+     [
+      "Nepali",
+      99.8
+     ],
+     [
+      "Gujarati",
+      0.0
+     ],
+     [
+      "Javanese",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": true,
+    "vox": true,
+    "mms": true
+   }
+  },
+  {
+   "key": "kinyarwanda",
+   "name": "Kinyarwanda",
+   "flag": "rw",
+   "place": "Kigali, Rwanda",
+   "fact": "Kinyarwanda is so close to Burundi’s <b>Kirundi</b> that speakers understand each other.",
+   "wojak": "ga_kinyarwanda",
+   "photo": "cache/photos/ga_kinyarwanda.jpg",
+   "wav": "cache/guessai/audio/kinyarwanda.wav",
+   "start": 8,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "Swahili",
+      44.2
+     ],
+     [
+      "Shona",
+      21.6
+     ],
+     [
+      "English",
+      21.5
+     ]
+    ],
+    "vox": [
+     [
+      "Swahili",
+      75.3
+     ],
+     [
+      "Haitian Creole",
+      14.0
+     ],
+     [
+      "Slovak",
+      4.8
+     ]
+    ],
+    "mms": [
+     [
+      "Kinyarwanda",
+      99.5
+     ],
+     [
+      "Kirundi",
+      0.2
+     ],
+     [
+      "Tibetan",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": false,
+    "vox": false,
+    "mms": true
+   }
+  },
+  {
+   "key": "sorani",
+   "name": "Sorani Kurdish",
+   "flag": "iq",
+   "place": "Erbil, Kurdistan Region of Iraq",
+   "fact": "Sorani uses Arabic letters but writes almost every <b>vowel</b>, which Arabic usually skips.",
+   "wojak": "ga_sorani",
+   "photo": "cache/photos/ga_sorani.jpg",
+   "wav": "cache/guessai/audio/sorani.wav",
+   "start": 12,
+   "dur": 12,
+   "voice": "f",
+   "ai": {
+    "whisper": [
+     [
+      "Arabic",
+      41.9
+     ],
+     [
+      "Pashto",
+      10.6
+     ],
+     [
+      "Persian",
+      10.1
+     ]
+    ],
+    "vox": [
+     [
+      "Persian",
+      24.7
+     ],
+     [
+      "Arabic",
+      15.4
+     ],
+     [
+      "Turkish",
+      14.1
+     ]
+    ],
+    "mms": [
+     [
+      "Sorani Kurdish",
+      99.3
+     ],
+     [
+      "Persian",
+      0.1
+     ],
+     [
+      "Assyrian",
+      0.0
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": false,
+    "vox": false,
+    "mms": true
+   }
+  },
+  {
+   "key": "chechen",
+   "name": "Chechen",
+   "flag": "ru",
+   "place": "Grozny, Chechnya, Russia",
+   "fact": "Chechen sorts every noun into one of <b>six</b> classes, a bit like genders.",
+   "wojak": "ga_chechen",
+   "photo": "cache/photos/ga_chechen.jpg",
+   "wav": "cache/guessai/audio/chechen.wav",
+   "start": 8,
+   "dur": 12,
+   "voice": "m",
+   "ai": {
+    "whisper": [
+     [
+      "Armenian",
+      63.6
+     ],
+     [
+      "Georgian",
+      17.1
+     ],
+     [
+      "Latvian",
+      3.8
+     ]
+    ],
+    "vox": [
+     [
+      "Croatian",
+      29.5
+     ],
+     [
+      "Bosnian",
+      14.8
+     ],
+     [
+      "Hungarian",
+      11.8
+     ]
+    ],
+    "mms": [
+     [
+      "Albanian",
+      27.1
+     ],
+     [
+      "Bosnian",
+      6.2
+     ],
+     [
+      "Yiddish",
+      4.4
+     ]
+    ]
+   },
+   "ok": {
+    "whisper": false,
+    "vox": false,
+    "mms": false
+   }
+  }
+ ],
+ "score": {
+  "whisper": 5,
+  "vox": 4,
+  "mms": 7
+ }
+}

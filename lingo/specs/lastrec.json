@@ -1,0 +1,172 @@
+{
+ "key": "lastrec",
+ "series": "lastrec",
+ "title": "The Last Recordings of Dying Languages",
+ "part": "",
+ "accent": "#7a1f2b",
+ "counterLabel": "last speaker died",
+ "src_dir": "cache/lastrec/src",
+ "photo_credits": "cache/lastrec/photo_credits.json",
+ "file_stem": "the_last_recordings_of_dying_languages",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Yahi",
+   "source": "Yahi song by Ishi.mp3",
+   "src_key": "yahi",
+   "start": 25,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "1916",
+   "photo_file": "Deer Creek Falls, Lassen National Forest-2193.jpg",
+   "photo_key": "lr_deercreek",
+   "photoPos": "50% 55%",
+   "place": "Deer Creek, Ishi's homeland, California",
+   "cards": [
+    "This is 'Ishi', the last speaker of Yahi, recorded around '1911'.",
+    "'Ishi' means 'man': Yahi custom forbade saying your own name.",
+    "He spent his last '5' years living at a museum in San Francisco."
+   ],
+   "wojak": "lr_ishi",
+   "wojak_prompt": "a Native American man of about 50, short uneven black hair, dark eyes, wearing a white collared shirt and a dark wool jacket from the 1910s, calm, gentle expression, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Yahi_song_by_Ishi.mp3",
+    "https://en.wikipedia.org/wiki/Ishi"
+   ]
+  },
+  {
+   "name": "Tasmanian",
+   "source": "Fanny Cochrane Smith.oga",
+   "src_key": "tasmanian",
+   "start": 1,
+   "voice": "f",
+   "flag": "au",
+   "speakers": "1905",
+   "photo_file": "Huon River at Tahune Adventures Tasmania.jpg",
+   "photo_key": "lr_huon",
+   "place": "Huon Valley, Tasmania, Australia",
+   "cards": [
+    "'Fanny Cochrane Smith' is called the last fluent speaker of a 'Tasmanian' language.",
+    "She sang these songs into an Edison phonograph in '1903'.",
+    "In '2017' her recordings joined Australia’s 'Memory of the World' register."
+   ],
+   "wojak": "lr_fanny",
+   "wojak_prompt": "a Tasmanian Aboriginal woman of about 65, dark curly hair pulled back, dark skin, wearing a high-collared black Victorian dress from 1900, calm, gentle expression, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Fanny_Cochrane_Smith.oga",
+    "https://en.wikipedia.org/wiki/Fanny_Cochrane_Smith"
+   ]
+  },
+  {
+   "name": "Rumsen",
+   "source": "Rumsen Myth of Coyote.wav",
+   "src_key": "rumsen",
+   "start": 3.5,
+   "voice": "f",
+   "flag": "us",
+   "speakers": "1939",
+   "photo_file": "2015-09-18 Mission San Carlos Borromeo de Carmelo 02.jpg",
+   "photo_key": "lr_carmel",
+   "place": "Carmel Mission, Monterey Bay, California",
+   "cards": [
+    "'Maria Viviena Soto', born in '1823', tells a coyote myth.",
+    "Alfred Kroeber recorded her on a wax cylinder in '1902'.",
+    "The last fluent speaker, 'Isabel Meadows', died in '1939'."
+   ],
+   "wojak": "lr_soto",
+   "wojak_prompt": "an elderly Native Californian woman of about 78, grey hair in a low bun, wrinkled face, wearing a dark shawl over a plain 1900s dress, calm, gentle expression, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Rumsen_Myth_of_Coyote.wav",
+    "https://en.wikipedia.org/wiki/Rumsen_language"
+   ]
+  },
+  {
+   "name": "Salinan",
+   "source": "Salinan narrative.wav",
+   "src_key": "salinan",
+   "start": 6,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "1958",
+   "photo_file": "Mission San Antonio de Padua.jpg",
+   "photo_key": "lr_sanantonio",
+   "place": "Mission San Antonio de Padua, California",
+   "cards": [
+    "This is 'Pedro Encinales', one of the last Salinan speakers.",
+    "J. Alden Mason recorded him in December '1910'.",
+    "Salinan has had no native speakers since '1958'."
+   ],
+   "wojak": "lr_pedro",
+   "wojak_prompt": "a Native Californian man of about 60, grey moustache, short grey hair, weathered face, wearing a 1910 work shirt and a dark vest, calm, gentle expression, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Salinan_narrative.wav",
+    "https://en.wikipedia.org/wiki/Salinan_language"
+   ]
+  },
+  {
+   "name": "Nicoleño",
+   "source": "Chumashan song.wav",
+   "src_key": "nicoleno",
+   "start": 0,
+   "clip_len": 16.5,
+   "voice": "m",
+   "flag": "us",
+   "speakers": "1853",
+   "photo_file": "San Nicolas Island (27048963529).jpg",
+   "photo_key": "lr_sannicolas",
+   "place": "San Nicolas Island, California",
+   "cards": [
+    "'Juana Maria' lived alone on San Nicolas Island for '18' years.",
+    "She died in '1853', and nobody could understand her language.",
+    "'Fernando Librado' sings her song here, recorded in '1913'."
+   ],
+   "wojak": "lr_fernando",
+   "wojak_prompt": "an old Chumash man of about 74, white hair, white moustache, deep wrinkles, wearing a dark 1910s coat over a collared shirt, calm, gentle expression, nothing in the hands",
+   "sources": [
+    "https://commons.wikimedia.org/wiki/File:Chumashan_song.wav",
+    "https://en.wikipedia.org/wiki/Juana_Maria",
+    "https://en.wikipedia.org/wiki/Fernando_Librado"
+   ]
+  }
+ ],
+ "thumb": {
+  "name": "Yahi",
+  "flag": "us",
+  "hook": [
+   "The Last",
+   "Voice?!"
+  ],
+  "photo_file": "Deer Creek Falls, Lassen National Forest-2193.jpg",
+  "photo_key": "lr_deercreek",
+  "pos": "50% 55%",
+  "credit_place": "Deer Creek, California",
+  "wojak_from": "lr_ishi"
+ },
+ "meta": {
+  "hook": "These are the last voices of five languages, saved on wax cylinders more than 100 years ago: Ishi, the last speaker of Yahi, in 1911; Fanny Cochrane Smith singing in a Tasmanian language in 1903; Maria Viviena Soto telling a Rumsen coyote myth in 1902; Pedro Encinales speaking Salinan in 1910; and the song of Juana Maria, the Lone Woman of San Nicolas Island, sung by Fernando Librado in 1913. Every sound is the real recording.",
+  "question": "Which lost language should we listen to next? Tell us in the comments 👇",
+  "playlist_line": "",
+  "playlist": "",
+  "note": "The number on screen is the year the language's last known speaker died. Rumsen: Maria Viviena Soto was one of the last speakers; the last fluent speaker, Isabel Meadows, died in 1939. Salinan: the last speaker, who died in 1958, was not recorded here. All recordings are public-domain wax cylinders on Wikimedia Commons.",
+  "hashtags": "#languages #linguistics #extinctlanguages",
+  "tags": [
+   "the last recordings of dying languages",
+   "last recordings",
+   "last speaker",
+   "dying languages",
+   "extinct languages",
+   "wax cylinder",
+   "Ishi",
+   "Yahi",
+   "Fanny Cochrane Smith",
+   "Tasmanian language",
+   "Rumsen",
+   "Salinan",
+   "Juana Maria",
+   "Lone Woman of San Nicolas",
+   "Nicoleño",
+   "linguistics",
+   "LingoDude"
+  ]
+ }
+}

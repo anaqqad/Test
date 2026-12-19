@@ -1,0 +1,211 @@
+{
+ "key": "islands4",
+ "series": "islands",
+ "title": "Island Languages be like…",
+ "part": "Part 4",
+ "accent": "#0077b6",
+ "counterLabel": "speakers",
+ "src_dir": "cache/islands/src",
+ "photo_credits": "cache/islands/photo_credits.json",
+ "file_stem": "island_languages_be_like_part4",
+ "clip_len": 25.0,
+ "items": [
+  {
+   "name": "Javanese",
+   "source": "WIKITONGUES- Cahyo speaking Javanese.webm",
+   "src_key": "javanese",
+   "start": 43.0,
+   "voice": "m",
+   "flag": "id",
+   "speakers": "~68 million",
+   "photo_file": "Borobudur, Java, Indonesia, 20220817 1013 8739.jpg",
+   "photo_key": "isl_javanese",
+   "place": "Borobudur, Java, Indonesia",
+   "cards": [
+    "Java is the world’s 'most populous island': over 150 million people live on it.",
+    "Javanese has 'speech levels': 'ngoko' for friends, 'krama' for elders and strangers.",
+    "He came to 'Wikimania', the Wikipedia conference, for the Javanese Wikipedia community."
+   ],
+   "wojak": "isl_javanese",
+   "wojak_prompt": "a young Javanese man in his twenties, light brown skin, short black hair, wearing a beige and brown checked shirt, calm, friendly, gentle smile",
+   "chapter_speakers": "~68 million speakers"
+  },
+  {
+   "name": "Sundanese",
+   "source": "WIKITONGUES- Yusuf speaking Sundanese.webm",
+   "src_key": "sundanese",
+   "start": 15.0,
+   "voice": "m",
+   "flag": "id",
+   "speakers": "~40 million",
+   "photo_file": "Crater of Tangkuban Parahu 2008-07-19.jpg",
+   "photo_key": "isl_sundanese",
+   "place": "Tangkuban Perahu crater, West Java",
+   "cards": [
+    "Sundanese is spoken in 'West Java': the same island as Javanese, but a different language.",
+    "It has its own old script, 'Aksara Sunda', which is being brought back today.",
+    "In this clip he explains where Sundanese is spoken and its 'dialects'."
+   ],
+   "wojak": "isl_sundanese",
+   "wojak_prompt": "a Sundanese teenage boy from West Java, Indonesia, light brown skin, short black hair, wearing a white school shirt with a grey tie, calm, friendly, gentle smile"
+  },
+  {
+   "name": "Batak Toba",
+   "source": "WIKITONGUES- Andi speaking Batak Toba.webm",
+   "src_key": "batak",
+   "start": 75.0,
+   "voice": "m",
+   "flag": "id",
+   "speakers": "~2 million",
+   "photo_file": "Danau Toba pagi hari.jpg",
+   "photo_key": "isl_batak",
+   "place": "Lake Toba, Sumatra",
+   "cards": [
+    "Batak Toba is spoken around 'Lake Toba' in Sumatra, the crater lake of a 'supervolcano'.",
+    "In the middle of the lake is 'Samosir': an island inside an island, almost as big as Singapore.",
+    "This speaker, 'Andi', studies in 'Taiwan' and compares its seasons with home."
+   ],
+   "wojak": "isl_batak",
+   "wojak_prompt": "a young Batak man in his twenties from North Sumatra, Indonesia, light brown skin, short black hair, wearing a navy blue baseball cap and a navy blue hoodie, calm, friendly, gentle smile"
+  },
+  {
+   "name": "Haitian Creole",
+   "source": "WIKITONGUES- Castelline speaking Haitian Creole.webm",
+   "src_key": "haitian",
+   "start": 60.0,
+   "voice": "f",
+   "flag": "ht",
+   "speakers": "~13 million",
+   "photo_file": "Citadelle Laferrière Aerial View.jpg",
+   "photo_key": "isl_haitian",
+   "place": "Citadelle Laferrière, Haiti",
+   "cards": [
+    "Haitian Creole grew from 'French' and West African languages on the island of 'Hispaniola'.",
+    "In 1804 Haiti became the first country born from a successful 'slave revolt'.",
+    "Creole only became an 'official language' of Haiti in 1987, next to French."
+   ],
+   "wojak": "isl_haitian",
+   "wojak_prompt": "a Haitian woman in her twenties, dark brown skin, black hair under a dark head wrap, wearing a mustard yellow cardigan over a dark top, calm, friendly, gentle smile",
+   "allow_en": true
+  },
+  {
+   "name": "Tok Pisin",
+   "source": "WIKITONGUES- Priscilla speaking Tok Pisin.webm",
+   "src_key": "tokpisin",
+   "start": 28.0,
+   "voice": "f",
+   "flag": "pg",
+   "speakers": "~4 million",
+   "photo_file": "Ela Beach May 2015.jpg",
+   "photo_key": "isl_tokpisin",
+   "place": "Ela Beach, Port Moresby, Papua New Guinea",
+   "cards": [
+    "Tok Pisin grew from English used for trade on 'New Guinea', the world’s second-largest island.",
+    "Its name means 'talk pidgin', and 'my house' is 'haus bilong mi'.",
+    "Papua New Guinea has over '800 languages', more than any other country."
+   ],
+   "wojak": "isl_tokpisin",
+   "wojak_prompt": "a young Papua New Guinean woman in her twenties, dark brown skin, short curly hair dyed light brown at the tips, wearing a red and black checked flannel shirt over a dark t-shirt, calm, friendly, gentle smile",
+   "allow_en": true
+  },
+  {
+   "name": "Bislama",
+   "source": "WIKITONGUES- Toukala speaking Bislama.webm",
+   "src_key": "bislama",
+   "start": 100.0,
+   "voice": "f",
+   "flag": "vu",
+   "speakers": "~300,000",
+   "photo_file": "Erakor Beach, Efate, Vanuatu, 2 June 2006 - Flickr - PhillipC.jpg",
+   "photo_key": "isl_bislama",
+   "place": "Erakor Beach, Efate, Vanuatu",
+   "cards": [
+    "Bislama is the national language of 'Vanuatu', and nearly everyone there speaks it.",
+    "Its name comes from 'bêche-de-mer', the sea cucumbers traders came for in the 1800s.",
+    "Vanuatu has over '100 languages' for about 300,000 people: the most per person on Earth."
+   ],
+   "wojak": "isl_bislama",
+   "wojak_prompt": "a ni-Vanuatu woman in her thirties, dark brown skin, black hair pulled back, wearing a plain light grey top, calm, friendly, gentle smile",
+   "allow_en": true
+  },
+  {
+   "name": "Lemerig",
+   "source": "WIKITONGUES- Isso speaking Lemerig.webm",
+   "src_key": "lemerig",
+   "start": 75.0,
+   "voice": "m",
+   "flag": "vu",
+   "speakers": "2",
+   "photo_file": "Vanua Lava Landsat.jpg",
+   "photo_key": "isl_lemerig",
+   "place": "Vanua Lava, Vanuatu, seen from space",
+   "cards": [
+    "Lemerig is spoken on 'Vanua Lava' in Vanuatu, and this man, 'Isso', is one of its 'last two speakers'.",
+    "Its people have switched to the neighbouring languages 'Mwotlap' and 'Vera’a'.",
+    "When its last speakers are gone, recordings like this one may be all that is left."
+   ],
+   "wojak": "isl_lemerig",
+   "wojak_prompt": "an elderly ni-Vanuatu man in his seventies from Vanua Lava island, dark brown skin, short white beard, wearing a dark cap and a black and red polo shirt, calm, friendly, gentle smile",
+   "chapter_speakers": "2 speakers"
+  },
+  {
+   "name": "Natügu",
+   "source": "WIKITONGUES- Patricia speaking Natqnnga.webm",
+   "src_key": "natqgu",
+   "start": 0.0,
+   "voice": "f",
+   "flag": "sb",
+   "speakers": "<6,000",
+   "photo_file": "NDMO comms research - Nea Photos Temotu - 11522980475.jpg",
+   "photo_key": "isl_natqgu",
+   "place": "Nea, Temotu, Solomon Islands",
+   "cards": [
+    "Natügu is spoken on 'Nendö', in the remote 'Santa Cruz Islands' of the Solomon Islands.",
+    "Linguists argued for decades whether it was 'Austronesian' or 'Papuan'. Most now say Austronesian.",
+    "She was recorded in 'Honiara', the capital, far from her home island."
+   ],
+   "wojak": "isl_natqgu",
+   "wojak_prompt": "a Solomon Islands woman in her fifties from the Santa Cruz Islands, dark brown skin, short black hair, wearing a black sleeveless top and a shell necklace, calm, friendly, gentle smile",
+   "chapter_speakers": "up to 6,000"
+  }
+ ],
+ "thumb": {
+  "name": "Lemerig",
+  "flag": "vu",
+  "hook": [
+   "Only 2",
+   "Speakers?!"
+  ],
+  "photo_file": "Eton Beach, Efate, Vanuatu, 4 June 2006 - Flickr - PhillipC.jpg",
+  "photo_key": "isl_thumb4_eton",
+  "credit_place": "Eton Beach, Efate, Vanuatu",
+  "wojak_from": "isl_lemerig"
+ },
+ "meta": {
+  "hook": "Eight more island languages: Javanese and Sundanese from Java, the most crowded island on Earth, Batak Toba from the shores of a supervolcano in Sumatra, Haitian Creole, Tok Pisin from New Guinea, Bislama from Vanuatu, Lemerig, which only two people still speak, and Natügu from the remote Santa Cruz Islands. Every voice is a real speaker, from Wikitongues recordings shared on Wikimedia Commons.",
+  "question": "Which island language should come next? Tell us in the comments 👇",
+  "playlist_line": "Parts 1, 2 and 3 are in the \"Island Languages be like…\" playlist.",
+  "playlist": "Island Languages be like…",
+  "note": "Speaker numbers are estimates; sources vary. The Lemerig speaker, Isso, is one of the language's two remaining speakers (Wikitongues, 2018).",
+  "hashtags": "#languages #linguistics #islands",
+  "tags": [
+   "island languages",
+   "island languages be like",
+   "Javanese language",
+   "Sundanese language",
+   "Batak Toba",
+   "Haitian Creole",
+   "Tok Pisin",
+   "Bislama",
+   "Lemerig",
+   "Natügu",
+   "Vanuatu languages",
+   "Indonesian languages",
+   "endangered languages",
+   "Austronesian languages",
+   "languages be like",
+   "linguistics",
+   "LingoDude"
+  ]
+ }
+}

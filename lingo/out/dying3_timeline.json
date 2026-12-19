@@ -1,0 +1,32 @@
+[
+ {
+  "name": "intro",
+  "start": 0,
+  "dur": 3.2
+ },
+ {
+  "name": "Mohawk",
+  "start": 3.2,
+  "dur": 25.1
+ },
+ {
+  "name": "Michif",
+  "start": 28.3,
+  "dur": 25.74
+ },
+ {
+  "name": "Kashubian",
+  "start": 54.04,
+  "dur": 24.6
+ },
+ {
+  "name": "Lushootseed",
+  "start": 78.64,
+  "dur": 25.74
+ },
+ {
+  "name": "outro",
+  "start": 104.38,
+  "dur": 4
+ }
+]

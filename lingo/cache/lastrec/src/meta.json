@@ -1,0 +1,42 @@
+{
+ "yahi": {
+  "file": "Yahi song by Ishi.mp3",
+  "license": "Public domain",
+  "artist": "Ishi, Alfred Kroeber and T.T. Waterman.",
+  "dur": 158.7840608306211,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Yahi_song_by_Ishi.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "This recording features Ishi performing a traditional Yahi song, likely related to ceremonial practices. Recorded circa 1911-1912 at the University of California Museum of Anthropology."
+ },
+ "tasmanian": {
+  "file": "Fanny Cochrane Smith.oga",
+  "license": "Public domain",
+  "artist": "Fanny Cochrane Smith and Horace Watson",
+  "dur": 150.9877551020408,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Fanny_Cochrane_Smith.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "Fanny Cochrane Smith’s Tasmanian Aboriginal Songs."
+ },
+ "rumsen": {
+  "file": "Rumsen Myth of Coyote.wav",
+  "license": "Public domain",
+  "artist": "Maria Viviena Soto (1823-1916), A. L. Kroeber",
+  "dur": 45.015,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Rumsen_Myth_of_Coyote.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "Myth of Coyote in Rumsen Ohlone language by Maria Viviena Soto. Originally recorded on wax cylinder by Alfred L. Kroeber. Item no. 24-522."
+ },
+ "salinan": {
+  "file": "Salinan narrative.wav",
+  "license": "Public domain",
+  "artist": "Pedro Encinales (-1921), J. Alden Mason",
+  "dur": 86.09722222222223,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/Salinan_narrative.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "Narrative in Salinan on fighting forest fires originally recorded on wax cylinder.\nFull information available at http://cla.berkeley.edu/item.php?bndlid=11146"
+ },
+ "nicoleno": {
+  "file": "Chumashan song.wav",
+  "license": "Public domain",
+  "artist": "Fernando Librado",
+  "dur": 17.37142857142857,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chumashan_song.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "Song sung in Chumashan language (in Cruzeño dialect?) by Fernando Librado (1839-1915) also known as Kitsepawit, a Chumash man born at Mission San Buenaventura to parents from Santa Cruz Island. Song was originally recorded on a wax cylinder by J. P. Harrington in 1913.\nPer National Parks Service (public domain) caption:\n\n\"Librado learned this song from Melquiades, who was with the party that found the Lone Woman on San Nicolas Island and had actually heard her sing it. Although the exact meaning is unclear, it is believed that the Lone Woman sang this song to express mixed feelings: of sadness"
+ }
+}

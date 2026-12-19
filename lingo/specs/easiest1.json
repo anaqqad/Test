@@ -1,0 +1,239 @@
+{
+ "key": "easiest1",
+ "series": "easiest",
+ "title": "Easiest Languages be like…",
+ "part": "Part 1",
+ "accent": "#27ae60",
+ "counterLabel": "speakers",
+ "allow_reused": "owner exception 2026-12-10: viral Easiest/Hardest format, famous languages already on the channel",
+ "src_dir": "cache/easiest1/src",
+ "photo_credits": "cache/easiest1/photo_credits.json",
+ "file_stem": "easiest_languages_be_like_part1",
+ "clip_len": 22.0,
+ "items": [
+  {
+   "name": "Spanish",
+   "aliases": [
+    "Castilian"
+   ],
+   "source": "WIKITONGUES- Andrea speaking Spanish.webm",
+   "src_key": "es",
+   "start": 0.0,
+   "voice": "f",
+   "flag": "es",
+   "speakers": "~600 million",
+   "photo_file": "Toledo Skyline Panorama, Spain - Dec 2006.jpg",
+   "photo_key": "e1_spain",
+   "place": "Toledo, Spain",
+   "cards": [
+    "Spanish is spelled the way it sounds: it has just '5' vowel sounds, English has more than '12'.",
+    "The US Foreign Service Institute puts it in its easiest group for English speakers: about '24 weeks' of study.",
+    "Andrea is from Guatemala. She said: 'My name is Andrea Ixchiu. I am a Maya K’iche’ woman from Totonicapán, Guatemala, a human rights activist and a community reporter.'"
+   ],
+   "wojak": "e1_es",
+   "wojak_prompt": "a Guatemalan Maya woman about 30 years old, light brown skin, long straight dark brown hair, small earrings, wearing a colourful embroidered Maya huipil blouse in green and black, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Spanish_orthography",
+    "https://www.state.gov/foreign-language-training/"
+   ],
+   "clip_len": 20.0,
+   "start_note": "self-introduction: Andrea Ixchiu, Maya K'iche' from Totonicapán, Guatemala (Whisper medium)"
+  },
+  {
+   "name": "Norwegian",
+   "aliases": [
+    "Bokmål",
+    "Nynorsk"
+   ],
+   "source": "WIKITONGUES- Emily speaking Norwegian.webm",
+   "src_key": "no",
+   "start": 25.0,
+   "voice": "f",
+   "flag": "no",
+   "speakers": "~5 million",
+   "photo_file": "Geirangerfjord from Ørnesvingen, 2013 June.jpg",
+   "photo_key": "e1_norway",
+   "place": "Geirangerfjord, Norway",
+   "cards": [
+    "Norwegian verbs never change for the person: 'jeg er, du er, han er' means 'I am, you are, he is'.",
+    "Thousands of words are shared with English through Old Norse: 'egg', 'sky' and 'window' came from the Vikings.",
+    "Emily is from the US. She said: 'It was hard to talk to my family, because they don’t speak perfect English. But I thought I would learn Norwegian, so my aunt helped me.'"
+   ],
+   "wojak": "e1_no",
+   "wojak_prompt": "a young white woman about 22 years old, short pixie-cut pastel pink hair, wearing a plain olive green top, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Norwegian_language",
+    "https://en.wikipedia.org/wiki/List_of_English_words_of_Old_Norse_origin"
+   ],
+   "clip_len": 21.0,
+   "start_note": "couldn't talk to the family, decided to learn Norwegian, aunt helped"
+  },
+  {
+   "name": "Swahili",
+   "aliases": [
+    "Kiswahili"
+   ],
+   "source": "WIKITONGUES- Iddy speaking Swahili.webm",
+   "src_key": "sw",
+   "start": 9.0,
+   "voice": "m",
+   "flag": "tz",
+   "speakers": "~100 million",
+   "photo_file": "Old Fort of Zanzibar (Boma la Kale la Zanzibar).jpg",
+   "photo_key": "e1_tanzania",
+   "place": "Stone Town, Zanzibar, Tanzania",
+   "cards": [
+    "Swahili is read exactly as it is written, and the stress almost always falls on the 'second-to-last' syllable.",
+    "Its verbs are built like Lego: 'ni-li-soma' is 'I-past-read', so 'I read'.",
+    "Iddy is from Tanzania. He said: 'Tanzania is a country I love. We love people, and we love being with our friends.'"
+   ],
+   "wojak": "e1_sw",
+   "wojak_prompt": "a Tanzanian man about 35 years old, dark skin, short black beard and moustache, wearing a black knit beanie, a navy blue t-shirt and a red, yellow and green bead necklace, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Swahili_language",
+    "https://en.wikipedia.org/wiki/Swahili_grammar"
+   ],
+   "clip_len": 18.0,
+   "start_note": "I am from Tanzania, a country I love; we love being with friends"
+  },
+  {
+   "name": "Indonesian",
+   "aliases": [
+    "Bahasa Indonesia"
+   ],
+   "source": "WIKITONGUES- Nila speaking Indonesian.webm",
+   "src_key": "id",
+   "start": 0.0,
+   "voice": "f",
+   "flag": "id",
+   "speakers": "~250 million",
+   "photo_file": "Tegallalang Rice Terraces Bali.jpg",
+   "photo_key": "e1_indonesia",
+   "place": "Tegallalang rice terraces, Bali, Indonesia",
+   "cards": [
+    "Indonesian has no verb tenses: 'saya makan' can mean 'I eat', 'I ate' or 'I will eat'.",
+    "To make a plural you just say the word twice: 'buku' is book, 'buku-buku' is books.",
+    "She said: 'Hello, how are you? My name is Nila, I’m from Indonesia and now I live in the Netherlands. Indonesia is very rich in cultures, languages and peoples.'"
+   ],
+   "wojak": "e1_id",
+   "wojak_prompt": "a young Indonesian woman about 25 years old, tan skin, long straight black hair, wearing a plain red top, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Indonesian_grammar",
+    "https://en.wikipedia.org/wiki/Indonesian_language"
+   ],
+   "clip_len": 20.0,
+   "start_note": "hello, I'm Nila from Indonesia, now in the Netherlands; Indonesia rich in cultures"
+  },
+  {
+   "name": "Afrikaans",
+   "source": "WIKITONGUES- Alaric speaking Afrikaans.webm",
+   "src_key": "af",
+   "start": 0.0,
+   "voice": "m",
+   "flag": "za",
+   "speakers": "~7 million",
+   "photo_file": "Cape Town (ZA), Table Mountain -- 2024 -- 2821.jpg",
+   "photo_key": "e1_southafrica",
+   "place": "Table Mountain, Cape Town, South Africa",
+   "cards": [
+    "Afrikaans verbs never change: 'ek is, jy is, hy is' means 'I am, you are, he is'.",
+    "It has no grammatical gender: every 'the' is just 'die'.",
+    "Alaric teaches linguistics in 'South Korea'. He said: 'Today I’m going to talk about the difference between Afrikaans and Dutch, and where the words come from.'"
+   ],
+   "wojak": "e1_af",
+   "wojak_prompt": "a young white man about 28 years old, light brown side-swept hair, rectangular dark glasses, clean shaven, wearing a pink shirt, a grey waistcoat and a red patterned tie, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Afrikaans_grammar",
+    "https://en.wikipedia.org/wiki/Afrikaans"
+   ],
+   "clip_len": 22.0,
+   "start_note": "lecturer in linguistics in Suwon, South Korea; will talk about Afrikaans vs Dutch",
+   "allow_en": true,
+   "allow_en_note": "Whisper small guesses ar/en/nl with nonsense; medium model detects Afrikaans for the whole clip (2026-12-10)"
+  },
+  {
+   "name": "Esperanto",
+   "source": "WIKITONGUES- Joshi speaking Esperanto.webm",
+   "src_key": "eo",
+   "start": 0.0,
+   "voice": "f",
+   "flag": null,
+   "speakers": "~100,000",
+   "photo_file": "Ludwig Zamenhof monument, Bialystok 1.jpg",
+   "photo_key": "e1_esperanto",
+   "place": "Zamenhof monument, Białystok, Poland",
+   "cards": [
+    "Esperanto was invented in '1887' to be easy: it has no irregular verbs at all.",
+    "Every noun ends in '-o' and every adjective in '-a': 'bona amiko' is 'good friend'.",
+    "Joshi lives in California: 'I learned Esperanto when I was 14, so I’ve been speaking it for almost nine years.'"
+   ],
+   "wojak": "e1_eo",
+   "wojak_prompt": "a young white woman about 22 years old, short dark brown hair, a dark navy hoodie with the hood up over a blue t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Esperanto_grammar",
+    "https://en.wikipedia.org/wiki/Esperanto"
+   ],
+   "clip_len": 16.0,
+   "start_note": "hello, I'm Joshi from California; learned Esperanto at 14, nearly nine years"
+  },
+  {
+   "name": "Toki Pona",
+   "source": "WIKITONGUES- jan Tepo and jan Lakuse speaking Toki Pona.webm",
+   "src_key": "tp",
+   "start": 0.0,
+   "voice": "m",
+   "flag": null,
+   "speakers": "a few thousand",
+   "photo_file": "Sunset Toronto Skyline Panorama Crop from Snake Island.jpg",
+   "photo_key": "e1_tokipona",
+   "place": "Toronto, Canada",
+   "cards": [
+    "Toki Pona was created in '2001' by Sonja Lang and has only about '137' words.",
+    "It uses just '14' letters, so 'jan' means person and 'jan pona' means friend: a 'good person'.",
+    "'toki, mi jan Lakuse' means 'hi, I’m Lakuse'. They are in 'ma Kalipolinia', California, looking at a fish pond."
+   ],
+   "wojak": "e1_tp",
+   "wojak_prompt": "a young Latino man about 25 years old, light brown skin, long dark brown hair, short dark goatee beard, wearing a plain green t-shirt, calm, friendly, gentle smile, nothing in the hands",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Toki_Pona"
+   ],
+   "clip_len": 22.0,
+   "start_note": "jan Lakuse introduces, they are in California, America, then the fish pond"
+  }
+ ],
+ "thumb": {
+  "name": "Indonesian",
+  "flag": "id",
+  "hook": [
+   "No Tenses",
+   "At All?!"
+  ],
+  "photo_file": "Tegallalang Rice Terraces Bali.jpg",
+  "photo_key": "e1_indonesia",
+  "credit_place": "Tegallalang rice terraces, Bali",
+  "wojak_from": "e1_id"
+ },
+ "meta": {
+  "hook": "Which languages are actually easy? Seven real speakers: Andrea from Guatemala in Spanish, Emily learning Norwegian, Iddy from Tanzania in Swahili, Nila in Indonesian, Alaric in Afrikaans, Joshi in Esperanto, and two friends chatting in Toki Pona, a language with only about 137 words.",
+  "question": "Which easy language should be in Part 2? Tell us in the comments 👇",
+  "playlist": "Easiest Languages be like",
+  "note": "Speaker numbers are estimates; sources vary.",
+  "hashtags": "#languages #languagelearning #linguistics",
+  "tags": [
+   "easiest languages",
+   "easiest languages to learn",
+   "easiest languages for english speakers",
+   "Spanish",
+   "Norwegian",
+   "Swahili",
+   "Indonesian",
+   "Afrikaans",
+   "Esperanto",
+   "Toki Pona",
+   "languages be like",
+   "language learning",
+   "linguistics",
+   "LingoDude"
+  ]
+ }
+}

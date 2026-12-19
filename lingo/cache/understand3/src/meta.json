@@ -1,0 +1,90 @@
+{
+ "Jamaican Patwa": {
+  "media": "jamaican.audio",
+  "source": "Jamaicanpatois-twosentences2010.ogg",
+  "artist": "Nesnad",
+  "license": "CC BY-SA 3.0",
+  "start": 0,
+  "duration": 6.78
+ },
+ "Belizean Kriol": {
+  "media": "belize.mp3",
+  "source": "Belizean_Kriol_-_7_Sentences2013.ogg",
+  "artist": "Pgbk1987",
+  "license": "CC BY-SA 3.0",
+  "start": 0,
+  "duration": 19.8
+ },
+ "Sranan Tongo": {
+  "media": "sranan.ogg",
+  "source": "Sranan_Tongo_(Wikitongues).ogg",
+  "artist": "Hans / Wikitongues",
+  "license": "CC BY 3.0",
+  "start": 6,
+  "duration": 13
+ },
+ "Dutch": {
+  "media": "dutch.webm",
+  "source": "WIKITONGUES-_Eva_speaking_Dutch.webm",
+  "artist": "Eva / Wikitongues",
+  "license": "CC BY 3.0",
+  "start": 2.6,
+  "duration": 13.2
+ },
+ "Norwegian": {
+  "media": "norwegian.webm",
+  "source": "WIKITONGUES-_Emily_speaking_Norwegian.webm",
+  "artist": "Emily / Wikitongues",
+  "license": "CC BY 3.0",
+  "start": 2.0,
+  "duration": 14.9
+ },
+ "East Pomeranian": {
+  "media": "pomeranian.webm",
+  "source": "The_East_Pomeranian_language,_casually_spoken_-_Lilia_Jonat_speaking_Pomeranian_-_Wikitongues.webm",
+  "artist": "Lilia Jonat, Julio Bremenkamp / Wikitongues",
+  "license": "CC BY-SA 4.0",
+  "start": 3,
+  "duration": 14.3
+ },
+ "yorks": {
+  "file": "James speaking West Riding Yorkshire English.webm",
+  "license": "CC0",
+  "artist": "Wikitongues Inc",
+  "dur": 379.869,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/James_speaking_West_Riding_Yorkshire_English.webm/James_speaking_West_Riding_Yorkshire_English.webm.240p.vp9.webm",
+  "desc": "This video is donated by Wikitongues through its oral histories project."
+ },
+ "singlish": {
+  "file": "Singaporean Indian speech.wav",
+  "license": "Public domain",
+  "artist": "Info-communications and Media Development Authority",
+  "dur": 89.024,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/65/Singaporean_Indian_speech.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "Singaporean Indian speech in the National Speech Corpus"
+ },
+ "krio": {
+  "file": "Ebola Survivors in Sierra Leone tell their story- Koindu survivor -Ebola.webm",
+  "license": "CC BY 3.0",
+  "artist": "Kick Ebola",
+  "dur": 88.656,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/Ebola_Survivors_in_Sierra_Leone_tell_their_story-_Koindu_survivor_-Ebola.webm/Ebola_Survivors_in_Sierra_Leone_tell_their_story-_Koindu_survivor_-Ebola.webm.240p.vp9.webm",
+  "desc": "Yu kin sovayv #Ebola. Lessons from Koindu.\" is an educational campaign for the people of Sierra Leone. Survivors tell their stories and give their advice to people in other parts of the country who are affected by Ebola. Feel free to spread the video and the message wide and far.\nThe messages will only be in Krio, the lingua franca of Sierra Leone. Charities and individuals who want to copy the idea in other (native) languages are welcome to do so. Our message to the people of Sierra Leone is: Early treatment is the best option for survival. #kickebola\n\nMessage brought to you by kickebola.org "
+ },
+ "tido": {
+  "file": "Tido speaking East Frisian Low Saxon.webm",
+  "license": "CC BY-SA 4.0",
+  "artist": "Wikitongues, Inc",
+  "dur": 172.872,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Tido_speaking_East_Frisian_Low_Saxon.webm/Tido_speaking_East_Frisian_Low_Saxon.webm.240p.vp9.webm",
+  "desc": "East Frisian is spoken in the Ostfriesland region of Lower Saxony in the northwest Germany by about 200,000 people.\n\nThis video is donated by Wikitongues through its oral histories project."
+ },
+ "plaut": {
+  "file": "Plautdietsch-dialect-546.ogg",
+  "license": "CC0",
+  "artist": "Westfäölsk Meyewiärker",
+  "dur": 60.373333333333335,
+  "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Plautdietsch-dialect-546.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "desc": "A Mennonite girl in Mexico is talking in her native Plautdietsch dialect of East Low German"
+ }
+}

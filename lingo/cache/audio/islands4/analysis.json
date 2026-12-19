@@ -1,0 +1,50 @@
+{
+ "Javanese": {
+  "end": 24.64,
+  "f0": 138,
+  "frames": 1442,
+  "voice": "m"
+ },
+ "Sundanese": {
+  "end": 24.92,
+  "f0": 133,
+  "frames": 1366,
+  "voice": "m"
+ },
+ "Batak Toba": {
+  "end": 24.96,
+  "f0": 211,
+  "frames": 1016,
+  "voice": "m"
+ },
+ "Haitian Creole": {
+  "end": 24.76,
+  "f0": 198,
+  "frames": 1723,
+  "voice": "f"
+ },
+ "Tok Pisin": {
+  "end": 24.92,
+  "f0": 242,
+  "frames": 1198,
+  "voice": "f"
+ },
+ "Bislama": {
+  "end": 24.92,
+  "f0": 216,
+  "frames": 1700,
+  "voice": "f"
+ },
+ "Lemerig": {
+  "end": 24.42,
+  "f0": 195,
+  "frames": 1265,
+  "voice": "m"
+ },
+ "Natügu": {
+  "end": 24.9,
+  "f0": 271,
+  "frames": 1497,
+  "voice": "f"
+ }
+}

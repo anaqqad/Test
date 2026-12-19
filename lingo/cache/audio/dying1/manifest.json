@@ -1,0 +1,106 @@
+{
+ "Wyandot": {
+  "sig": "dying1|Wyandot",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Richard speaking Waⁿdat.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Richard_speaking_Wa%E2%81%BFdat.webm"
+   }
+  ]
+ },
+ "Paipai": {
+  "sig": "dying1|Paipai",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Armandina speaking Paipai.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Armandina_speaking_Paipai.webm"
+   }
+  ]
+ },
+ "Chukchi": {
+  "sig": "dying1|Chukchi",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Evgenii speaking Chukchi.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Evgenii_speaking_Chukchi.webm"
+   }
+  ]
+ },
+ "Ishir": {
+  "sig": "dying1|Ishir",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Andrés speaking Yshyr.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Andr%C3%A9s_speaking_Yshyr.webm"
+   }
+  ]
+ },
+ "Jek": {
+  "sig": "dying1|Jek",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Tarkhan speaking Jek.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Tarkhan_speaking_Jek.webm"
+   }
+  ]
+ },
+ "Lo-Toga": {
+  "sig": "dying1|Lo-Toga",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Kami speaking Lo-Toga.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Kami_speaking_Lo-Toga.webm"
+   }
+  ]
+ },
+ "Niuafo'ou": {
+  "sig": "dying1|Niuafo'ou",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Nicholas speaking Niuafo’ou.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Nicholas_speaking_Niuafo%E2%80%99ou.webm"
+   }
+  ]
+ },
+ "Transylvanian Saxon": {
+  "sig": "dying1|Transylvanian Saxon",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Thomas speaking Transylvanian Saxon.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Thomas_speaking_Transylvanian_Saxon.webm"
+   }
+  ]
+ }
+}

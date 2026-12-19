@@ -1,0 +1,93 @@
+{
+ "Emilian": {
+  "sig": "dying4|Emilian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Paolo speaking Emilian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Paolo_speaking_Emilian.webm"
+   }
+  ]
+ },
+ "Ossetian": {
+  "sig": "dying4|Ossetian",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Alana speaking Ossetian.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Alana_speaking_Ossetian.webm"
+   }
+  ]
+ },
+ "Karbi": {
+  "sig": "dying4|Karbi",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Rajen speaking Karbi and English.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Rajen_speaking_Karbi_and_English.webm"
+   }
+  ]
+ },
+ "Sakapulteko": {
+  "sig": "dying4|Sakapulteko",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Pascual speaking Sakapulteko.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Pascual_speaking_Sakapulteko.webm"
+   }
+  ]
+ },
+ "Kumaoni": {
+  "sig": "dying4|Kumaoni",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Muktesh speaking Kumaoni and Hindi.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Muktesh_speaking_Kumaoni_and_Hindi.webm"
+   }
+  ]
+ },
+ "Bazigar": {
+  "sig": "dying4|Bazigar",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Jaswant speaking Bazigar.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Jaswant_speaking_Bazigar.webm"
+   }
+  ]
+ },
+ "Ju|’hoan": {
+  "sig": "dying4|Ju|’hoan",
+  "start": 0,
+  "captions": [],
+  "credits": [
+   {
+    "title": "File:WIKITONGUES- Classen speaking Jul’hoan.webm",
+    "artist": "Wikitongues",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File%3AWIKITONGUES-_Classen_speaking_Jul%E2%80%99hoan.webm"
+   }
+  ]
+ }
+}
